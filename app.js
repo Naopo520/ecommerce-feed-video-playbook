@@ -96,6 +96,33 @@
     service:{steps:["按SKU和时间段整理咨询、评论、售后主题并删除身份字段。","将问题分类为使用、规格、价格、配送、质量、退款或安全风险。","使用最新商品页和售后政策起草短答，不承诺未批准事项。","识别安全、隐私、质量或系统性误导问题并走升级路径。","定期将重复异议和退款原因反馈给商品、创意与审核岗位。","复核视频预期与客服承接一致，记录修改、owner和关闭日期。"],acceptance:["回复依据和适用范围明确，敏感问题有升级人。","反馈是可追溯主题，不含不必要个人信息。","视频、页面、客服和实际履约承诺一致。"],handoff:"交付脱敏主题、已核实FAQ、客诉风险、升级记录和需要修改的素材/页面清单。"}
   };
 
+  const ROLE_SKILLS = {
+    lead:["brief","weekly-planner","unit-economics","handoff-card","risk-register"],
+    product:["product-card","claim-library","review-coder","offer-matrix","landing-audit"],
+    research:["voice-mining","review-coder","audience-map","objection-map","experiment-board"],
+    creative:["angle-matrix","hook-lab","script-builder","script-builder","variant-planner"],
+    director:["weekly-planner","storyboard","shot-list","production-call","shoot-plan"],
+    shooter:["equipment-check","location-scout","scene-continuity","shoot-coverage","asset-library"],
+    editor:["edit-review","caption-studio","subtitle-safe-area","export-spec","asset-retention"],
+    compliance:["safety-review","claim-library","rights-check","publish-gate","asset-retention"],
+    media:["launch-check","budget-planner","campaign-naming","budget-pacing","attribution-check"],
+    analyst:["metric-dictionary","metrics","creative-score","experiment-readout","retro"],
+    service:["comment-triage","response-library","product-faq","customer-journey","retro"],
+  };
+  const ROLE_TASK_TOOLS = {
+    lead:["brief","unit-economics","experiment-board"],
+    product:["product-card","product-faq","landing-audit"],
+    research:["voice-mining","review-coder","audience-map"],
+    creative:["angle-matrix","script-builder","storyboard"],
+    director:["shoot-plan","production-call","shoot-coverage"],
+    shooter:["equipment-check","shot-list","asset-library"],
+    editor:["edit-review","caption-studio","export-spec"],
+    compliance:["safety-review","rights-check","publish-gate"],
+    media:["attribution-check","budget-pacing","launch-check"],
+    analyst:["metric-dictionary","metrics","retro"],
+    service:["comment-triage","response-library","retro"],
+  };
+
   const WORKFLOW = [
     {phase:"阶段一 · 对齐目标",title:"建立项目边界与成本底线",duration:"0.5–1 天",owner:"项目负责人 · 商品策略",tools:["brief","unit-economics"],goal:"确定这轮项目服务哪个业务目标，允许投入多少，满足什么条件才继续。",inputs:["确认商品SKU、当前售价、库存和发货能力","查看近28天同商品/同渠道的基准数据（注明时区、归因和事件口径）","找到账户负责人、内容审核人、预算审批人和客服接口"],steps:["创建项目卡片，写清项目代号、负责人、协作人、商品SKU、销售地区与投放平台。","只选一个主目标（例如支付订单或有效线索），同时选择1–2个保护指标（退款率、客诉、毛利等）。","记录基准：素材版本、投放窗口、流量来源、展示/点击/转化事件及归因窗口；缺失就标记“无基准”，不猜数。","把售价、优惠、货品成本、佣金、物流、包装、预计退款损耗逐项填入单位经济表，检查公式和币种。","由预算审批人设定单次测试总额、每日上限、异常升级阈值与停止权限。","将关键限制（库存、禁用表述、产品版本、授权、不得触碰的账户设置）写在项目卡片顶部。"],deliverable:"项目启动简报、预算与单位经济底稿、负责人矩阵。",pitfall:"用播放量代替商业目标；把销售额当利润；启动后才发现库存或审批人不明确。",gate:"项目目标、主指标、保护指标、预算、负责人和风险升级人全部明确，才能进入商品研究。",checks:["唯一主目标与事件口径已写明","财务/经营负责人已复核单位经济假设","预算审批人、停止权限和升级联系人已指定","商品SKU、当前供给能力与风险边界已记录"]},
     {phase:"阶段二 · 商品与用户",title:"核实商品事实，找真实需求",duration:"1–2 天",owner:"商品策略 · 用户研究 · 客服",tools:["product-card","voice-mining","audience-map","objection-map"],goal:"找到一个用户确实关心、商品确实能解决、素材确实能够演示的价值点。",inputs:["现行商品详情、包装标签、说明书、参数来源和售价","去标识化的评价、客服问题、售后原因和搜索词（按权限访问）","实际在售版本、库存、配送和退换货规则"],steps:["先抄录事实，不写营销语：规格、材质、适配型号、使用方法、保养方式、限制与售后；每项都贴证据来源和版本。","从至少两个不同来源整理问题（如客服高频咨询与已审核评价主题），给每条记录标注日期、来源、上下文；删除姓名、账号、订单号、电话等个人信息。","将原话分成：触发场景、想完成的任务、当前替代办法、顾虑、选择标准、购买后反馈；同义项归并但保留原始脱敏摘录。","画出优先人群：他们在什么情境下遇到什么问题、现在怎么解决、何时会考虑商品；明确不适用人群。","挑出最多3个候选购买理由，每个都填写“主张—证据—镜头表现—适用范围—证据缺口”。","核对SKU、售卖规格、价格、赠品、优惠、库存、时效、质保和视频中的实物完全一致。"],deliverable:"商品事实卡、脱敏问题库、人群场景画布、异议地图。",pitfall:"将一个评价夸大为普遍效果；把推测的痛点说成用户原话；把未验证的供应商参数当商品事实。",gate:"至少一个候选卖点有可审查的证据和真实使用场景；若没有，回到商品策略，不进入拍摄。",checks:["所有主张能追溯到商品版本和证据来源","用户样本已去标识化且注明来源与局限","优先场景、购买理由与不适用条件已写清","价格、库存、履约、售后信息由商品负责人复核"]},
@@ -163,14 +190,14 @@
   const main = $("#mainContent");
 
   function defaultState(){
-    return {project:{name:"未命名项目",sku:"",market:"",platform:"",owner:"",deadline:"",goal:"",audience:"",offer:"",budget:"",currency:"CNY",price:"",discount:"",cogs:"",commission:"",fulfillment:"",refundRate:"",misc:""},tasks:{},forms:{},assets:[],experiments:[],claims:[],activeWorkflow:0,updatedAt:null};
+    return {project:{name:"未命名项目",sku:"",market:"",platform:"",owner:"",deadline:"",goal:"",audience:"",offer:"",budget:"",currency:"CNY",price:"",discount:"",cogs:"",commission:"",fulfillment:"",refundRate:"",misc:""},tasks:{},forms:{},stageRecords:{},assets:[],experiments:[],claims:[],activeWorkflow:0,updatedAt:null};
   }
   function loadState(){
     const base=defaultState();
     try{
       const saved=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
       if(!saved||typeof saved!=="object")return base;
-      return {...base,...saved,project:{...base.project,...(saved.project||{})},tasks:saved.tasks||{},forms:saved.forms||{},assets:Array.isArray(saved.assets)?saved.assets:[],experiments:Array.isArray(saved.experiments)?saved.experiments:[],claims:Array.isArray(saved.claims)?saved.claims:[]};
+      return {...base,...saved,project:{...base.project,...(saved.project||{})},tasks:saved.tasks||{},forms:saved.forms||{},stageRecords:saved.stageRecords||{},assets:Array.isArray(saved.assets)?saved.assets:[],experiments:Array.isArray(saved.experiments)?saved.experiments:[],claims:Array.isArray(saved.claims)?saved.claims:[]};
     }catch(error){loadWarning = true; return base}
   }
   function saveState(){
@@ -263,30 +290,73 @@
     const primaryTools=tools.slice(0,8),additionalTools=tools.slice(8);
     main.innerHTML=`<div class="view-header"><div class="role-header"><span class="role-avatar" style="color:${role.color}">${role.icon}</span><div class="role-heading"><span class="eyebrow">ROLE WORKSPACE · ${role.title}</span><h1>${esc(role.name)}</h1><p>${esc(role.goal)}</p></div></div><div class="header-actions"><button class="button" data-go="toolbox">所有岗位工具</button></div></div>
       <div class="role-kpis">${role.metrics.map(m=>`<span class="role-kpi"><b>关注</b>${esc(m)}</span>`).join("")}<span class="role-kpi"><b>岗位能力</b>${role.skills.length} 项</span></div>
-      <div class="two-col section-gap"><section class="card card-pad"><div class="card-heading"><div><h2>本岗位工作SOP</h2><p>每项任务都能一键打开对应工具，并将输出纳入项目交付。</p></div><span class="badge">${role.tasks.length} 项关键任务</span></div>${role.tasks.map((task,i)=>`<div class="role-task"><span class="task-step">${String(i+1).padStart(2,"0")}</span><span><b>${esc(task)}</b><p>${esc(role.skills[i]||"岗位协作")} · 完成后记录负责人、日期与可核验证据。</p></span><button class="button small" data-tool="${role.tools[Math.min(i,role.tools.length-1)]}">去执行 →</button></div>`).join("")}</section>
-      <section class="card card-pad"><div class="role-profile"><h3>岗位说明与协作边界</h3><p>${esc(role.profile)}</p></div><div style="margin-top:13px"><div class="card-heading"><div><h2>能力 / Skill 地图</h2><p>点击 Skill 会打开对应工具界面。</p></div></div><div class="skill-chips">${role.skills.map((s,i)=>{const linked=tools[i%tools.length];return `<button class="skill-chip" data-tool="${linked.id}" title="打开：${esc(linked.name)}">${esc(s)} ↗</button>`}).join("")}</div></div><div class="card-heading" style="margin:15px 0 8px"><div><h2>工作质量的衡量方式</h2><p>结合业务目标设定周期、口径和负责数据源。</p></div></div><div class="tag-list">${role.metrics.map(m=>`<span class="tag-pill">${esc(m)}</span>`).join("")}</div></section></div>
+      <div class="two-col section-gap"><section class="card card-pad"><div class="card-heading"><div><h2>本岗位工作SOP</h2><p>每项任务一键打开与任务匹配的工作工具；产出可复制、下载并留在本地。</p></div><span class="badge">${role.tasks.length} 项关键任务</span></div>${role.tasks.map((task,i)=>{const tool=toolById(ROLE_TASK_TOOLS[id]?.[i]||role.tools[Math.min(i,role.tools.length-1)]);return `<div class="role-task"><span class="task-step">${String(i+1).padStart(2,"0")}</span><span><b>${esc(task)}</b><p>${esc(role.skills[i]||"岗位协作")} · 完成后记录负责人、日期与可核验证据。</p></span><button class="button small" data-tool="${tool.id}">打开${esc(tool.name)} →</button></div>`}).join("")}</section>
+      <section class="card card-pad"><div class="role-profile"><h3>岗位说明与协作边界</h3><p>${esc(role.profile)}</p></div><div style="margin-top:13px"><div class="card-heading"><div><h2>能力 / Skill 地图</h2><p>每个能力点直达对应练习 / 交付工具，不再随机跳转。</p></div></div><div class="skill-chips">${role.skills.map((s,i)=>{const linked=toolById(ROLE_SKILLS[id]?.[i]||role.tools[i%role.tools.length]);return `<button class="skill-chip" data-tool="${linked.id}" title="打开：${esc(linked.name)}">${esc(s)} <span class="skill-link-name">${esc(linked.name)}</span> ↗</button>`}).join("")}</div></div><div class="card-heading" style="margin:15px 0 8px"><div><h2>工作质量的衡量方式</h2><p>结合业务目标设定周期、口径和负责数据源。</p></div></div><div class="tag-list">${role.metrics.map(m=>`<span class="tag-pill">${esc(m)}</span>`).join("")}</div></section></div>
       <div class="section-gap"><div class="card-heading"><div><h2>${esc(role.name)} · 可直接使用的工具</h2><p>先展示最常用的 ${primaryTools.length} 个入口；共 ${tools.length} 个相关工具，其他工具按需展开。每个工具先填少量核心项即可生成交付草稿。</p></div></div><div class="tool-grid">${primaryTools.map(toolCard).join("")}</div>${additionalTools.length?`<details class="role-more-tools"><summary>查看其他 ${additionalTools.length} 个相关工具</summary><div class="tool-grid">${additionalTools.map(toolCard).join("")}</div></details>`:""}</div>
       <section class="section-gap card card-pad role-guide-section"><div class="card-heading"><div><span class="eyebrow">ROLE FIELD MANUAL · 可展开按步骤执行</span><h2>${esc(role.name)} · 现场操作手册</h2><p>共 ${ROLE_MANUAL[id].steps.length} 个岗位步骤、${ROLE_MANUAL[id].acceptance.length} 条验收标准；先看摘要，需要落地时再展开。</p></div><span class="badge">${ROLE_MANUAL[id].steps.length} 步</span></div><details class="role-guide"><summary><span>展开岗位日常执行、交付验收与交接要求</span><span>＋</span></summary><div class="role-guide-content"><h3>按顺序执行</h3><ol>${ROLE_MANUAL[id].steps.map(step=>`<li>${esc(step)}</li>`).join("")}</ol><h3>完成前逐项验收</h3><ul>${ROLE_MANUAL[id].acceptance.map(item=>`<li>${esc(item)}</li>`).join("")}</ul><div class="deliverable"><strong>标准交接：</strong>${esc(ROLE_MANUAL[id].handoff)}</div></div></details></section>
       <div class="section-gap card card-pad"><div class="card-heading"><div><h2>跨岗位交接点</h2><p>本岗位的输入和输出要可复核，不能把“已沟通”当作交付。</p></div></div><div class="three-col"><div class="asset-card"><h4>接收前置输入</h4><p>确认商品版本、目标、截止时间、审批边界以及负责决策人；缺信息就先提阻塞项。</p></div><div class="asset-card"><h4>交付必须包含</h4><p>明确版本号、文件/资料位置、结论、证据来源、已知限制和下一位接收人。</p></div><div class="asset-card"><h4>异常时怎么处理</h4><p>停止有风险的传播或花费，保留事实和时间线，按预先约定联系有权限的负责人。</p></div></div></div>`;
   }
   function renderWorkflow(){
-    const active=state.activeWorkflow||0;
+    const active=Math.min(WORKFLOW.length-1,Math.max(0,Number(state.activeWorkflow)||0));
+    state.activeWorkflow=active;
+    const current=WORKFLOW[active];
+    const checked=current.checks.filter((_,i)=>state.tasks[`wf-${active}-${i}`]).length;
+    const completedStages=WORKFLOW.filter((_,i)=>stepDone(i)).length;
     const actions=`<button class="button" data-action="print">打印 / 导出PDF</button><button class="button primary" data-tool="brief">先完善项目简报</button>`;
-    main.innerHTML=`${header("END-TO-END OPERATING PLAYBOOK","全流程 SOP",`从目标和成本开始，到素材归档与下一轮假设为止。展开每个阶段，查看输入、详细操作、交付物、常见返工点、检查清单、岗位和工具。勾选会保存在本机，不等于正式审批。`,actions)}
-      <div class="workflow-layout"><aside class="card workflow-toc"><h3>流程导航 · 7 阶段</h3>${WORKFLOW.map((s,i)=>`<button data-workflow="${i}" class="${i===active?"selected":""}"><span>${String(i+1).padStart(2,"0")}</span><span>${esc(s.title)}</span></button>`).join("")}<p class="source-note" style="padding:5px 7px">阶段检查点完成：${updateProgress()}%</p></aside><div>${WORKFLOW.map(workflowStep).join("")}</div></div>`;
-    $$(".workflow-step").forEach(x=>x.classList.toggle("active-step",Number(x.dataset.step)===active));
+    main.innerHTML=`${header("END-TO-END OPERATING PLAYBOOK","全流程 SOP",`按阶段推进，不必一次读完全部内容。每阶段都提供输入核对、现场执行手册、工具直达、检查点与可保存的交付记录。勾选项是团队自检，不代替正式审批。`,actions)}
+      <section class="workflow-overview card"><div class="workflow-overview-copy"><span class="eyebrow">七阶段 · 从立项到复盘</span><h2>现在进行：${esc(current.title)}</h2><p>${esc(current.goal)}</p></div><div class="workflow-overview-progress"><b>${completedStages}<span> / ${WORKFLOW.length}</span></b><small>阶段检查通过</small><div class="progress-track"><span style="width:${updateProgress()}%"></span></div><small>${checked} / ${current.checks.length} 项当前阶段检查点</small></div></section>
+      <div class="workflow-layout"><aside class="card workflow-toc" aria-label="七阶段导航"><h3>选择阶段 · 已完成 ${completedStages}/${WORKFLOW.length}</h3>${WORKFLOW.map((s,i)=>{const done=s.checks.filter((_,j)=>state.tasks[`wf-${i}-${j}`]).length;return `<button data-workflow="${i}" class="${i===active?"selected":""}" aria-current="${i===active?"step":"false"}"><span>${stepDone(i)?"✓":String(i+1).padStart(2,"0")}</span><span>${esc(s.title)}</span><small>${done}/${s.checks.length}</small></button>`}).join("")}<p class="source-note" style="padding:7px">整体检查点完成：${updateProgress()}%</p></aside><div class="workflow-stage-panel">${WORKFLOW.map(workflowStep).join("")}<div class="workflow-stage-navigation">${active>0?`<button class="button" data-workflow="${active-1}">← 上一阶段</button>`:`<span class="source-note">从第一阶段开始；有阻塞就先记录责任人和处理日期。</span>`}<button class="button primary" data-workflow="${active<WORKFLOW.length-1?active+1:0}">${active<WORKFLOW.length-1?"保存记录并进入下一阶段 →":"回到第一阶段复核 ↑"}</button></div></div></div>`;
+    $$(".workflow-step").forEach(x=>{x.hidden=Number(x.dataset.step)!==active});
   }
   function workflowStep(step,i){
     const linkedTools=workflowTools(i);
-    return `<article class="card workflow-step ${i===(state.activeWorkflow||0)?"active-step":""}" id="workflow-step-${i}" data-step="${i}">
+    const record=state.stageRecords[i]||{};
+    return `<article class="card workflow-step ${i===(state.activeWorkflow||0)?"active-step":""}" id="workflow-step-${i}" data-step="${i}" ${i===(state.activeWorkflow||0)?"":"hidden"}>
       <div class="workflow-step-top"><span class="step-number">${String(i+1).padStart(2,"0")}</span><div><span class="eyebrow">${esc(step.phase)} · ${esc(step.duration)}</span><h2>${esc(step.title)}</h2><p class="step-summary">${esc(step.goal)}</p></div><span class="step-time">${esc(step.owner)}</span></div>
       <div class="step-grid"><div><h3 class="step-subtitle">开始前准备 · 输入资料</h3><ul class="step-list">${step.inputs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h3 class="step-subtitle" style="margin-top:11px">手把手执行顺序</h3><ol class="step-list">${step.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div><aside><div class="step-aside"><div><h4>阶段交付物</h4><p>${esc(step.deliverable)}</p></div><div class="deliverable"><strong>阶段门槛：</strong>${esc(step.gate)}</div></div><div class="inline-notice"><b>常见返工 / 风险：</b>${esc(step.pitfall)}</div></aside></div>
       <details class="field-guide"><summary><span>展开现场执行手册：时间节奏、逐项操作、交接示例</span><span>${FIELD_GUIDE[i].blocks.length} 个微步骤　＋</span></summary><div class="field-guide-body"><div class="field-guide-timeline">${FIELD_GUIDE[i].blocks.map((block,n)=>`<article><span class="guide-index">${String(n+1).padStart(2,"0")}</span><div><h4>${esc(block[0])}</h4><p>${esc(block[1])}</p></div></article>`).join("")}</div><div class="field-guide-bottom"><div><b>可复制的记录范例</b><p>${esc(FIELD_GUIDE[i].example)}</p></div><div><b>交接时当面确认</b><p>${esc(FIELD_GUIDE[i].handoff)}</p></div></div></div></details>
       <div class="step-skills"><span>岗位技能：</span>${ROLE_DATA.filter(r=>step.owner.toLowerCase().includes(r.name.slice(0,2))||linkedTools.some(id=>r.tools.includes(id)||toolById(id)?.roles.includes(r.id))).slice(0,6).map(r=>`<button class="skill-chip" data-role="${r.id}">${esc(r.name)} ↗</button>`).join("")}</div>
       <div class="step-skills"><span>打开工具：</span>${linkedTools.map(id=>{const t=toolById(id);return `<button class="skill-chip" data-tool="${id}">${esc(t.name)} ↗</button>`}).join("")}</div>
+      <section class="stage-record"><div class="card-heading"><div><span class="eyebrow">阶段工作底稿 · 自动保存在本机</span><h3>把执行结果交接清楚</h3><p>先填交付版本和负责人；证据、阻塞和补充说明按需记录。此记录不等同正式审批。</p></div><span class="badge gray">${record.updatedAt?`已更新 ${esc(new Date(record.updatedAt).toLocaleDateString("zh-CN"))}`:"尚未记录"}</span></div><form class="stage-record-form" data-stage-form="${i}"><label class="field"><span>交付物版本 / 团队文件位置</span><input name="artifact" value="${esc(record.artifact||"")}" placeholder="例如：BRIEF-v03 / 团队空间中的文件链接"></label><label class="field"><span>负责人 / 接收岗位</span><input name="handoff" value="${esc(record.handoff||"")}" placeholder="例如：商品策略负责人 → 创意策划"></label><details class="advanced-fields stage-record-advanced"><summary><span>补充期限、证据来源与阻塞事项</span><span class="advanced-count">选填　＋</span></summary><div class="tool-form advanced-fields-grid"><label class="field"><span>计划交付日期</span><input type="date" name="due" value="${esc(record.due||"")}"></label><label class="field full"><span>执行摘要 / 来源 / 未决事项</span><textarea name="notes" placeholder="记录实际完成情况、信息来源、样本边界、还缺什么、谁来解决以及最晚日期。">${esc(record.notes||"")}</textarea></label></div></details><div class="form-actions"><button class="button primary" type="submit">生成阶段交接单</button><button class="button" type="button" data-action="copy-stage" data-id="${i}">复制交接单</button><button class="button" type="button" data-action="download-stage" data-id="${i}">下载交接单</button></div></form><pre class="output-panel stage-record-output" id="stage-output-${i}">${esc(record.output||"")}</pre></section>
       <div class="step-check"><h3 class="step-subtitle">本阶段执行自检 <span class="badge gray">${step.checks.length} 项</span></h3><div class="checklist-mini">${step.checks.map((text,j)=>{const key=`wf-${i}-${j}`;return `<label class="checkline"><input type="checkbox" data-task="${key}" ${state.tasks[key]?"checked":""}><span>${esc(text)}</span></label>`}).join("")}</div></div>
-      <div class="step-bottom"><span class="source-note">${stepDone(i)?"清单已勾选；请确认交付物和阶段门槛。":`已完成 ${step.checks.filter((_,j)=>state.tasks[`wf-${i}-${j}`]).length} / ${step.checks.length} 项`}</span><button class="button small" data-workflow="${Math.min(i+1,WORKFLOW.length-1)}">${i<WORKFLOW.length-1?"下一个阶段 →":"回到复盘起点 ↑"}</button></div>
+      <div class="step-bottom"><span class="source-note">${stepDone(i)?"清单已勾选；仍请负责人核实交付物、证据与阶段门槛。":`阶段检查：${step.checks.filter((_,j)=>state.tasks[`wf-${i}-${j}`]).length} / ${step.checks.length} 项`}</span></div>
     </article>`;
+  }
+  function makeStageRecord(index,values){
+    const stage=WORKFLOW[index];
+    const checks=stage.checks.map((text,i)=>`${state.tasks[`wf-${index}-${i}`]?"[完成]":"[待确认]"} ${text}`).join("\n");
+    return `${stage.phase}｜阶段交接记录
+项目：${state.project.name||"未命名项目"}｜商品SKU：${state.project.sku||"待核对"}
+阶段：${stage.title}｜计划用时：${stage.duration}
+生成时间：${new Date().toLocaleString("zh-CN")}
+
+【本阶段目标】
+${stage.goal}
+
+【执行负责人 / 接收岗位】
+${values.handoff||"待指定"}
+计划交付日期：${values.due||"待确认"}
+
+【交付物与版本 / 位置】
+${values.artifact||"待填写具体版本号、文件名或团队空间位置"}
+预期交付范围：${stage.deliverable}
+
+【执行摘要、证据来源与阻塞事项】
+${values.notes||"待记录已完成工作、来源、边界及未解决问题。"}
+
+【阶段逐项自检】
+${checks}
+
+【阶段验收门槛】
+${stage.gate}
+
+【主要返工风险】
+${stage.pitfall}
+
+【标准交接说明】
+${FIELD_GUIDE[index].handoff}
+
+提示：本记录由本地工作台生成，不构成正式签核；请在团队获准的文档空间完成责任人确认与版本归档。`;
   }
   function toolById(id){return TOOLS.find(t=>t.id===id)}
   function toolCard(tool){
@@ -492,8 +562,30 @@
       default:{
         const tool=toolById(id);
         if(tool?.steps){
-          const inputs=tool.fields.filter(spec=>v[spec.key]).map(spec=>`${spec.label}：${v[spec.key]}`).join("\n")||"核心信息尚未填写；先按下方步骤确认输入，再补充交付记录。";
-          text=`${tool.name}｜执行与交付卡\n${tool.desc}\n\n【输入摘要】\n${inputs}\n\n【逐步执行】\n${tool.steps.map((step,i)=>`${i+1}. ${step}`).join("\n")}\n\n【验收标准】\n${tool.acceptance}\n\n【边界提醒】\n${tool.caution}\n\n项目：${p.name||"待关联"}｜商品：${p.sku||"待关联"}\n输出：${tool.output}。生成内容是工作草稿，请由对应负责人核对后交接。`;
+          const inputs=tool.fields.map(spec=>`${spec.label}：${v[spec.key]||`[待补充：${spec.placeholder||"填写经核实的信息"}]`}`).join("\n");
+          const roleNames=tool.roles.map(roleId=>ROLE_DATA.find(role=>role.id===roleId)?.name).filter(Boolean).join(" / ");
+          text=`${tool.output}｜执行工作底稿
+项目：${p.name||"未命名项目"}｜商品SKU：${p.sku||"待核对"}
+工具：${tool.name}｜责任协作岗位：${roleNames||tool.group}
+生成时间：${new Date().toLocaleString("zh-CN")}
+
+【本次工作目标】
+${tool.desc}
+
+【工作记录 / 交付字段】
+${inputs}
+
+【逐步执行方法】
+${tool.steps.map((step,i)=>`${String(i+1).padStart(2,"0")}. ${step}`).join("\n")}
+
+【交付前验收】
+${tool.acceptance}
+
+【风险与适用边界】
+${tool.caution}
+
+【下一步交接】
+由${roleNames||tool.group}负责人核对商品版本、证据来源、授权和未决事项；补齐标为“待补充”的字段后，关联最终文件版本与接收人，再移交给下一岗位。当前内容是本机生成的工作底稿，不代表审批、法律结论或平台授权。`;
         }else text="暂无此工具的输出生成器。请保存资料并使用团队模板。";
         break;
       }
@@ -547,6 +639,7 @@
     if(cmd==="copy-template"){copyText(templateText(activeTemplate));return}
     if(cmd==="copy-naming"){copyText(TEMPLATE_DATA["素材命名规范"]);return}
     if(cmd==="download-template"){download(`${activeTemplate}.txt`,templateText(activeTemplate));return}
+    if(cmd==="copy-stage"||cmd==="download-stage"){const i=Number(action.dataset.id);const text=state.stageRecords[i]?.output||"";if(!text){toast("先填写交付版本和负责人，再生成阶段交接单。","warning");return}if(cmd==="copy-stage")copyText(text);else download(`阶段${i+1}-${WORKFLOW[i].title}-交接单.txt`,text);return}
     if(cmd==="copy-output"||cmd==="download-output"){const text=$(`#output-${action.dataset.id}`)?.textContent||"";if(!text){toast("先生成工作稿，再复制或下载。","warning");return}if(cmd==="copy-output")copyText(text);else download(`${toolById(action.dataset.id)?.name||"工作稿"}.txt`,text);return}
     if(cmd==="save-form"){const form=$(`[data-tool-form="${action.dataset.id}"]`);if(form){saveToolForm(form);toast("输入已保存在本机")}return}
     if(cmd==="clear-form"){const id=action.dataset.id;if(confirm("清空该工具已保存的输入和输出？")){delete state.forms[id];saveState();go(`tool:${id}`)}return}
@@ -556,6 +649,9 @@
   });
   document.addEventListener("submit",e=>{
     const form=e.target;
+    if(form.matches("[data-stage-form]")){
+      e.preventDefault();const index=Number(form.dataset.stageForm);const values=Object.fromEntries(new FormData(form).entries());const previous=state.stageRecords[index]||{};const record={...previous,...values,updatedAt:new Date().toISOString()};record.output=makeStageRecord(index,record);state.stageRecords[index]=record;saveState();$("#stage-output-"+index).textContent=record.output;toast("阶段交接单已生成并保存在本机");return;
+    }
     if(form.matches("[data-tool-form]")){
       e.preventDefault();const id=form.dataset.toolForm;const values=saveToolForm(form);const text=generateOutput(id,values);outputPanel(id,text);toast("已生成输出并保存输入");return;
     }
@@ -566,6 +662,12 @@
   document.addEventListener("change",e=>{
     if(e.target.matches("[data-task]")){state.tasks[e.target.dataset.task]=e.target.checked;saveState();const step=Number(e.target.closest("[data-step]")?.dataset.step);if(!Number.isNaN(step)&&WORKFLOW[step]){$(".step-bottom .source-note",e.target.closest(".workflow-step")).textContent=stepDone(step)?"清单已勾选；请确认交付物和阶段门槛。":`已完成 ${WORKFLOW[step].checks.filter((_,j)=>state.tasks[`wf-${step}-${j}`]).length} / ${WORKFLOW[step].checks.length} 项`}return}
     if(e.target.matches("[data-quick]")){state.tasks[e.target.dataset.quick]=e.target.checked;saveState();return}
+  });
+  document.addEventListener("input",e=>{
+    const form=e.target.closest("[data-stage-form]");if(!form)return;
+    const index=Number(form.dataset.stageForm);const previous=state.stageRecords[index]||{};
+    state.stageRecords[index]={...previous,...Object.fromEntries(new FormData(form).entries()),updatedAt:new Date().toISOString()};
+    saveState();
   });
   $("#mobileMenu").addEventListener("click",()=>{$("#sidebar").classList.toggle("open");$("#mobileOverlay").classList.toggle("open")});
   $("#mobileOverlay").addEventListener("click",closeMobileNav);
