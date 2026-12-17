@@ -95,6 +95,32 @@
     analyst:{steps:["复核事件定义、分子分母、去重规则、归因窗口、时区和币种。","先检查数据完整性、延迟、异常跳变、重复和订单成熟度。","按曝光、观看、点击、页面、支付、退款和贡献逐段拆漏斗。","同时报告绝对量、比例、样本限制和保护指标。","把观察事实与可能解释分开，并列出至少一个替代解释。","形成可执行决定和下一轮验证计划，保留可复算数据快照。"],acceptance:["每个指标都能追溯到源字段、公式和观测窗口。","结论不越过样本量、实验设计和归因能力边界。","下一步包含变量、owner、时间点和验收指标。"],handoff:"交付数据字典、过滤规则、版本映射、结论边界和可复算导出。"},
     service:{steps:["按SKU和时间段整理咨询、评论、售后主题并删除身份字段。","将问题分类为使用、规格、价格、配送、质量、退款或安全风险。","使用最新商品页和售后政策起草短答，不承诺未批准事项。","识别安全、隐私、质量或系统性误导问题并走升级路径。","定期将重复异议和退款原因反馈给商品、创意与审核岗位。","复核视频预期与客服承接一致，记录修改、owner和关闭日期。"],acceptance:["回复依据和适用范围明确，敏感问题有升级人。","反馈是可追溯主题，不含不必要个人信息。","视频、页面、客服和实际履约承诺一致。"],handoff:"交付脱敏主题、已核实FAQ、客诉风险、升级记录和需要修改的素材/页面清单。"}
   };
+  const ROLE_CHECKLISTS = {
+    lead:[["立项","锁定本轮唯一目标、主指标、保护指标和业务基准。","brief"],["排期","明确唯一负责人、审批人、接收人、期限和关键依赖。","weekly-planner"],["风险","写明预算上限、暂停权限、触发阈值和当班联系人。","risk-register"],["发布","核对素材签核、商品页、库存、追踪和预算均已就绪。","launch-check"],["复盘","按同一数据窗口总结结果、限制、决策与下一步负责人。","retro"]],
+    product:[["版本","冻结在售SKU、包装、说明书、价格和核验日期。","product-card"],["证据","为每条主张记录来源、适用条件、限制和证据缺口。","claim-library"],["供给","复核库存、优惠门槛、履约能力和页面展示一致。","offer-matrix"],["答疑","整理已核实FAQ、规格差异和需要升级的问题。","product-faq"],["交接","给创意、审核和客服交付同一版本的事实资料包。","handoff-card"]],
+    research:[["问题","先写清研究问题将支持什么具体业务决策。","voice-mining"],["样本","标记来源、时间窗、纳入标准、样本量和偏差。","review-coder"],["编码","脱敏后区分用户原话、观察事实和团队解释。","review-coder"],["验证","将高频场景转成可证伪假设和明确验证方法。","experiment-board"],["交接","交付主题证据、样本限制和可执行的创意问题。","retro"]],
+    creative:[["简报","确认目标用户、真实场景、已核实主张和不适用范围。","creative-brief"],["角度","写出有区别的开场方向，不复制竞品表达或素材。","hook-lab"],["脚本","逐段对应口播、画面证据、限制条件和CTA。","script-builder"],["变量","标清基准版本、本轮唯一变化和固定条件。","variant-planner"],["送审","发导演和审核同一版脚本、分镜、禁区和证据清单。","publish-gate"]],
+    director:[["读本","核对脚本版本、商品事实、必拍证据和授权边界。","storyboard"],["排程","按场地、人员、道具、光线和转场预留执行时间。","shoot-plan"],["通告","明确集合信息、分工、联系人、安全和备选方案。","production-call"],["覆盖","现场逐镜确认条次、连续性、证据覆盖和补拍项。","shoot-coverage"],["收工","签收授权记录、场记、素材双备份位置和未决事项。","asset-library"]],
+    shooter:[["设备","检查机身、镜头、电池、存储卡、灯光和收音链路。","equipment-check"],["测试","录制测试片，回放核对曝光、对焦、肤色、反光和声音。","equipment-check"],["拍摄","按镜头单先完整记录演示证据，再补拍辅助镜头。","shot-list"],["场记","记录镜头号、条次、设置、可用状态和需补拍原因。","scene-continuity"],["备份","复制到两个受控位置并抽样播放后再交出存储卡。","asset-library"]],
+    editor:[["签收","确认原片、脚本、场记、商品事实和授权范围齐全。","asset-library"],["粗剪","按问题、演示、证据、限制和CTA完成信息闭环。","edit-review"],["校对","逐字检查口播、字幕、数字、SKU、价格和优惠条件。","caption-studio"],["导出","核对字幕安全区、音频、画幅、码率和文件命名。","export-spec"],["签核","最终导出重新审片，关联唯一版本号和授权记录。","publish-gate"]],
+    compliance:[["适用规则","确认投放地区、平台、商品类目和本次素材版本。","publish-gate"],["主张","逐句核实字幕、口播、封面及画面暗示与证据匹配。","claim-library"],["权利","核对肖像、声音、音乐、字体、场地和第三方素材授权。","rights-check"],["整改","意见定位到时间码，写明风险、修改人、期限和复核项。","safety-review"],["签核","只对最终导出版本记录通过、暂缓或退回结论。","publish-gate"]],
+    media:[["权限","核对账户授权、目标地区、商品链接和操作者身份。","launch-check"],["测量","确认事件、归因窗口、UTM、去重和数据回传。","attribution-check"],["预算","检查已批准额度、日限额、止损阈值和停止权限。","budget-pacing"],["上线","逐项双人复核广告目标、素材、受众、版位和页面。","launch-check"],["巡检","记录花费、库存、审核、链接、异常和每次设置变更。","budget-pacing"]],
+    analyst:[["口径","确认币种、时区、事件定义、归因窗和去重规则。","metric-dictionary"],["质量","检查延迟、缺失、重复、异常跳变和订单成熟度。","attribution-check"],["漏斗","按观看、点击、页面、支付、退款和贡献拆分分析。","metrics"],["比较","注明样本限制、外部干扰和结论不能证明的部分。","experiment-readout"],["决策","交付可复算数据、建议、负责人和下次验证日期。","retro"]],
+    service:[["口径","确认商品版本、价格、配送、退换和售后最新政策。","product-faq"],["脱敏","移除订单号、账号、联系方式和其他不必要身份字段。","review-coder"],["分级","按使用、规格、价格、质量、退款和安全风险分流。","comment-triage"],["答复","只使用有来源的已批准话术；未知事项及时升级。","response-library"],["反馈","汇总重复异议和客诉，反馈商品、创意和审核负责人。","retro"]]
+  };
+  const ROLE_HANDOFF = {
+    lead:{inputs:["已确认的业务目标、SKU、地区、渠道和上线期限","成本基准、库存边界、审批人及预算权限"],outputs:["项目简报、责任人/审批人矩阵、里程碑","决策日志、预算边界、风险责任人与复盘日期"],receivers:"商品策略、用户研究、创意、媒介和每项交付的最终owner。",escalate:"目标冲突、审批人缺席、预算将越界、供给不足或上线监控失效时暂停推进并联系项目决策人。"},
+    product:{inputs:["当前在售SKU、说明书、包装和商品详情页","供应链库存/履约、售后政策、经批准的价格与促销条件"],outputs:["带版本和来源的商品事实卡及主张证据","FAQ、价格库存条件、适用范围和未解决的证据缺口"],receivers:"创意拿事实和限制；审核拿证据和来源；客服/媒介拿页面与优惠的最新版本。",escalate:"参数冲突、批次差异、无法证明的效果主张、库存/价格不确定或质量安全信号须先冻结相关表达。"},
+    research:{inputs:["负责人提出的决策问题和目标用户范围","经授权且已去标识化的评价、咨询、搜索或访谈样本"],outputs:["样本边界、来源日期、编码主题和脱敏摘录","观察与解释分离的洞察、偏差限制及可验证问题"],receivers:"创意用于形成脚本假设；商品用于补充事实/FAQ；负责人据此决定研究或测试优先级。",escalate:"样本包含身份信息、涉及敏感属性、来源授权不明或证据不足以支撑结论时停止传播并升级。"},
+    creative:{inputs:["商品已核验的主张、证据、SKU和不适用条件","用户场景、异议、平台规格、审核禁区和本轮测试目标"],outputs:["带版本号的脚本、逐镜分镜和证据覆盖表","开场变体、唯一测试变量、CTA和审核待确认项"],receivers:"导演/摄影拿可执行镜头和道具需求；审核拿所有明示/暗示主张；媒介拿素材变量映射。",escalate:"脚本需要无证据功效、虚构用户表达、误导性比较或无法实际拍出的证明时退回商品/负责人确认。"},
+    director:{inputs:["已冻结的脚本/分镜版本、商品事实、审核限制","拍摄人员可用时间、场地、设备、道具及授权状态"],outputs:["通告单、场次/镜头安排、场记和现场变更记录","镜头覆盖/补拍清单、授权状态和素材备份签收"],receivers:"摄影拿镜头单/机位/设置要求；剪辑拿条次、可用素材、问题镜头和双备份位置。",escalate:"场地/人员授权缺失、关键证据镜头无法拍摄、设备或安全问题、SKU不符时停止该场次并通知制片owner。"},
+    shooter:{inputs:["导演确认的镜头单、拍摄通告和当前商品实物","设备设置要求、人物/场地授权、存储与备份方案"],outputs:["按镜头号/条次组织的原始素材和拍摄日志","测试设置、异常记录、补拍建议和双份备份核验"],receivers:"剪辑接收只读原片、日志、最佳条次和备份位置；导演接收覆盖率及现场未决项。",escalate:"录音/画面无法满足证据要求、素材损坏、授权不明或双备份失败时立即标记，不可谎报已完成。"},
+    editor:{inputs:["摄影双备份原片、场记、签核脚本及证据台账","有效的音乐/肖像/字体授权、平台规格和变体变量"],outputs:["工程文件、最终母版、字幕文件和版本差异清单","导出参数、素材权利索引、审片意见关闭状态"],receivers:"审核接收精确的最终导出版本；媒介接收已签核素材及版本/实验ID映射。",escalate:"原片缺失、证据镜头断裂、授权过期、版本无法追溯或剪辑会改变演示真实性时暂停交付。"},
+    compliance:{inputs:["最终导出、脚本/字幕、证据来源和适用产品版本","地区/平台/类目要求、价格页面、素材授权和披露信息"],outputs:["关联最终文件版本的通过/退回/暂缓记录","逐项主张、权利核验、修改时间码、责任人和未决风险"],receivers:"媒介只接收核准范围和有效期内的版本；创意/剪辑接收定位明确的整改要求。",escalate:"高风险类目、重大证据缺口、授权争议或规则解释不确定时暂停发布并提交适用专业审核。"},
+    media:{inputs:["签核素材及版本、实验计划、商品链接与预算审批","账户权限、目标事件、归因口径、地区/人群限制和停止方案"],outputs:["上线前双人核对、广告设置和素材映射记录","花费/变更日志、异常处置、同口径数据快照"],receivers:"分析接收带时区/币种/窗口的投放数据；负责人接收预算、异常和停止/续投决策请求。",escalate:"无授权账户操作、追踪失效、页面/库存不符、预算异常或客诉风险触发时按权限停止并立即升级。"},
+    analyst:{inputs:["广告平台、商品、订单/退款等获准数据源及字段说明","素材/实验ID映射、时区、币种、归因窗和指标定义"],outputs:["可复算的漏斗、成本/贡献指标和过滤规则","观察事实、样本边界、替代解释、建议及下次验证计划"],receivers:"负责人用结论作资源决策；媒介用异常诊断修正设置；创意用版本表现提出下一轮假设。",escalate:"数据缺失、口径变更、异常/重复事件、样本不成熟或无法确认权限时标记不确定，不给确定性结论。"},
+    service:{inputs:["当前SKU事实、价格库存、履约承诺和批准的FAQ","已去标识化的咨询、评论、退货与客诉主题"],outputs:["有来源的答复草稿、升级记录和问题主题统计","需要修改的商品页/脚本/客服话术以及跟进owner"],receivers:"商品接收规格/供给问题；创意接收重复异议；审核接收风险用语；负责人接收系统性客诉。",escalate:"安全、隐私、质量、疑似欺诈或大规模履约问题立即升级；不得公开订单/客户身份信息。"}
+  };
 
   const ROLE_SKILLS = {
     lead:[["目标拆解与立项","brief"],["依赖排期与里程碑","weekly-planner"],["单位经济与成本底线","unit-economics"],["预算节奏与止损","budget-pacing"],["风险识别与升级","risk-register"],["跨岗交接与签收","handoff-card"],["实验假设与资源决策","experiment-board"],["发布就绪度检查","launch-check"],["复盘与下一轮优先级","retro"],["审批链与决策权限矩阵","handoff-card"],["资源负载与团队产能盘点","weekly-planner"],["阶段依赖与关键路径","risk-register"],["会议决议、责任人和截止期","handoff-card"],["预算变更与超支审批","budget-pacing"],["目标指标树与保护指标","metric-dictionary"],["上线异常响应和暂停机制","risk-register"],["素材复用周期与到期提醒","asset-retention"],["项目结项与下一轮优先级","retro"]],
@@ -313,14 +339,14 @@
   const main = $("#mainContent");
 
   function defaultState(){
-    return {project:{name:"未命名项目",sku:"",market:"",platform:"",owner:"",deadline:"",goal:"",audience:"",offer:"",budget:"",currency:"CNY",price:"",discount:"",cogs:"",commission:"",fulfillment:"",refundRate:"",misc:""},tasks:{},forms:{},stageRecords:{},assets:[],experiments:[],claims:[],activeWorkflow:0,updatedAt:null};
+    return {project:{name:"未命名项目",sku:"",market:"",platform:"",owner:"",deadline:"",goal:"",audience:"",offer:"",budget:"",currency:"CNY",price:"",discount:"",cogs:"",commission:"",fulfillment:"",refundRate:"",misc:""},tasks:{},roleChecks:{},forms:{},stageRecords:{},assets:[],experiments:[],claims:[],activeWorkflow:0,updatedAt:null};
   }
   function loadState(){
     const base=defaultState();
     try{
       const saved=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
       if(!saved||typeof saved!=="object")return base;
-      return {...base,...saved,project:{...base.project,...(saved.project||{})},tasks:saved.tasks||{},forms:saved.forms||{},stageRecords:saved.stageRecords||{},assets:Array.isArray(saved.assets)?saved.assets:[],experiments:Array.isArray(saved.experiments)?saved.experiments:[],claims:Array.isArray(saved.claims)?saved.claims:[]};
+      return {...base,...saved,project:{...base.project,...(saved.project||{})},tasks:saved.tasks||{},roleChecks:saved.roleChecks&&typeof saved.roleChecks==="object"&&!Array.isArray(saved.roleChecks)?saved.roleChecks:{},forms:saved.forms||{},stageRecords:saved.stageRecords||{},assets:Array.isArray(saved.assets)?saved.assets:[],experiments:Array.isArray(saved.experiments)?saved.experiments:[],claims:Array.isArray(saved.claims)?saved.claims:[]};
     }catch(error){loadWarning = true; return base}
   }
   function saveState(){
@@ -416,15 +442,20 @@
     const skillEntries=ROLE_SKILLS[id]||role.skills.map((skill,i)=>[skill,role.tools[i%role.tools.length]]);
     const externalTools=EXTERNAL_TOOLS.filter(tool=>tool.roles.includes(id));
     const externalCategories=[...new Set(externalTools.map(tool=>tool.category))];
+    const checklist=ROLE_CHECKLISTS[id];
+    const roleCheckState=state.roleChecks[id]||[];
+    const roleCheckDone=checklist.filter((_,i)=>roleCheckState[i]).length;
+    const handoff=ROLE_HANDOFF[id];
     main.innerHTML=`<div class="view-header"><div class="role-header"><span class="role-avatar" style="color:${role.color}">${role.icon}</span><div class="role-heading"><span class="eyebrow">ROLE WORKSPACE · ${role.title}</span><h1>${esc(role.name)}</h1><p>${esc(role.goal)}</p></div></div><div class="header-actions"><button class="button" data-go="toolbox">所有岗位工具</button></div></div>
       <div class="role-kpis"><span class="role-kpi resource-kpi"><b>岗位 Skills</b>${skillEntries.length} 项 · 点击即可开练</span><span class="role-kpi resource-kpi"><b>岗位外部工具</b>${externalTools.length} 个 · 按用途分类直达</span>${role.metrics.map(m=>`<span class="role-kpi"><b>关注</b>${esc(m)}</span>`).join("")}</div>
       <div class="role-resource-grid section-gap"><section class="card card-pad role-resource-panel role-skills-panel"><div class="card-heading"><div><span class="eyebrow">SKILL LIBRARY · 一键开练</span><h2>本岗位 Skill 技能库</h2><p>共 ${skillEntries.length} 项，点击任意技能卡片，直接进入对应的实操工具。</p></div><span class="badge">${skillEntries.length} 项</span></div><div class="skill-chips role-skill-map">${skillEntries.map(([skill,toolId])=>{const linked=toolById(toolId);return `<button class="skill-chip" data-tool="${linked.id}" title="打开：${esc(linked.name)}"><span class="skill-name">${esc(skill)}</span><span class="skill-link-name">打开 ${esc(linked.name)} ↗</span></button>`}).join("")}</div></section>
       <section class="card card-pad role-resource-panel role-external-panel"><div class="card-heading"><div><span class="eyebrow">ROLE-MATCHED EXTERNAL TOOLS · 官网直达</span><h2>本岗位外部工具</h2><p>${externalTools.length} 个按本岗位筛选的官网入口；按工作用途分组，点击新标签页打开。</p></div><span class="badge gray">${externalCategories.length} 类</span></div><label class="role-external-search">⌕ <input id="roleExternalSearch" type="search" placeholder="搜索本岗位工具名称或用途…"></label><div class="role-external-groups" id="roleExternalGroups">${externalCategories.map(category=>{const group=externalTools.filter(tool=>tool.category===category);return `<section class="role-external-category"><div class="role-external-category-heading"><h3>${esc(category)}</h3><span>${group.length}</span></div><div class="role-external-links">${group.map(tool=>`<a class="role-external-link" href="${tool.url}" target="_blank" rel="noopener noreferrer" title="${esc(tool.note)}" data-role-external-item="${esc(`${tool.name} ${tool.category} ${tool.note}`.toLowerCase())}"><span aria-hidden="true">↗</span>${esc(tool.name)}</a>`).join("")}</div></section>`}).join("")}</div><p class="role-external-empty" id="roleExternalEmpty" hidden>没有匹配项，换个关键词试试。</p></section></div>
+      <section class="section-gap card card-pad role-checklist-panel"><div class="card-heading"><div><span class="eyebrow">ROLE RUN · 本机保存</span><h2>${esc(role.name)} · 岗位执行清单</h2><p>按开始前、执行中到交接的顺序推进；每项都附验收结果和对应工具。勾选进度保存在当前浏览器。</p></div><div class="role-checklist-status"><span class="badge role-checklist-count" id="roleChecklistCount">${roleCheckDone}/${checklist.length} 已完成</span><button class="button small" data-action="reset-role-checklist" data-role-id="${id}">重置清单</button></div></div><div class="role-checklist-progress"><span style="width:${Math.round(roleCheckDone/checklist.length*100)}%"></span></div><div class="role-checklist">${checklist.map(([phase,action,toolId],i)=>{const linked=toolById(toolId);return `<div class="role-checklist-row${roleCheckState[i]?" done":""}"><label class="role-checklist-label"><input type="checkbox" data-role-check="${id}" data-check-index="${i}" ${roleCheckState[i]?"checked":""}><span><small>${esc(phase)} · ${String(i+1).padStart(2,"0")}</small><b>${esc(action)}</b><em>验收结果：完成后留下可复核的${esc(linked.output||linked.name)}记录。</em></span></label><button class="button small" data-tool="${linked.id}">打开${esc(linked.name)} →</button></div>`}).join("")}</div></section>
       <div class="two-col section-gap"><section class="card card-pad"><div class="card-heading"><div><h2>本岗位工作SOP</h2><p>每项任务一键打开与任务匹配的工作工具；产出可复制、下载并留在本地。</p></div><span class="badge">${role.tasks.length} 项关键任务</span></div>${role.tasks.map((task,i)=>{const tool=toolById(ROLE_TASK_TOOLS[id]?.[i]||role.tools[Math.min(i,role.tools.length-1)]);return `<div class="role-task"><span class="task-step">${String(i+1).padStart(2,"0")}</span><span><b>${esc(task)}</b><p>${esc(role.skills[i]||"岗位协作")} · 完成后记录负责人、日期与可核验证据。</p></span><button class="button small" data-tool="${tool.id}">打开${esc(tool.name)} →</button></div>`}).join("")}</section>
       <section class="card card-pad"><div class="role-profile"><h3>岗位说明与协作边界</h3><p>${esc(role.profile)}</p></div><div class="card-heading" style="margin:15px 0 8px"><div><h2>工作质量的衡量方式</h2><p>结合业务目标设定周期、口径和负责数据源。</p></div></div><div class="tag-list">${role.metrics.map(m=>`<span class="tag-pill">${esc(m)}</span>`).join("")}</div></section></div>
       <div class="section-gap"><div class="card-heading"><div><h2>${esc(role.name)} · 可直接使用的工具</h2><p>先展示最常用的 ${primaryTools.length} 个入口；共 ${tools.length} 个相关工具，其他工具按需展开。每个工具先填少量核心项即可生成交付草稿。</p></div></div><div class="tool-grid">${primaryTools.map(toolCard).join("")}</div>${additionalTools.length?`<details class="role-more-tools"><summary>查看其他 ${additionalTools.length} 个相关工具</summary><div class="tool-grid">${additionalTools.map(toolCard).join("")}</div></details>`:""}</div>
       <section class="section-gap card card-pad role-guide-section"><div class="card-heading"><div><span class="eyebrow">ROLE FIELD MANUAL · 可展开按步骤执行</span><h2>${esc(role.name)} · 现场操作手册</h2><p>共 ${ROLE_MANUAL[id].steps.length} 个岗位步骤、${ROLE_MANUAL[id].acceptance.length} 条验收标准；先看摘要，需要落地时再展开。</p></div><span class="badge">${ROLE_MANUAL[id].steps.length} 步</span></div><details class="role-guide"><summary><span>展开岗位日常执行、交付验收与交接要求</span><span>＋</span></summary><div class="role-guide-content"><h3>按顺序执行</h3><ol>${ROLE_MANUAL[id].steps.map(step=>`<li>${esc(step)}</li>`).join("")}</ol><h3>完成前逐项验收</h3><ul>${ROLE_MANUAL[id].acceptance.map(item=>`<li>${esc(item)}</li>`).join("")}</ul><div class="deliverable"><strong>标准交接：</strong>${esc(ROLE_MANUAL[id].handoff)}</div></div></details></section>
-      <div class="section-gap card card-pad"><div class="card-heading"><div><h2>跨岗位交接点</h2><p>本岗位的输入和输出要可复核，不能把“已沟通”当作交付。</p></div></div><div class="three-col"><div class="asset-card"><h4>接收前置输入</h4><p>确认商品版本、目标、截止时间、审批边界以及负责决策人；缺信息就先提阻塞项。</p></div><div class="asset-card"><h4>交付必须包含</h4><p>明确版本号、文件/资料位置、结论、证据来源、已知限制和下一位接收人。</p></div><div class="asset-card"><h4>异常时怎么处理</h4><p>停止有风险的传播或花费，保留事实和时间线，按预先约定联系有权限的负责人。</p></div></div></div>`;
+      <div class="section-gap card card-pad"><div class="card-heading"><div><span class="eyebrow">ROLE HANDOFF · 本岗位专属</span><h2>${esc(role.name)} · 上下游交接规范</h2><p>按真实岗位交付关系确认输入、输出、接收人及阻塞升级条件。</p></div></div><div class="role-handoff-grid"><div class="asset-card"><h4>交付前必须收到</h4><ul>${handoff.inputs.map(item=>`<li>${esc(item)}</li>`).join("")}</ul></div><div class="asset-card"><h4>本岗位必须交出</h4><ul>${handoff.outputs.map(item=>`<li>${esc(item)}</li>`).join("")}</ul></div><div class="asset-card"><h4>交给谁 · 接下来做什么</h4><p>${esc(handoff.receivers)}</p></div><div class="asset-card role-handoff-escalation"><h4>阻塞和风险升级</h4><p>${esc(handoff.escalate)}</p></div></div></div>`;
     const externalSearch=$("#roleExternalSearch");
     externalSearch.addEventListener("input",()=>{
       const query=externalSearch.value.trim().toLocaleLowerCase();
@@ -784,6 +815,7 @@ ${tool.caution}
     if(cmd==="export-project"){exportProject();return}
     if(cmd==="export-assets"){exportAssets();return}
     if(cmd==="print"){window.print();return}
+    if(cmd==="reset-role-checklist"){const id=action.dataset.roleId;if(!ROLE_CHECKLISTS[id])return;state.roleChecks[id]=[];saveState();renderRole(id);toast("岗位执行清单已重置");return}
     if(cmd==="copy-template"){copyText(templateText(activeTemplate));return}
     if(cmd==="copy-naming"){copyText(TEMPLATE_DATA["素材命名规范"]);return}
     if(cmd==="download-template"){download(`${activeTemplate}.txt`,templateText(activeTemplate));return}
@@ -808,6 +840,18 @@ ${tool.caution}
     }
   });
   document.addEventListener("change",e=>{
+    if(e.target.matches("[data-role-check]")){
+      const id=e.target.dataset.roleCheck,index=Number(e.target.dataset.checkIndex),items=ROLE_CHECKLISTS[id];
+      if(!items||!Number.isInteger(index)||index<0||index>=items.length)return;
+      if(!Array.isArray(state.roleChecks[id]))state.roleChecks[id]=[];
+      state.roleChecks[id][index]=e.target.checked;
+      saveState();
+      const completed=items.filter((_,i)=>state.roleChecks[id][i]).length;
+      $("#roleChecklistCount").textContent=`${completed}/${items.length} 已完成`;
+      $(".role-checklist-progress span").style.width=`${Math.round(completed/items.length*100)}%`;
+      e.target.closest(".role-checklist-row").classList.toggle("done",e.target.checked);
+      return;
+    }
     if(e.target.matches("[data-task]")){state.tasks[e.target.dataset.task]=e.target.checked;saveState();const step=Number(e.target.closest("[data-step]")?.dataset.step);if(!Number.isNaN(step)&&WORKFLOW[step]){$(".step-bottom .source-note",e.target.closest(".workflow-step")).textContent=stepDone(step)?"清单已勾选；请确认交付物和阶段门槛。":`已完成 ${WORKFLOW[step].checks.filter((_,j)=>state.tasks[`wf-${step}-${j}`]).length} / ${WORKFLOW[step].checks.length} 项`}return}
     if(e.target.matches("[data-quick]")){state.tasks[e.target.dataset.quick]=e.target.checked;saveState();return}
   });

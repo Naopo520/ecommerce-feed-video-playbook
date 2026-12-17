@@ -527,3 +527,32 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .role-resource-panel .card-heading h2 { font-size: 14px; }
   .role-external-link { font-size: 10px; }
 }
+.role-checklist-panel .card-heading { align-items: flex-start; }
+.role-checklist-panel .card-heading h2 { margin-top: 3px; font-size: 15px; }
+.role-checklist-panel .card-heading p { max-width: 650px; font-size: 10px; line-height: 1.65; }
+.role-checklist-status { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+.role-checklist-count { font-variant-numeric: tabular-nums; }
+.role-checklist-progress { height: 5px; margin: 2px 0 12px; overflow: hidden; border-radius: 99px; background: #edf1ed; }
+.role-checklist-progress span { display: block; height: 100%; border-radius: inherit; background: #39835b; transition: width .2s ease; }
+.role-checklist { display: grid; gap: 7px; }
+.role-checklist-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 10px 11px; border: 1px solid #e8ece8; border-radius: 10px; background: #fff; }
+.role-checklist-row.done { border-color: #d7e7d8; background: #f7faf6; }
+.role-checklist-label { display: flex; align-items: flex-start; gap: 9px; min-width: 0; cursor: pointer; }
+.role-checklist-label input { width: 14px; height: 14px; margin: 3px 0 0; accent-color: #287650; flex: 0 0 auto; }
+.role-checklist-label > span { display: grid; gap: 3px; min-width: 0; }
+.role-checklist-label small { color: #78877c; font-size: 8px; font-weight: 750; letter-spacing: .2px; }
+.role-checklist-label b { color: #394a3e; font-size: 10px; line-height: 1.55; }
+.role-checklist-label em { color: #7b877e; font-size: 8px; font-style: normal; line-height: 1.5; }
+.role-checklist-row.done .role-checklist-label b { color: #748278; }
+.role-handoff-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+.role-handoff-grid .asset-card { padding: 12px; background: #fbfcfa; }
+.role-handoff-grid .asset-card ul { display: grid; gap: 5px; margin: 7px 0 0; padding-left: 16px; }
+.role-handoff-grid .asset-card li { color: #657269; font-size: 9px; line-height: 1.6; }
+.role-handoff-grid .asset-card p { font-size: 9px; line-height: 1.7; }
+.role-handoff-escalation { border-color: #f0e5d7; background: #fdfaf5 !important; }
+@media (max-width: 600px) {
+  .role-checklist-status { align-items: flex-end; flex-direction: column; }
+  .role-checklist-row { grid-template-columns: minmax(0,1fr); align-items: start; }
+  .role-checklist-row > .button { justify-self: start; margin-left: 23px; }
+  .role-handoff-grid { grid-template-columns: 1fr; }
+}
