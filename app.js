@@ -97,17 +97,17 @@
   };
 
   const ROLE_SKILLS = {
-    lead:["brief","weekly-planner","unit-economics","handoff-card","risk-register"],
-    product:["product-card","claim-library","review-coder","offer-matrix","landing-audit"],
-    research:["voice-mining","review-coder","audience-map","objection-map","experiment-board"],
-    creative:["angle-matrix","hook-lab","script-builder","script-builder","variant-planner"],
-    director:["weekly-planner","storyboard","shot-list","production-call","shoot-plan"],
-    shooter:["equipment-check","location-scout","scene-continuity","shoot-coverage","asset-library"],
-    editor:["edit-review","caption-studio","subtitle-safe-area","export-spec","asset-retention"],
-    compliance:["safety-review","claim-library","rights-check","publish-gate","asset-retention"],
-    media:["launch-check","budget-planner","campaign-naming","budget-pacing","attribution-check"],
-    analyst:["metric-dictionary","metrics","creative-score","experiment-readout","retro"],
-    service:["comment-triage","response-library","product-faq","customer-journey","retro"],
+    lead:[["目标拆解与立项","brief"],["依赖排期与里程碑","weekly-planner"],["单位经济与成本底线","unit-economics"],["预算节奏与止损","budget-pacing"],["风险识别与升级","risk-register"],["跨岗交接与签收","handoff-card"],["实验假设与资源决策","experiment-board"],["发布就绪度检查","launch-check"],["复盘与下一轮优先级","retro"]],
+    product:[["商品版本与事实核验","product-card"],["主张证据链管理","claim-library"],["评价主题归纳","review-coder"],["规格与替代品比较","product-compare"],["优惠与组合条件核对","offer-matrix"],["商品FAQ与升级边界","product-faq"],["商品页与视频一致性","landing-audit"],["单品成本和贡献测算","unit-economics"],["用户原话与异议归纳","voice-mining"]],
+    research:[["研究问题与原话整理","voice-mining"],["样本边界与主题编码","review-coder"],["用户任务与场景画布","audience-map"],["购买到售后旅程分析","customer-journey"],["异议分类与证据需求","objection-map"],["公开竞品素材拆解","competitor-teardown"],["洞察转可证伪假设","angle-matrix"],["实验设计与变量控制","experiment-board"],["证据缺口与待验证问题","product-faq"]],
+    creative:[["创意任务书与单一主张","creative-brief"],["开场钩子与场景相关性","hook-lab"],["短视频脚本与节奏结构","script-builder"],["脚本转分镜与画面调度","storyboard"],["脚本覆盖与镜头拆解","shot-list"],["单变量素材变体设计","variant-planner"],["多版本广告文案","ad-copy-variants"],["封面首帧与安全区规划","thumbnail-plan"],["FAQ问题转可拍镜头","faq-video-map"]],
+    director:[["周排期与拍摄依赖","weekly-planner"],["拍摄通告与人员调度","production-call"],["场地勘景与备选方案","location-scout"],["脚本分镜与机位计划","storyboard"],["镜头单与证据覆盖","shot-list"],["拍摄日程与设备安排","shoot-plan"],["场次连续性和场记","scene-continuity"],["开拍设备与音频检查","equipment-check"],["漏拍识别与补拍排序","shoot-coverage"]],
+    shooter:[["拍摄设备与音频测试","equipment-check"],["场地光线与收音勘察","location-scout"],["场次、道具与手部连续性","scene-continuity"],["拍摄时间与备份计划","shoot-plan"],["景别、机位与镜头覆盖","shot-list"],["素材可用性和补拍记录","shoot-coverage"],["口播整理与字幕断句","caption-studio"],["原片和版本资产登记","asset-library"],["素材权利和复用期限","asset-retention"]],
+    editor:[["粗剪逻辑与成片审片","edit-review"],["口播拆句与字幕整理","caption-studio"],["字幕安全区与手机端可读性","subtitle-safe-area"],["平台规格与多版本导出","export-spec"],["事实、主张和隐含表达预检","safety-review"],["素材权利及授权范围核验","rights-check"],["变体差异和工程版本管理","variant-planner"],["母版归档与复用权限","asset-retention"],["素材结构化评审","creative-score"]],
+    compliance:[["视频文字与画面风险预检","safety-review"],["逐条主张和证据范围审核","claim-library"],["肖像、音乐和第三方素材授权","rights-check"],["最终版本发布签核","publish-gate"],["商品页价格与承诺一致性","landing-audit"],["优惠条件和有效期核对","offer-matrix"],["风险触发与暂停责任人","risk-register"],["素材授权到期与复用限制","asset-retention"],["评论与上线后风险分类","comment-triage"]],
+    media:[["保本边界与目标CPA","unit-economics"],["预算拆分与每日节奏","budget-planner"],["UTM链接和命名规则","utm-builder"],["广告组与素材命名规范","campaign-naming"],["上线前双人核验","launch-check"],["花费巡检和暂停条件","budget-pacing"],["归因窗口与事件质量检查","attribution-check"],["测试组、对照和唯一变量","experiment-board"],["漏斗成本与贡献表现","metrics"]],
+    analyst:[["事件、指标与计算口径字典","metric-dictionary"],["漏斗、CPA和贡献计算","metrics"],["归因、去重与数据延迟检查","attribution-check"],["素材质量的结构化评审","creative-score"],["实验结论和样本边界","experiment-readout"],["假设、对照及观察窗口","experiment-board"],["证据、解释与行动复盘","retro"],["素材版本和结果映射","campaign-naming"],["成本和贡献毛利校验","unit-economics"]],
+    service:[["评论、客诉与风险分级","comment-triage"],["客服答复和升级话术","response-library"],["已核实商品FAQ","product-faq"],["真实异议与证据映射","objection-map"],["曝光到售后的体验断点","customer-journey"],["评价主题与样本边界","review-coder"],["服务承诺的证据核对","claim-library"],["安全或系统问题升级","risk-register"],["客诉反馈到素材迭代","retro"]],
   };
   const ROLE_TASK_TOOLS = {
     lead:["brief","unit-economics","experiment-board"],
@@ -168,14 +168,56 @@
   };
 
   const EXTERNAL_TOOLS = [
-    {name:"Canva",category:"设计与封面",url:"https://www.canva.com/",note:"用于封面、简单版式与协同审阅；商用素材和字体请逐项核对授权。"},
-    {name:"CapCut / 剪映",category:"剪辑与字幕",url:"https://www.capcut.com/",note:"剪辑/字幕入口；云端和本地功能、商用音乐授权以所在地区和当前条款为准。"},
-    {name:"Google Sheets",category:"表格与协作",url:"https://sheets.google.com/",note:"可将工作台导出的CSV上传做多人协作；按团队权限和隐私制度共享。"},
-    {name:"Google Trends",category:"公开趋势研究",url:"https://trends.google.com/trends/",note:"探索公开搜索趋势，不代表销量或因果关系。"},
-    {name:"Meta Ads Manager",category:"广告投放",url:"https://www.facebook.com/adsmanager/",note:"广告账户需要用户自己登录及相应授权；本工作台不会代替账户下单。"},
-    {name:"TikTok Ads Manager",category:"广告投放",url:"https://ads.tiktok.com/",note:"根据地区选择官方入口并核对当前广告政策和账户权限。"},
-    {name:"YouTube Studio",category:"发布与分析",url:"https://studio.youtube.com/",note:"管理自己有权访问的频道与视频数据。"},
-    {name:"Meta Business Suite",category:"发布与分析",url:"https://business.facebook.com/",note:"需要组织授权；发布前再检查广告、内容和商业资产权限。"},
+    {name:"飞书",category:"项目协作与审批",url:"https://www.feishu.cn/",roles:["lead","product","research","creative","director","shooter","editor","compliance","media","analyst","service"],note:"适合项目文档、日历、会议纪要和跨岗签收；组织空间、审批和可见范围由管理员配置。"},
+    {name:"钉钉",category:"项目协作与审批",url:"https://www.dingtalk.com/",roles:["lead","product","director","shooter","media","service"],note:"可用于团队任务、排期和审批流；外部协作者权限按组织规范设置。"},
+    {name:"企业微信",category:"项目协作与审批",url:"https://work.weixin.qq.com/",roles:["lead","product","research","compliance","media","service"],note:"适合组织内沟通和客户服务协作；客户资料和聊天记录按隐私制度管理。"},
+    {name:"Notion",category:"项目协作与审批",url:"https://www.notion.so/",roles:["lead","product","research","creative","director","editor","compliance","analyst"],note:"可搭建项目资料库、决策记录和复盘文档；共享前检查工作区权限。"},
+    {name:"Trello",category:"项目协作与审批",url:"https://trello.com/",roles:["lead","director","creative","editor","media"],note:"用看板跟踪脚本、拍摄、审核和上线状态；不要把卡片状态当作正式签核。"},
+    {name:"Asana",category:"项目协作与审批",url:"https://asana.com/",roles:["lead","director","creative","media","analyst"],note:"适合里程碑、负责人和依赖管理；按团队实际订阅和权限使用。"},
+    {name:"ClickUp",category:"项目协作与审批",url:"https://clickup.com/",roles:["lead","creative","director","editor","media"],note:"可汇总任务、文档和排期；正式交付仍应遵守团队版本归档规则。"},
+    {name:"Jira",category:"项目协作与审批",url:"https://www.atlassian.com/software/jira",roles:["lead","analyst","media","product"],note:"适合多依赖项目、数据/追踪问题和上线缺陷分派；按团队工作流配置。"},
+    {name:"Miro",category:"项目协作与审批",url:"https://miro.com/",roles:["research","creative","lead","product"],note:"用于用户旅程、创意发散和跨岗评审；导入白板前先移除个人信息。"},
+    {name:"Airtable",category:"项目协作与审批",url:"https://airtable.com/",roles:["lead","product","research","director","analyst"],note:"适合结构化管理素材、实验和样本索引；不替代团队规定的数据权限。"},
+    {name:"Google Sheets",category:"项目协作与审批",url:"https://sheets.google.com/",roles:["lead","product","research","director","media","analyst","service"],note:"可将工作台导出的CSV放入团队表格协作；共享前核对链接范围和个人信息。"},
+    {name:"Google Drive",category:"项目协作与审批",url:"https://drive.google.com/",roles:["lead","director","shooter","editor","compliance","analyst"],note:"用于存放获准共享的简报、工程和审核记录；公开链接可能被任何人访问。"},
+    {name:"Dropbox",category:"项目协作与审批",url:"https://www.dropbox.com/",roles:["director","shooter","editor","compliance"],note:"适合大文件交接和版本归档；先确认外部接收人、链接有效期与下载权限。"},
+    {name:"ChatGPT",category:"创意研究与AI辅助",url:"https://chatgpt.com/",roles:["research","creative","product","lead","service"],note:"可辅助整理公开信息、扩写创意和生成问题清单；不要粘贴客户隐私、凭证或未公开机密，事实与合规需人工核验。"},
+    {name:"Claude",category:"创意研究与AI辅助",url:"https://claude.ai/",roles:["research","creative","product","compliance","analyst"],note:"可辅助长文本归纳和结构化草稿；先脱敏并按组织AI数据政策判断是否允许上传。"},
+    {name:"Gemini",category:"创意研究与AI辅助",url:"https://gemini.google.com/",roles:["research","creative","product","lead"],note:"可用于创意变体与资料整理；模型输出不等于已核实商品事实或法规结论。"},
+    {name:"Google Trends",category:"市场与竞品研究",url:"https://trends.google.com/trends/",roles:["research","product","creative","analyst"],note:"探索公开搜索兴趣变化；指数不是销量、市场规模、用户代表性或因果证据。"},
+    {name:"百度指数",category:"市场与竞品研究",url:"https://index.baidu.com/v2/index.html",roles:["research","product","creative","analyst"],note:"查看百度搜索趋势线索；数据口径、可见范围和样本偏差需另外核实。"},
+    {name:"TikTok Creative Center",category:"市场与竞品研究",url:"https://ads.tiktok.com/business/creativecenter/",roles:["research","creative","media"],note:"浏览公开趋势和广告创意示例；用于观察结构，不下载仿制未授权内容。"},
+    {name:"Meta 广告资料库",category:"市场与竞品研究",url:"https://www.facebook.com/ads/library/",roles:["research","creative","compliance","media"],note:"查看公开广告信息并记录地区、时间和来源；不能据此推断对方真实投放效果。"},
+    {name:"Google Ads 透明度中心",category:"市场与竞品研究",url:"https://adstransparency.google.com/",roles:["research","creative","compliance","media"],note:"查询公开广告样例；只做观察和原创测试，不复制素材或受保护表达。"},
+    {name:"Google Keyword Planner",category:"市场与竞品研究",url:"https://ads.google.com/home/tools/keyword-planner/",roles:["research","product","media"],note:"规划搜索词和需求探索；账户估算不是实际销量或承诺结果。"},
+    {name:"Canva",category:"视觉设计与封面",url:"https://www.canva.com/",roles:["creative","editor","product","lead"],note:"用于封面、简单版式和协同审阅；商用素材、字体及模板许可逐项核对。"},
+    {name:"Figma",category:"视觉设计与封面",url:"https://www.figma.com/",roles:["creative","editor","product","compliance"],note:"适合脚本视觉稿、封面和页面协作；导出前检查组件、字体和图片权利。"},
+    {name:"Adobe Express",category:"视觉设计与封面",url:"https://www.adobe.com/express/",roles:["creative","editor","product"],note:"可快速制作社媒图文和短视频包装；确认素材许可与目标平台规格。"},
+    {name:"CapCut / 剪映",category:"拍摄剪辑与审片",url:"https://www.capcut.com/",roles:["editor","shooter","creative"],note:"提供剪辑和字幕制作入口；功能、云端处理、商业音乐许可因地区和版本而异。"},
+    {name:"Adobe Premiere Pro",category:"拍摄剪辑与审片",url:"https://www.adobe.com/products/premiere.html",roles:["editor","director"],note:"专业剪辑与多版本时间线工具；按团队工程、代理文件与导出规范管理。"},
+    {name:"DaVinci Resolve",category:"拍摄剪辑与审片",url:"https://www.blackmagicdesign.com/products/davinciresolve",roles:["editor","shooter"],note:"用于剪辑、调色和声音后期；先验证团队设备性能与项目协作方式。"},
+    {name:"Descript",category:"拍摄剪辑与审片",url:"https://www.descript.com/",roles:["editor","creative"],note:"适合基于转录整理口播和剪辑；处理前确认语音数据上传与授权规则。"},
+    {name:"Audacity",category:"拍摄剪辑与审片",url:"https://www.audacityteam.org/",roles:["shooter","editor"],note:"用于本地音频编辑和降噪；保留原始录音并记录处理版本。"},
+    {name:"Frame.io",category:"拍摄剪辑与审片",url:"https://frame.io/",roles:["director","editor","compliance","lead"],note:"适合时间码批注、审片和版本反馈；审阅链接需设置正确的访问权限。"},
+    {name:"Google Fonts",category:"音乐、素材与授权",url:"https://fonts.google.com/",roles:["creative","editor","compliance"],note:"查询字体并核对具体字体的许可证、嵌入方式和商用条件。"},
+    {name:"Creative Commons 搜索",category:"音乐、素材与授权",url:"https://search.creativecommons.org/",roles:["creative","editor","compliance"],note:"发现可检索的开放许可素材；仍需逐个回到来源核实署名、改编和商业使用条件。"},
+    {name:"Pexels",category:"音乐、素材与授权",url:"https://www.pexels.com/",roles:["creative","editor"],note:"查找可用图片/视频素材；下载前阅读当前许可并保存来源记录。"},
+    {name:"Pixabay",category:"音乐、素材与授权",url:"https://pixabay.com/",roles:["creative","editor"],note:"查找图片、视频和音效线索；逐项确认许可、商标、人物和再分发限制。"},
+    {name:"Epidemic Sound",category:"音乐、素材与授权",url:"https://www.epidemicsound.com/",roles:["editor","compliance","creative"],note:"音乐订阅和授权可能受频道、地区、期限和客户账户范围限制；留存许可凭证。"},
+    {name:"ElevenLabs",category:"音乐、素材与授权",url:"https://elevenlabs.io/",roles:["creative","editor"],note:"语音生成/处理入口；仅使用有权使用的声音，取得必要同意并核对商业授权。"},
+    {name:"Meta Ads Manager",category:"广告投放与发布",url:"https://www.facebook.com/adsmanager/",roles:["media","lead","analyst"],note:"需要账户登录和组织授权；本工作台不会连接账户、代替审批或创建广告。"},
+    {name:"Meta Business Suite",category:"广告投放与发布",url:"https://business.facebook.com/",roles:["media","service","lead"],note:"管理有权限的业务资产和发布；发布前复核品牌、页面和账户权限。"},
+    {name:"TikTok Ads Manager",category:"广告投放与发布",url:"https://ads.tiktok.com/",roles:["media","lead","analyst"],note:"根据投放地区选官方入口，核对账户授权、广告政策和当前事件设置。"},
+    {name:"Google Ads",category:"广告投放与发布",url:"https://ads.google.com/",roles:["media","analyst","lead"],note:"需要广告账户授权；预算、受众、素材和转化操作均由获批人员执行。"},
+    {name:"YouTube Studio",category:"广告投放与发布",url:"https://studio.youtube.com/",roles:["media","editor","analyst"],note:"管理自己获授权的频道内容与分析数据；发布前核对版权和受众设置。"},
+    {name:"Shopify",category:"广告投放与发布",url:"https://www.shopify.com/",roles:["product","media","service"],note:"适用于使用Shopify的商家管理商品和店铺；页面入口不代表本站已连接店铺。"},
+    {name:"Google Merchant Center",category:"广告投放与发布",url:"https://merchants.google.com/",roles:["product","media"],note:"管理获授权的商品数据源；按当前政策核实价格、库存与商品信息同步。"},
+    {name:"Google Analytics",category:"数据分析与追踪",url:"https://analytics.google.com/",roles:["analyst","media","lead"],note:"需有分析账号权限；事件、归因和隐私设置按组织与地区要求配置。"},
+    {name:"Looker Studio",category:"数据分析与追踪",url:"https://lookerstudio.google.com/",roles:["analyst","lead","media"],note:"可连接获准的数据源做报表；分享报表前检查数据源凭证和查看者权限。"},
+    {name:"Google Tag Manager",category:"数据分析与追踪",url:"https://tagmanager.google.com/",roles:["analyst","media"],note:"仅由获授权的技术/分析人员发布标签；变更前走测试、审批和回滚流程。"},
+    {name:"Google Tag Assistant",category:"数据分析与追踪",url:"https://tagassistant.google.com/",roles:["analyst","media"],note:"辅助验证标签触发；测试站点和事件数据应遵守隐私同意及内部规范。"},
+    {name:"Microsoft Clarity",category:"数据分析与追踪",url:"https://clarity.microsoft.com/",roles:["analyst","product","research"],note:"用于网站体验诊断；启用前确认同意机制、敏感字段屏蔽和录制策略。"},
+    {name:"Hotjar",category:"数据分析与追踪",url:"https://www.hotjar.com/",roles:["analyst","product","research"],note:"用于用户体验反馈与行为分析；开启录制/问卷前配置脱敏、告知与权限。"},
   ];
 
   let state = loadState();
@@ -288,11 +330,15 @@
     const toolIds=[...new Set([...role.tools,...TOOLS.filter(tool=>tool.roles.includes(id)).map(tool=>tool.id)])];
     const tools=toolIds.map(toolById).filter(Boolean);
     const primaryTools=tools.slice(0,8),additionalTools=tools.slice(8);
+    const skillEntries=ROLE_SKILLS[id]||role.skills.map((skill,i)=>[skill,role.tools[i%role.tools.length]]);
+    const externalTools=EXTERNAL_TOOLS.filter(tool=>tool.roles.includes(id));
+    const primaryExternalTools=externalTools.slice(0,6),additionalExternalTools=externalTools.slice(6);
     main.innerHTML=`<div class="view-header"><div class="role-header"><span class="role-avatar" style="color:${role.color}">${role.icon}</span><div class="role-heading"><span class="eyebrow">ROLE WORKSPACE · ${role.title}</span><h1>${esc(role.name)}</h1><p>${esc(role.goal)}</p></div></div><div class="header-actions"><button class="button" data-go="toolbox">所有岗位工具</button></div></div>
-      <div class="role-kpis">${role.metrics.map(m=>`<span class="role-kpi"><b>关注</b>${esc(m)}</span>`).join("")}<span class="role-kpi"><b>岗位能力</b>${role.skills.length} 项</span></div>
+      <div class="role-kpis">${role.metrics.map(m=>`<span class="role-kpi"><b>关注</b>${esc(m)}</span>`).join("")}<span class="role-kpi"><b>岗位能力</b>${skillEntries.length} 项</span></div>
       <div class="two-col section-gap"><section class="card card-pad"><div class="card-heading"><div><h2>本岗位工作SOP</h2><p>每项任务一键打开与任务匹配的工作工具；产出可复制、下载并留在本地。</p></div><span class="badge">${role.tasks.length} 项关键任务</span></div>${role.tasks.map((task,i)=>{const tool=toolById(ROLE_TASK_TOOLS[id]?.[i]||role.tools[Math.min(i,role.tools.length-1)]);return `<div class="role-task"><span class="task-step">${String(i+1).padStart(2,"0")}</span><span><b>${esc(task)}</b><p>${esc(role.skills[i]||"岗位协作")} · 完成后记录负责人、日期与可核验证据。</p></span><button class="button small" data-tool="${tool.id}">打开${esc(tool.name)} →</button></div>`}).join("")}</section>
-      <section class="card card-pad"><div class="role-profile"><h3>岗位说明与协作边界</h3><p>${esc(role.profile)}</p></div><div style="margin-top:13px"><div class="card-heading"><div><h2>能力 / Skill 地图</h2><p>每个能力点直达对应练习 / 交付工具，不再随机跳转。</p></div></div><div class="skill-chips">${role.skills.map((s,i)=>{const linked=toolById(ROLE_SKILLS[id]?.[i]||role.tools[i%role.tools.length]);return `<button class="skill-chip" data-tool="${linked.id}" title="打开：${esc(linked.name)}">${esc(s)} <span class="skill-link-name">${esc(linked.name)}</span> ↗</button>`}).join("")}</div></div><div class="card-heading" style="margin:15px 0 8px"><div><h2>工作质量的衡量方式</h2><p>结合业务目标设定周期、口径和负责数据源。</p></div></div><div class="tag-list">${role.metrics.map(m=>`<span class="tag-pill">${esc(m)}</span>`).join("")}</div></section></div>
+      <section class="card card-pad"><div class="role-profile"><h3>岗位说明与协作边界</h3><p>${esc(role.profile)}</p></div><div style="margin-top:13px"><div class="card-heading"><div><h2>能力 / Skill 地图</h2><p>${skillEntries.length} 项岗位能力；每项都直达对应练习 / 交付工具。</p></div></div><div class="skill-chips role-skill-map">${skillEntries.map(([skill,toolId])=>{const linked=toolById(toolId);return `<button class="skill-chip" data-tool="${linked.id}" title="打开：${esc(linked.name)}"><span class="skill-name">${esc(skill)}</span><span class="skill-link-name">${esc(linked.name)}</span><span aria-hidden="true">↗</span></button>`}).join("")}</div></div><div class="card-heading" style="margin:15px 0 8px"><div><h2>工作质量的衡量方式</h2><p>结合业务目标设定周期、口径和负责数据源。</p></div></div><div class="tag-list">${role.metrics.map(m=>`<span class="tag-pill">${esc(m)}</span>`).join("")}</div></section></div>
       <div class="section-gap"><div class="card-heading"><div><h2>${esc(role.name)} · 可直接使用的工具</h2><p>先展示最常用的 ${primaryTools.length} 个入口；共 ${tools.length} 个相关工具，其他工具按需展开。每个工具先填少量核心项即可生成交付草稿。</p></div></div><div class="tool-grid">${primaryTools.map(toolCard).join("")}</div>${additionalTools.length?`<details class="role-more-tools"><summary>查看其他 ${additionalTools.length} 个相关工具</summary><div class="tool-grid">${additionalTools.map(toolCard).join("")}</div></details>`:""}</div>
+      <div class="section-gap role-external-tools"><div class="card-heading"><div><h2>${esc(role.name)} · 外部工具与官网 Skills</h2><p>${externalTools.length} 个当前岗位相关入口；点击在新标签页打开官网。账号登录、授权和付费在对应服务处理。</p></div><span class="badge gray">官方外链</span></div><div class="tool-grid">${primaryExternalTools.map(externalToolCard).join("")}</div>${additionalExternalTools.length?`<details class="role-more-tools"><summary>查看其他 ${additionalExternalTools.length} 个岗位相关外部工具</summary><div class="tool-grid">${additionalExternalTools.map(externalToolCard).join("")}</div></details>`:""}</div>
       <section class="section-gap card card-pad role-guide-section"><div class="card-heading"><div><span class="eyebrow">ROLE FIELD MANUAL · 可展开按步骤执行</span><h2>${esc(role.name)} · 现场操作手册</h2><p>共 ${ROLE_MANUAL[id].steps.length} 个岗位步骤、${ROLE_MANUAL[id].acceptance.length} 条验收标准；先看摘要，需要落地时再展开。</p></div><span class="badge">${ROLE_MANUAL[id].steps.length} 步</span></div><details class="role-guide"><summary><span>展开岗位日常执行、交付验收与交接要求</span><span>＋</span></summary><div class="role-guide-content"><h3>按顺序执行</h3><ol>${ROLE_MANUAL[id].steps.map(step=>`<li>${esc(step)}</li>`).join("")}</ol><h3>完成前逐项验收</h3><ul>${ROLE_MANUAL[id].acceptance.map(item=>`<li>${esc(item)}</li>`).join("")}</ul><div class="deliverable"><strong>标准交接：</strong>${esc(ROLE_MANUAL[id].handoff)}</div></div></details></section>
       <div class="section-gap card card-pad"><div class="card-heading"><div><h2>跨岗位交接点</h2><p>本岗位的输入和输出要可复核，不能把“已沟通”当作交付。</p></div></div><div class="three-col"><div class="asset-card"><h4>接收前置输入</h4><p>确认商品版本、目标、截止时间、审批边界以及负责决策人；缺信息就先提阻塞项。</p></div><div class="asset-card"><h4>交付必须包含</h4><p>明确版本号、文件/资料位置、结论、证据来源、已知限制和下一位接收人。</p></div><div class="asset-card"><h4>异常时怎么处理</h4><p>停止有风险的传播或花费，保留事实和时间线，按预先约定联系有权限的负责人。</p></div></div></div>`;
   }
@@ -360,14 +406,20 @@ ${FIELD_GUIDE[index].handoff}
   }
   function toolById(id){return TOOLS.find(t=>t.id===id)}
   function toolCard(tool){
-    return `<button class="card tool-card" data-tool="${tool.id}" style="text-align:left"><div class="tool-card-head"><span class="tool-icon">${tool.icon}</span><h3>${esc(tool.name)}</h3></div><p>${esc(tool.desc)}</p><div class="tool-card-footer"><span>${esc(tool.time)} · ${esc(tool.group)}</span><span>打开工具 ↗</span></div></button>`;
+    return `<button class="card tool-card" data-tool="${tool.id}" data-tool-roles="${tool.roles.join(",")}" style="text-align:left"><div class="tool-card-head"><span class="tool-icon">${tool.icon}</span><h3>${esc(tool.name)}</h3></div><p>${esc(tool.desc)}</p><div class="tool-card-footer"><span>${esc(tool.time)} · ${esc(tool.group)}</span><span>打开工具 ↗</span></div></button>`;
+  }
+  function externalToolCard(tool){
+    const roleNames=tool.roles.map(id=>ROLE_DATA.find(role=>role.id===id)?.name).filter(Boolean);
+    return `<a class="card tool-card external-tool-card" href="${tool.url}" target="_blank" rel="noopener noreferrer" data-external-tool="true" data-external-roles="${tool.roles.join(",")}" aria-label="在新标签页打开${esc(tool.name)}官网"><div class="tool-card-head"><span class="tool-icon">↗</span><h3>${esc(tool.name)}</h3></div><p>${esc(tool.note)}</p><div class="tool-card-footer"><span>${esc(tool.category)}</span><span>打开官网 ↗</span></div><div class="external-role-tags">${roleNames.map(name=>`<span>${esc(name)}</span>`).join("")}</div></a>`;
   }
   function renderToolbox(){
     const groups=[...new Set(TOOLS.map(t=>t.group))];
-    main.innerHTML=`${header("PRODUCTION TOOLKIT · CLICK TO OPEN","岗位工具箱",`共 ${TOOLS.length} 个可直接使用的内置工具。点击任意卡片进入完整工作界面；资料仅在本机处理和保存。外部应用链接仅用于打开服务，不代表已接入或替你登录。`,'<label class="search-control">⌕ <input id="toolSearch" type="search" placeholder="搜索工具…"></label><button class="button" data-action="export-project">导出本地备份</button>')}
+    const externalGroups=[...new Set(EXTERNAL_TOOLS.map(t=>t.category))];
+    const actions=`<label class="search-control">⌕ <input id="toolSearch" type="search" placeholder="搜索工具 / Skill / 用途…"></label><label class="external-role-select"><span>岗位筛选</span><select id="externalRoleFilter"><option value="">全部岗位工具</option>${ROLE_DATA.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join("")}</select></label><button class="button" data-action="export-project">导出本地备份</button>`;
+    main.innerHTML=`${header("PRODUCTION TOOLKIT · CLICK TO OPEN","岗位工具箱",`共 ${TOOLS.length} 个可直接使用的内置工具，另有 ${EXTERNAL_TOOLS.length} 个外部工作入口。点击卡片直接打开工具或官网；外部服务需要你自行登录并核对权限。`,actions)}
       <div class="inline-notice">安全边界：这个静态网站不会连接广告账户、自动发布内容、访问剪贴板外的数据或把项目资料发给服务端。要使用 Canva、剪辑软件、广告平台等，请自行打开外部服务并确认账号权限和条款。</div>
       ${groups.map(group=>`<section class="section-gap"><div class="card-heading"><div><h2>${esc(group)}</h2><p>${TOOLS.filter(t=>t.group===group).length} 个工作工具</p></div></div><div class="tool-grid">${TOOLS.filter(t=>t.group===group).map(toolCard).join("")}</div></section>`).join("")}
-      <section class="section-gap"><div class="card-heading"><div><h2>外部工具快捷入口</h2><p>点击在新标签页打开官网。账户、付费、商业素材授权和登录均由你在对应产品处理。</p></div><span class="badge gray">非内置集成</span></div><div class="tool-grid">${EXTERNAL_TOOLS.map(t=>`<a class="card tool-card" href="${t.url}" target="_blank" rel="noopener noreferrer"><div class="tool-card-head"><span class="tool-icon">↗</span><h3>${esc(t.name)}</h3></div><p>${esc(t.note)}</p><div class="tool-card-footer"><span>${esc(t.category)}</span><span>打开官网 ↗</span></div></a>`).join("")}</div></section>`;
+      <section class="section-gap external-tools-section"><div class="card-heading"><div><h2>外部工具与岗位 Skills</h2><p>${EXTERNAL_TOOLS.length} 个可点击官网入口 · 按岗位筛选后只看当前岗位常用资源；这是外链，不代表已集成、已登录或获得组织授权。</p></div><span class="badge gray">新标签页打开</span></div>${externalGroups.map(category=>`<section class="external-tool-group"><div class="external-group-heading"><h3>${esc(category)}</h3><span>${EXTERNAL_TOOLS.filter(t=>t.category===category).length} 个入口</span></div><div class="tool-grid">${EXTERNAL_TOOLS.filter(t=>t.category===category).map(externalToolCard).join("")}</div></section>`).join("")}</section>`;
     toolSearchSupport();
   }
   function toolForm(tool){
@@ -679,14 +731,22 @@ ${tool.caution}
   if(loadWarning)toast("本机旧数据无法读取，已打开空白工作区；如有备份可从设置页导入。","warning");
 
   function toolSearchSupport(){
-    const search=$("#toolSearch");if(search)search.addEventListener("input",()=>{
-      const query=search.value.trim().toLowerCase();
-      $$(".tool-card").forEach(card=>card.hidden=!card.textContent.toLowerCase().includes(query));
+    const search=$("#toolSearch"),roleFilter=$("#externalRoleFilter");
+    const apply=()=>{
+      const query=(search?.value||"").trim().toLowerCase(),role=roleFilter?.value||"";
+      $$(".tool-card").forEach(card=>{
+        const textMatches=card.textContent.toLowerCase().includes(query);
+        const roleMatches=!role||(card.matches("[data-external-tool]")?card.dataset.externalRoles.split(",").includes(role):card.dataset.toolRoles.split(",").includes(role));
+        card.hidden=!textMatches||!roleMatches;
+      });
+      $$(".external-tool-group").forEach(group=>{group.hidden=!group.querySelector(".tool-card:not([hidden])")});
       const sections=$$(".section-gap").filter(section=>section.querySelector(".tool-grid"));
-      sections.forEach(section=>{section.hidden=!section.querySelector(".tool-grid .tool-card:not([hidden])")});
+      sections.forEach(section=>{section.hidden=!section.querySelector(".tool-card:not([hidden])")});
       let empty=$("#toolSearchEmpty");
-      if(!empty){empty=document.createElement("div");empty.id="toolSearchEmpty";empty.className="card empty-state";empty.innerHTML="<b>没有找到匹配的工具</b>试试岗位名称、工具用途或关键词。";$("#toolSearch").closest(".view-header").after(empty)}
-      empty.hidden=!!sections.some(section=>!section.hidden);
-    });
+      if(!empty){empty=document.createElement("div");empty.id="toolSearchEmpty";empty.className="card empty-state";empty.innerHTML="<b>没有找到匹配的工具</b>试试岗位名称、工具用途或切换岗位筛选。";$("#toolSearch").closest(".view-header").after(empty)}
+      empty.hidden=sections.some(section=>!section.hidden);
+    };
+    search?.addEventListener("input",apply);
+    roleFilter?.addEventListener("change",apply);
   }
 })();
