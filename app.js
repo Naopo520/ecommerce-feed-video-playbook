@@ -2,6 +2,7 @@
   "use strict";
 
   const STORE_KEY = "growth-studio-workspace-v3";
+  const SUPPORTED_CURRENCIES = ["CNY","USD","TWD","HKD","JPY","EUR","GBP","CAD","AUD","SGD"];
   let loadWarning = false;
   const ROLE_DATA = [
     { id:"lead",name:"项目负责人",title:"项目经理 / 增长负责人",icon:"◈",color:"#43835c",goal:"把目标、资源、节奏和责任人对齐。确保每个环节有输入、有产出、有验收，不让“拍完了”变成项目终点。",skills:["目标拆解","排期与依赖","预算边界","跨岗评审","风险升级"],tools:["brief","unit-economics","experiment-board","retro"],tasks:["建立单品项目简报、成功指标和基准口径","确认首轮预算上限、审批链路和异常处置人","按周组织创意评审、上线检查与复盘决策"],metrics:["按期交付率","阶段阻塞时长","预算偏差","有效实验数"],profile:"适合：小团队负责人、品牌增长经理、项目owner。每天先看阻塞项和风险，再看素材数量。每次评审都以事实、样本和已定义目标为依据；涉及投放花费、对外承诺和敏感类目时，必须由授权负责人审批。"},
@@ -346,18 +347,21 @@
     try{
       const saved=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
       if(!saved||typeof saved!=="object")return base;
-      return {...base,...saved,project:{...base.project,...(saved.project||{})},tasks:saved.tasks||{},roleChecks:saved.roleChecks&&typeof saved.roleChecks==="object"&&!Array.isArray(saved.roleChecks)?saved.roleChecks:{},forms:saved.forms||{},stageRecords:saved.stageRecords||{},assets:Array.isArray(saved.assets)?saved.assets:[],experiments:Array.isArray(saved.experiments)?saved.experiments:[],claims:Array.isArray(saved.claims)?saved.claims:[]};
+      const project=saved.project&&typeof saved.project==="object"&&!Array.isArray(saved.project)?saved.project:{};
+      const rawRoleChecks=saved.roleChecks&&typeof saved.roleChecks==="object"&&!Array.isArray(saved.roleChecks)?saved.roleChecks:{};
+      const roleChecks=Object.fromEntries(Object.entries(rawRoleChecks).filter(([id,value])=>ROLE_CHECKLISTS[id]&&Array.isArray(value)).map(([id,value])=>[id,value.slice(0,ROLE_CHECKLISTS[id].length).map(Boolean)]));
+      return {...base,...saved,project:{...base.project,...project,currency:SUPPORTED_CURRENCIES.includes(project.currency)?project.currency:"CNY"},tasks:saved.tasks&&typeof saved.tasks==="object"&&!Array.isArray(saved.tasks)?saved.tasks:{},roleChecks,forms:saved.forms&&typeof saved.forms==="object"&&!Array.isArray(saved.forms)?saved.forms:{},stageRecords:saved.stageRecords&&typeof saved.stageRecords==="object"&&!Array.isArray(saved.stageRecords)?saved.stageRecords:{},assets:Array.isArray(saved.assets)?saved.assets:[],experiments:Array.isArray(saved.experiments)?saved.experiments:[],claims:Array.isArray(saved.claims)?saved.claims:[]};
     }catch(error){loadWarning = true; return base}
   }
   function saveState(){
     state.updatedAt=new Date().toISOString();
     try{localStorage.setItem(STORE_KEY,JSON.stringify(state));$("#saveStatus").textContent="已保存在本机"}
-    catch(error){$("#saveStatus").textContent="保存失败";toast("浏览器存储空间不足，请先导出备份。","error")}
+    catch(error){$("#saveStatus").textContent="保存失败";toast("浏览器存储失败；请检查浏览器存储权限并立即导出备份。","error")}
     updateNavProgress();
   }
   function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
   function val(id){return state.project[id]??""}
-  function money(n){return new Intl.NumberFormat("zh-CN",{style:"currency",currency:state.project.currency||"CNY",maximumFractionDigits:2}).format(Number(n)||0)}
+  function money(n){const currency=SUPPORTED_CURRENCIES.includes(state.project.currency)?state.project.currency:"CNY";return new Intl.NumberFormat("zh-CN",{style:"currency",currency,maximumFractionDigits:2}).format(Number.isFinite(Number(n))?Number(n):0)}
   function toast(message,type=""){const node=document.createElement("div");node.className=`toast ${type}`;node.textContent=message;$("#toastRegion").append(node);setTimeout(()=>node.remove(),3000)}
   function updateNavProgress(){
     const done=WORKFLOW.reduce((n,step,i)=>n+step.checks.filter((_,j)=>state.tasks[`wf-${i}-${j}`]).length,0);
@@ -384,7 +388,7 @@
   }
   function updateProgress(){
     const total=WORKFLOW.reduce((n,s)=>n+(s.checks||[]).length,0);
-    const done=Object.entries(state.tasks).filter(([key,value])=>key.startsWith("wf-")&&value).length;
+    const done=WORKFLOW.reduce((count,step,i)=>count+step.checks.filter((_,j)=>state.tasks[`wf-${i}-${j}`]).length,0);
     return total?Math.round(done/total*100):0;
   }
   function header(eyebrow,title,description,actions=""){
@@ -392,7 +396,8 @@
   }
   function progressCard(){
     const pct=updateProgress();
-    return `<section class="overview-hero"><div class="hero-copy"><span class="eyebrow">YOUR COMMERCE VIDEO OPERATING SYSTEM</span><h1>让每一条素材，<br>都有明确的下一步。</h1><p>从商品事实到脚本、拍摄、审核、投放与复盘。按岗位分工执行，把每个环节做成有交付物、有检查点、能持续复用的工作流程。</p><div class="hero-actions"><button class="button lime" data-go="workflow">继续全流程 SOP <span>→</span></button><button class="button translucent" data-go="project">打开当前项目</button></div></div><div class="hero-progress"><div class="progress-ring" style="--progress:${pct}%"><span>${pct}%</span></div><div class="progress-caption"><b>项目流程进度</b><span>${Object.values(state.tasks).filter(Boolean).length} 项已完成</span><span>共 ${WORKFLOW.reduce((n,s)=>n+s.checks.length,0)} 个检查点</span></div></div></section>`;
+    const done=WORKFLOW.reduce((count,step,i)=>count+step.checks.filter((_,j)=>state.tasks[`wf-${i}-${j}`]).length,0);
+    return `<section class="overview-hero"><div class="hero-copy"><span class="eyebrow">YOUR COMMERCE VIDEO OPERATING SYSTEM</span><h1>让每一条素材，<br>都有明确的下一步。</h1><p>从商品事实到脚本、拍摄、审核、投放与复盘。按岗位分工执行，把每个环节做成有交付物、有检查点、能持续复用的工作流程。</p><div class="hero-actions"><button class="button lime" data-go="workflow">继续全流程 SOP <span>→</span></button><button class="button translucent" data-go="project">打开当前项目</button></div></div><div class="hero-progress"><div class="progress-ring" style="--progress:${pct}%"><span>${pct}%</span></div><div class="progress-caption"><b>项目流程进度</b><span>${done} 项阶段检查点已完成</span><span>共 ${WORKFLOW.reduce((n,s)=>n+s.checks.length,0)} 个检查点</span></div></div></section>`;
   }
   function renderOverview(){
     const completed=WORKFLOW.filter((_,i)=>stepDone(i)).length;
@@ -407,10 +412,11 @@
         <div class="card stat-card"><div class="stat-label"><span>预算试算</span><span class="stat-icon">¥</span></div><div class="stat-value" style="font-size:17px">${economics.breakEvenCpa>0?money(economics.breakEvenCpa):"待填写"}</div><div class="stat-foot">单笔广告前贡献毛利 · 非利润保证</div></div>
       </div>
       <div class="overview-grid">
-        <section class="card card-pad"><div class="card-heading"><div><h2>项目流程地图</h2><p>七大交付阶段 · 按检查点逐步解锁团队共识</p></div><button class="button small" data-go="workflow">打开流程 →</button></div><div class="timeline">${WORKFLOW.map((step,i)=>`<button class="timeline-row ${stepDone(i)?"done":i===next?"current":""}" data-workflow="${i}" style="width:100%;border:0;background:transparent;text-align:left;cursor:pointer"><span class="timeline-marker">${stepDone(i)?"✓":String(i+1).padStart(2,"0")}</span><span class="timeline-copy"><b>${esc(step.title)}</b><small>${esc(step.owner)} · ${esc(step.deliverable.split("、")[0])}</small></span><span class="timeline-meta">${esc(step.duration)}</span></button>`).join("")}</div></section>
+        <section class="card card-pad"><div class="card-heading"><div><h2>项目流程地图</h2><p>七大交付阶段 · 点击任一阶段查看标准、检查点与交接单</p></div><button class="button small" data-go="workflow">打开流程 →</button></div><div class="timeline">${WORKFLOW.map((step,i)=>`<button class="timeline-row ${stepDone(i)?"done":i===next?"current":""}" data-workflow="${i}" style="width:100%;border:0;background:transparent;text-align:left;cursor:pointer"><span class="timeline-marker">${stepDone(i)?"✓":String(i+1).padStart(2,"0")}</span><span class="timeline-copy"><b>${esc(step.title)}</b><small>${esc(step.owner)} · ${esc(step.deliverable.split("、")[0])}</small></span><span class="timeline-meta">${esc(step.duration)}</span></button>`).join("")}</div></section>
         <section class="card card-pad"><div class="card-heading"><div><h2>当前建议推进</h2><p>按当前完成状态推荐下一个可执行动作</p></div><span class="badge">${next<0?"已完成":"NEXT STEP"}</span></div><div class="focus-card"><span class="focus-label">${next<0?"流程已全部勾选":"阶段 "+String(next+1).padStart(2,"0")+" · "+esc(nextStep.phase)}</span><h3>${next<0?"开始下一轮迭代":esc(nextStep.title)}</h3><p>${next<0?"回看项目复盘和行动项，设定新的假设与观察窗口。":esc(nextStep.goal)}</p><button class="button primary small" data-workflow="${Math.max(0,next)}">${next<0?"打开复盘工作台":"进入阶段SOP"} →</button></div><div class="checklist-mini"><label class="checkline"><input type="checkbox" data-quick="weekly-review" ${state.tasks["weekly-review"]?"checked":""}><span>已确定本轮的复盘时间与参与岗位</span></label><label class="checkline"><input type="checkbox" data-quick="budget-owner" ${state.tasks["budget-owner"]?"checked":""}><span>预算审批人与异常暂停联系人已确认</span></label><label class="checkline"><input type="checkbox" data-quick="data-source" ${state.tasks["data-source"]?"checked":""}><span>已知数据来源、时区与归因窗口</span></label></div></section>
       </div>
-      <div class="section-gap"><div class="card-heading"><div><h2>一键进入岗位工作台</h2><p>岗位卡片包含工作目标、日常SOP、能力地图、考核口径和对应可用工具。</p></div><button class="button small" data-go="toolbox">浏览所有工具 →</button></div><div class="role-grid">${ROLE_DATA.slice(0,8).map(roleCard).join("")}</div></div>
+      <div class="section-gap"><div class="card-heading"><div><h2>一键进入岗位工作台</h2><p>完整覆盖 11 个岗位；每张卡片显示该岗位的 Skill 和适配外部工具数量，进入后有独立执行清单与交接要求。</p></div><button class="button small" data-go="toolbox">浏览所有工具 →</button></div><div class="role-grid">${ROLE_DATA.map(roleCard).join("")}</div></div>
+      <section class="section-gap card card-pad overview-role-progress"><div class="card-heading"><div><span class="eyebrow">TEAM EXECUTION · 本机保存</span><h2>岗位执行进度</h2><p>各岗位勾选清单单独保存，不混入项目流程检查点；点击可继续执行。</p></div><span class="badge gray">${ROLE_DATA.length} 个岗位</span></div><div class="overview-role-list">${ROLE_DATA.map(role=>{const checks=ROLE_CHECKLISTS[role.id],done=(state.roleChecks[role.id]||[]).filter(Boolean).length;return `<button class="overview-role-row" data-role="${role.id}"><span class="overview-role-dot" style="--role-color:${role.color}">${role.icon}</span><span class="overview-role-name"><b>${esc(role.name)}</b><small>${done===checks.length?"岗位清单已完成":"还有执行项待完成"}</small></span><span class="overview-role-meter"><i><b style="width:${Math.round(done/checks.length*100)}%;background:${role.color}"></b></i><small>${done}/${checks.length}</small></span><span class="overview-role-arrow">›</span></button>`}).join("")}</div></section>
       <div class="section-gap"><div class="card-heading"><div><h2>常用工作台工具</h2><p>点击直接进入工具界面，输入项目资料后即可生成、复制或导出。</p></div><button class="button small" data-go="toolbox">全部 ${TOOLS.length} 个工具 →</button></div><div class="quick-grid">${["brief","script-builder","safety-review","metrics"].map(id=>{const t=toolById(id);return `<button class="quick-card" data-tool="${id}"><span class="quick-icon">${t.icon}</span><span><b>${esc(t.name)}</b><small>${esc(t.output)}</small></span></button>`}).join("")}</div></div>
       <p class="source-note">项目：${esc(project.name)} · 数据保存于本机浏览器。尚未连接广告平台、云端团队空间或第三方剪辑软件；此工作台不代替平台账户操作。</p>`;
   }
@@ -427,11 +433,11 @@
     main.innerHTML=`${header("PROJECT CONTROL ROOM","项目任务台",`在一个页面对齐项目基本信息、成本边界、角色协作与阶段验收。编辑自动保存在当前浏览器。`,'<button class="button" data-action="export-project">导出项目备份</button><button class="button primary" data-go="workflow">继续SOP →</button>')}
       <div class="two-col"><section class="card card-pad"><div class="card-heading"><div><h2>项目基本信息</h2><p>先填项目名、商品和目标；其余资料可以之后再补。</p></div><span class="badge">本地项目</span></div><form id="projectForm">
         <div class="quick-fields-head"><span class="quick-fields-label">快速开始</span><span>3 项核心输入 · 其余选填</span></div>${compactFieldMarkup(projectFields,["name","sku","goal"],"更多项目信息（选填）")}
-        <div class="field full"><label>项目摘要</label><p class="source-note">主目标：${esc(p.goal||"待定义")} · 预算上限：${Number(p.budget)>0?money(p.budget):"待审批"} · 首要成本参考：${e.breakEvenCpa?money(e.breakEvenCpa):"待填写成本"}</p></div><div class="form-actions"><button class="button primary" type="submit">保存项目资料</button><button class="button" type="button" data-tool="brief">打开项目简报工具</button></div>
+        <div class="field full"><label>项目摘要</label><p class="source-note" id="projectSummary">主目标：${esc(p.goal||"待定义")} · 预算上限：${Number(p.budget)>0?money(p.budget):"待审批"} · 广告前贡献参考：${e.contribution!==0?money(e.contribution):"待填写成本"}</p><p class="economics-inline-note" id="projectEconomicsNote">${economicsNote(e)}</p></div><div class="form-actions"><button class="button primary" type="submit">保存项目资料</button><button class="button" type="button" data-tool="brief">打开项目简报工具</button></div>
       </form></section>
       <section class="card card-pad"><div class="card-heading"><div><h2>阶段验收与风险</h2><p>未满足阶段门槛前，不要把勾选当作正式审批。</p></div></div><div class="progress-bar-large"><span style="width:${updateProgress()}%"></span></div><p class="source-note">全部SOP检查点完成度 ${updateProgress()}%</p>${WORKFLOW.map((s,i)=>`<div class="role-task"><span class="task-step">${i+1}</span><span><b>${esc(s.title)}</b><p>${stepDone(i)?"本地检查项已完成；请负责人核实交付物。":esc(s.gate)}</p></span><button class="button small" data-workflow="${i}">${stepDone(i)?"复核":"进入"}</button></div>`).join("")}</section></div>
       <div class="section-gap card card-pad"><div class="card-heading"><div><h2>项目岗位分工与责任边界</h2><p>每个交付物指定一个最终负责者；多人参与不代表多人同时拥有审批权。</p></div></div><div class="role-grid">${ROLE_DATA.map(roleCard).join("")}</div></div>`;
-    $("#projectForm").addEventListener("input",e=>{if(e.target.name){state.project[e.target.name]=e.target.value;saveState()}});
+    $("#projectForm").addEventListener("input",e=>{if(e.target.name){state.project[e.target.name]=e.target.value;saveState();const current=calculateEconomics();$("#projectSummary").textContent=`主目标：${state.project.goal||"待定义"} · 预算上限：${Number(state.project.budget)>0?money(state.project.budget):"待审批"} · 广告前贡献参考：${current.contribution!==0?money(current.contribution):"待填写成本"}`;$("#projectEconomicsNote").textContent=economicsNote(current)}});
     $("#projectForm").addEventListener("submit",e=>{e.preventDefault();saveState();toast("项目资料已保存在本机")});
   }
   function renderRole(id){
@@ -450,7 +456,7 @@
       <div class="role-kpis"><span class="role-kpi resource-kpi"><b>岗位 Skills</b>${skillEntries.length} 项 · 点击即可开练</span><span class="role-kpi resource-kpi"><b>岗位外部工具</b>${externalTools.length} 个 · 按用途分类直达</span>${role.metrics.map(m=>`<span class="role-kpi"><b>关注</b>${esc(m)}</span>`).join("")}</div>
       <div class="role-resource-grid section-gap"><section class="card card-pad role-resource-panel role-skills-panel"><div class="card-heading"><div><span class="eyebrow">SKILL LIBRARY · 一键开练</span><h2>本岗位 Skill 技能库</h2><p>共 ${skillEntries.length} 项，点击任意技能卡片，直接进入对应的实操工具。</p></div><span class="badge">${skillEntries.length} 项</span></div><div class="skill-chips role-skill-map">${skillEntries.map(([skill,toolId])=>{const linked=toolById(toolId);return `<button class="skill-chip" data-tool="${linked.id}" title="打开：${esc(linked.name)}"><span class="skill-name">${esc(skill)}</span><span class="skill-link-name">打开 ${esc(linked.name)} ↗</span></button>`}).join("")}</div></section>
       <section class="card card-pad role-resource-panel role-external-panel"><div class="card-heading"><div><span class="eyebrow">ROLE-MATCHED EXTERNAL TOOLS · 官网直达</span><h2>本岗位外部工具</h2><p>${externalTools.length} 个按本岗位筛选的官网入口；按工作用途分组，点击新标签页打开。</p></div><span class="badge gray">${externalCategories.length} 类</span></div><label class="role-external-search">⌕ <input id="roleExternalSearch" type="search" placeholder="搜索本岗位工具名称或用途…"></label><div class="role-external-groups" id="roleExternalGroups">${externalCategories.map(category=>{const group=externalTools.filter(tool=>tool.category===category);return `<section class="role-external-category"><div class="role-external-category-heading"><h3>${esc(category)}</h3><span>${group.length}</span></div><div class="role-external-links">${group.map(tool=>`<a class="role-external-link" href="${tool.url}" target="_blank" rel="noopener noreferrer" title="${esc(tool.note)}" data-role-external-item="${esc(`${tool.name} ${tool.category} ${tool.note}`.toLowerCase())}"><span aria-hidden="true">↗</span>${esc(tool.name)}</a>`).join("")}</div></section>`}).join("")}</div><p class="role-external-empty" id="roleExternalEmpty" hidden>没有匹配项，换个关键词试试。</p></section></div>
-      <section class="section-gap card card-pad role-checklist-panel"><div class="card-heading"><div><span class="eyebrow">ROLE RUN · 本机保存</span><h2>${esc(role.name)} · 岗位执行清单</h2><p>按开始前、执行中到交接的顺序推进；每项都附验收结果和对应工具。勾选进度保存在当前浏览器。</p></div><div class="role-checklist-status"><span class="badge role-checklist-count" id="roleChecklistCount">${roleCheckDone}/${checklist.length} 已完成</span><button class="button small" data-action="reset-role-checklist" data-role-id="${id}">重置清单</button></div></div><div class="role-checklist-progress"><span style="width:${Math.round(roleCheckDone/checklist.length*100)}%"></span></div><div class="role-checklist">${checklist.map(([phase,action,toolId],i)=>{const linked=toolById(toolId);return `<div class="role-checklist-row${roleCheckState[i]?" done":""}"><label class="role-checklist-label"><input type="checkbox" data-role-check="${id}" data-check-index="${i}" ${roleCheckState[i]?"checked":""}><span><small>${esc(phase)} · ${String(i+1).padStart(2,"0")}</small><b>${esc(action)}</b><em>验收结果：完成后留下可复核的${esc(linked.output||linked.name)}记录。</em></span></label><button class="button small" data-tool="${linked.id}">打开${esc(linked.name)} →</button></div>`}).join("")}</div></section>
+      <section class="section-gap card card-pad role-checklist-panel"><div class="card-heading"><div><span class="eyebrow">ROLE RUN · 本机保存</span><h2>${esc(role.name)} · 岗位执行清单</h2><p>按开始前、执行中到交接的顺序推进；每项都附验收结果和对应工具。勾选进度保存在当前浏览器，可导出成岗位执行卡。</p></div><div class="role-checklist-status"><span class="badge role-checklist-count" id="roleChecklistCount">${roleCheckDone}/${checklist.length} 已完成</span><button class="button small" data-action="download-role-checklist" data-role-id="${id}">下载执行卡</button><button class="button small" data-action="reset-role-checklist" data-role-id="${id}">重置清单</button></div></div><div class="role-checklist-progress"><span style="width:${Math.round(roleCheckDone/checklist.length*100)}%"></span></div><div class="role-checklist">${checklist.map(([phase,action,toolId],i)=>{const linked=toolById(toolId);return `<div class="role-checklist-row${roleCheckState[i]?" done":""}"><label class="role-checklist-label"><input type="checkbox" data-role-check="${id}" data-check-index="${i}" ${roleCheckState[i]?"checked":""}><span><small>${esc(phase)} · ${String(i+1).padStart(2,"0")}</small><b>${esc(action)}</b><em>验收结果：完成后留下可复核的${esc(linked.output||linked.name)}记录。</em></span></label><button class="button small" data-tool="${linked.id}">打开${esc(linked.name)} →</button></div>`}).join("")}</div></section>
       <div class="two-col section-gap"><section class="card card-pad"><div class="card-heading"><div><h2>本岗位工作SOP</h2><p>每项任务一键打开与任务匹配的工作工具；产出可复制、下载并留在本地。</p></div><span class="badge">${role.tasks.length} 项关键任务</span></div>${role.tasks.map((task,i)=>{const tool=toolById(ROLE_TASK_TOOLS[id]?.[i]||role.tools[Math.min(i,role.tools.length-1)]);return `<div class="role-task"><span class="task-step">${String(i+1).padStart(2,"0")}</span><span><b>${esc(task)}</b><p>${esc(role.skills[i]||"岗位协作")} · 完成后记录负责人、日期与可核验证据。</p></span><button class="button small" data-tool="${tool.id}">打开${esc(tool.name)} →</button></div>`}).join("")}</section>
       <section class="card card-pad"><div class="role-profile"><h3>岗位说明与协作边界</h3><p>${esc(role.profile)}</p></div><div class="card-heading" style="margin:15px 0 8px"><div><h2>工作质量的衡量方式</h2><p>结合业务目标设定周期、口径和负责数据源。</p></div></div><div class="tag-list">${role.metrics.map(m=>`<span class="tag-pill">${esc(m)}</span>`).join("")}</div></section></div>
       <div class="section-gap"><div class="card-heading"><div><h2>${esc(role.name)} · 可直接使用的工具</h2><p>先展示最常用的 ${primaryTools.length} 个入口；共 ${tools.length} 个相关工具，其他工具按需展开。每个工具先填少量核心项即可生成交付草稿。</p></div></div><div class="tool-grid">${primaryTools.map(toolCard).join("")}</div>${additionalTools.length?`<details class="role-more-tools"><summary>查看其他 ${additionalTools.length} 个相关工具</summary><div class="tool-grid">${additionalTools.map(toolCard).join("")}</div></details>`:""}</div>
@@ -476,8 +482,8 @@
     const checked=current.checks.filter((_,i)=>state.tasks[`wf-${active}-${i}`]).length;
     const completedStages=WORKFLOW.filter((_,i)=>stepDone(i)).length;
     const actions=`<button class="button" data-action="print">打印 / 导出PDF</button><button class="button primary" data-tool="brief">先完善项目简报</button>`;
-    main.innerHTML=`${header("END-TO-END OPERATING PLAYBOOK","全流程 SOP",`按阶段推进，不必一次读完全部内容。每阶段都提供输入核对、现场执行手册、工具直达、检查点与可保存的交付记录。勾选项是团队自检，不代替正式审批。`,actions)}
-      <section class="workflow-overview card"><div class="workflow-overview-copy"><span class="eyebrow">七阶段 · 从立项到复盘</span><h2>现在进行：${esc(current.title)}</h2><p>${esc(current.goal)}</p></div><div class="workflow-overview-progress"><b>${completedStages}<span> / ${WORKFLOW.length}</span></b><small>阶段检查通过</small><div class="progress-track"><span style="width:${updateProgress()}%"></span></div><small>${checked} / ${current.checks.length} 项当前阶段检查点</small></div></section>
+    main.innerHTML=`${header("END-TO-END OPERATING PLAYBOOK","全流程 SOP",`按阶段推进，不必一次读完全部内容。每阶段都提供输入核对、现场执行手册、工具直达、检查点与可保存的交付记录。所有阶段可查看；勾选项是团队自检，不代替正式审批或自动解锁。`,actions)}
+      <section class="workflow-overview card"><div class="workflow-overview-copy"><span class="eyebrow">七阶段 · 从立项到复盘</span><h2>现在进行：${esc(current.title)}</h2><p>${esc(current.goal)}</p></div><div class="workflow-overview-progress"><b>${completedStages}<span> / ${WORKFLOW.length}</span></b><small>阶段检查项已全部勾选</small><div class="progress-track"><span style="width:${updateProgress()}%"></span></div><small>${checked} / ${current.checks.length} 项当前阶段自检</small></div></section>
       <div class="workflow-layout"><aside class="card workflow-toc" aria-label="七阶段导航"><h3>选择阶段 · 已完成 ${completedStages}/${WORKFLOW.length}</h3>${WORKFLOW.map((s,i)=>{const done=s.checks.filter((_,j)=>state.tasks[`wf-${i}-${j}`]).length;return `<button data-workflow="${i}" class="${i===active?"selected":""}" aria-current="${i===active?"step":"false"}"><span>${stepDone(i)?"✓":String(i+1).padStart(2,"0")}</span><span>${esc(s.title)}</span><small>${done}/${s.checks.length}</small></button>`}).join("")}<p class="source-note" style="padding:7px">整体检查点完成：${updateProgress()}%</p></aside><div class="workflow-stage-panel">${WORKFLOW.map(workflowStep).join("")}<div class="workflow-stage-navigation">${active>0?`<button class="button" data-workflow="${active-1}">← 上一阶段</button>`:`<span class="source-note">从第一阶段开始；有阻塞就先记录责任人和处理日期。</span>`}<button class="button primary" data-workflow="${active<WORKFLOW.length-1?active+1:0}">${active<WORKFLOW.length-1?"保存记录并进入下一阶段 →":"回到第一阶段复核 ↑"}</button></div></div></div>`;
     $$(".workflow-step").forEach(x=>{x.hidden=Number(x.dataset.step)!==active});
   }
@@ -634,8 +640,8 @@ ${FIELD_GUIDE[index].handoff}
     return `<div class="table-wrap"><table class="data-table"><thead><tr><th>编号</th><th>假设</th><th>唯一变量</th><th>主指标 / 窗口</th><th>预算上限</th><th></th></tr></thead><tbody>${state.experiments.map((x,i)=>`<tr><td>${esc(x.id)}</td><td>${esc(x.hypothesis||"")}</td><td>${esc(x.control||"")}</td><td>${esc(x.primary||"")}<br>${esc(x.window||"")}</td><td>${money(x.budget)}</td><td><button class="button small" data-action="delete-experiment" data-index="${i}">移除</button></td></tr>`).join("")}</tbody></table></div>`;
   }
   function renderSettings(){
-    main.innerHTML=`${header("WORKSPACE · PRIVACY · BACKUP","工作区设置",`项目资料、进度、模板输入和实验记录存储于此浏览器的 localStorage。清理浏览器数据会删除它们；定期导出备份。`,'<button class="button primary" data-action="export-project">导出完整备份</button>')}
-      <div class="two-col"><section class="card card-pad"><div class="card-heading"><div><h2>工作区基本设置</h2><p>更新项目名称、预算和单位经济所需参数。</p></div></div><form class="tool-form" id="settingsForm">${field("name","项目名称",state.project.name)}${field("sku","当前商品 SKU",state.project.sku)}${field("currency","币种代码",state.project.currency||"CNY","CNY / USD / TWD 等")}${field("budget","预算上限（审批值）",state.project.budget,"","number")}${field("price","商品价格",state.project.price,"","number")}${field("discount","优惠",state.project.discount,"","number")}${field("cogs","商品成本",state.project.cogs,"","number")}${field("commission","佣金成本",state.project.commission,"","number")}${field("fulfillment","履约成本",state.project.fulfillment,"","number")}${field("refundRate","退款损耗估算 %",state.project.refundRate,"","number")}${field("misc","其他变动成本",state.project.misc,"","number")}<div class="form-actions"><button class="button primary" type="submit">保存设置</button></div></form></section>
+    main.innerHTML=`${header("WORKSPACE · PRIVACY · BACKUP","工作区设置",`项目资料、岗位执行清单、阶段进度、工具输入和实验记录均存储于此浏览器。清理浏览器数据会删除它们；定期导出备份。`,'<button class="button primary" data-action="export-project">导出完整备份</button>')}
+      <div class="two-col"><section class="card card-pad"><div class="card-heading"><div><h2>工作区基本设置</h2><p>更新项目名称、预算和单位经济所需参数。</p></div></div><form class="tool-form" id="settingsForm">${field("name","项目名称",state.project.name)}${field("sku","当前商品 SKU",state.project.sku)}<div class="field"><label for="settings-currency">币种</label><select id="settings-currency" name="currency">${SUPPORTED_CURRENCIES.map(code=>`<option value="${code}" ${state.project.currency===code?"selected":""}>${code}</option>`).join("")}</select></div>${field("budget","预算上限（审批值）",state.project.budget,"","number")}${field("price","商品价格",state.project.price,"","number")}${field("discount","优惠",state.project.discount,"","number")}${field("cogs","商品成本",state.project.cogs,"","number")}${field("commission","佣金成本",state.project.commission,"","number")}${field("fulfillment","履约成本",state.project.fulfillment,"","number")}${field("refundRate","退款损耗估算 %",state.project.refundRate,"","number")}${field("misc","其他单笔变动成本",state.project.misc,"","number")}<div class="form-actions"><button class="button primary" type="submit">保存设置</button></div></form></section>
       <section class="card card-pad"><div class="card-heading"><div><h2>备份、迁移与隐私</h2><p>此静态网页不提供账号系统、云同步或团队权限管理。</p></div></div><div class="settings-row"><div><b>导出工作区 JSON</b><p>包含项目、表单、任务进度、实验记录和资产索引。</p></div><button class="button small" data-action="export-project">导出 JSON</button></div><div class="settings-row"><div><b>导入工作区 JSON</b><p>导入会替换当前本地工作区。先导出现有数据备份。</p></div><label class="button small">选择备份<input type="file" id="importFile" accept="application/json,.json" hidden></label></div><div class="settings-row"><div><b>打印当前视图 / 另存 PDF</b><p>适合将静态SOP、模板和复盘结果转成团队文档。</p></div><button class="button small" data-action="print">打印</button></div><div class="settings-row"><div><b>清空本地工作区</b><p>此操作会删除本浏览器内本网站保存的项目资料，无法撤销。</p></div><button class="button small danger" data-action="reset">清空数据</button></div><div class="inline-notice">不要在公共电脑输入真实账户凭证、未授权的人物信息、订单数据、支付资料或未公开商业机密。公开 GitHub Pages 上的代码和页面对所有访客可见；localStorage 只隔离浏览器，不等于团队服务端权限控制。</div></section></div>`;
     $("#settingsForm").addEventListener("input",e=>{if(e.target.name){state.project[e.target.name]=e.target.value;saveState()}});
     $("#settingsForm").addEventListener("submit",e=>{e.preventDefault();saveState();toast("工作区设置已保存")});
@@ -646,11 +652,22 @@ ${FIELD_GUIDE[index].handoff}
     (renders[view]||renderOverview)();
   }
   function calculateEconomics(source=state.project){
-    const num=x=>Math.max(0,Number(x)||0),price=num(source.price),discount=num(source.discount);
-    const net=price-discount;const refund=num(source.refundRate)/100;
+    const num=x=>Number.isFinite(Number(x))?Number(x):0;
+    const price=num(source.price),discount=num(source.discount),refundInput=num(source.refundRate);
+    const net=price-discount,refund=Math.min(100,Math.max(0,refundInput))/100;
     const variable=num(source.cogs)+num(source.commission)+num(source.fulfillment)+num(source.misc);
-    const contribution=Math.max(0,net*(1-refund)-variable);
-    return {net,variable,contribution,breakEvenCpa:contribution,targetCpa:Math.max(0,contribution-num(source.targetMargin||0)),breakEvenRoas:contribution>0?net/contribution:0};
+    const contribution=net*(1-refund)-variable;
+    const numericKeys=["price","discount","cogs","commission","fulfillment","refundRate","misc"];
+    const invalidValues=numericKeys.filter(key=>String(source[key]??"").trim()!==""&&(!Number.isFinite(Number(source[key]))||Number(source[key])<0));
+    return {net,variable,contribution,breakEvenCpa:Math.max(0,contribution),targetCpa:Math.max(0,contribution-num(source.targetMargin||0)),breakEvenRoas:contribution>0?net/contribution:0,refundInput,discountExceedsPrice:discount>price,invalidValues,complete:numericKeys.every(key=>source[key]!==undefined&&source[key]!==null&&String(source[key]).trim()!=="")};
+  }
+  function economicsNote(e){
+    if(e.invalidValues.length)return `输入检查：${e.invalidValues.join("、")} 存在负数或无效值；请核实录入。当前结果不应作为预算依据。`;
+    if(!e.complete)return "试算未完整：补齐售价、优惠、商品成本、佣金、履约成本、其他单笔变动成本和退款损耗率；未知成本不要当作零。";
+    if(e.discountExceedsPrice)return "输入检查：优惠金额高于售价，请核对币种、价格和优惠填写。";
+    if(e.refundInput<0||e.refundInput>100)return "输入检查：退款/售后损耗率应在 0%–100% 范围内；试算暂按边界值计算。";
+    if(e.contribution<0)return `风险提示：当前输入下广告前贡献为 ${money(e.contribution)}，已低于零；先复核单笔成本、优惠和退款口径，不应把保本 CPA 当成可投放额度。`;
+    return "这是基于输入的单笔粗算，不含未填写成本、现金流时滞或增量性；不是出价建议或收益保证。";
   }
   function outputPanel(toolId,text){
     const panel=$(`#output-${toolId}`);if(panel){panel.textContent=text;panel.scrollIntoView({behavior:"smooth",block:"nearest"})}
@@ -668,7 +685,7 @@ ${FIELD_GUIDE[index].handoff}
       case"brief":text=`项目启动简报｜${v.project||p.name}\n生成时间：${new Date().toLocaleString("zh-CN")}\n\n商品 / SKU：${v.sku||"待补"}\n目标市场 / 平台：${v.market||"待补"}\n唯一主目标：${v.goal||"待定义"}\n目标人群与场景：${v.audience||"待补"}\n当前业务问题：${v.problem||"待补"}\n单一购买理由：${v.claim||"待核实"}\n证据来源：${v.evidence||"待核实"}\n价格 / 预算上限：${v.price?money(v.price):"待核实"} / ${v.budget?money(v.budget):"待审批"}\n负责人 / 审批人：${v.owner||"待指定"}\n复盘日期：${v.date||"待指定"}\n\n上线前必须另行确认保护指标、库存/履约、数据口径、授权与停止权限。`;break;
       case"product-card":text=`商品事实卡｜${v.product||p.sku}\n核对日期：${new Date().toLocaleDateString("zh-CN")}\n\n规格与参数：${v.spec||"待补"}\n证据来源：${v.source||"待核实"}\n适用范围：${v.use||"待明确"}\n限制/不适用情形：${v.limits||"待明确"}\n候选主张：${v.claim||"待填写"}\n证据能支持的范围：${v.proof||"待核实"}\n价格/库存/交付：${v.offer||"以真实售卖页和后台为准"}\n核实人：${v.verifiedBy||"待指定"}\n\n重要：素材只使用已核实、在售版本一致且能证明的事实。`;break;
       case"unit-economics":{
-        const e=calculateEconomics({...p,...v});text=`单品经济试算｜${p.sku||"项目SKU"}\n净成交价（售价-优惠）：${money(e.net)}\n单笔变动成本：${money(e.variable)}\n估算退款/售后损耗率：${Number(v.refundRate??p.refundRate)||0}%\n广告前贡献毛利（粗估）：${money(e.contribution)}\n估算保本 CPA 上限：${money(e.breakEvenCpa)}\n满足目标贡献利润后的目标 CPA 上限：${money(e.targetCpa)}\n简化保本 ROAS（净成交额/广告前贡献）：${e.breakEvenRoas?e.breakEvenRoas.toFixed(2)+"x":"无法计算"}\n\n边界：此估算依赖输入的单笔成本和退款率，未必包含税费、人工、仓储、退款时滞、平台口径、长期价值与增量性。保本CPA不是推荐出价，也不是收益承诺。请财务/经营负责人核对完整模型。`;break}
+        const e=calculateEconomics({...p,...v});text=`单品经济试算｜${p.sku||"项目SKU"}\n净成交价（售价-优惠）：${money(e.net)}\n单笔变动成本：${money(e.variable)}\n估算退款/售后损耗率：${Number(v.refundRate??p.refundRate)||0}%\n广告前贡献毛利（粗估）：${money(e.contribution)}\n估算保本 CPA 上限：${money(e.breakEvenCpa)}\n满足目标贡献利润后的目标 CPA 上限：${money(e.targetCpa)}\n简化保本 ROAS（净成交额/广告前贡献）：${e.breakEvenRoas?e.breakEvenRoas.toFixed(2)+"x":"无法计算"}\n\n输入检查：${economicsNote(e)}\n边界：此估算依赖输入的单笔成本和退款率，未必包含税费、人工、仓储、退款时滞、平台口径、长期价值与增量性。保本CPA不是推荐出价，也不是收益承诺。请财务/经营负责人核对完整模型。`;break}
       case"voice-mining":text=`用户原话整理｜主题：${v.theme||"待分类"}\n来源：${v.source||"待注明"}\n语境：${v.context||"待补"}\n\n脱敏原话：\n“${v.quote||"待添加"}”\n\n团队解释（假设，需验证）：${v.interpretation||"待添加"}\n\n后续动作建议：\n1. 检查这条表达是否包含可识别个人信息，必要时继续去标识化。\n2. 查找不同来源的重复主题；不要把单条表达当总体结论。\n3. 把主题写成具体使用场景或疑问，交给创意岗位验证。\n4. 公开引用或拍摄用户证言前，另行核对授权和平台要求。`;break;
       case"audience-map":text=`用户与场景画布\n\n优先用户：${v.person||"待描述"}\n触发场景：${v.scene||"待描述"}\n想完成的任务：${v.job||"待描述"}\n当前替代办法：${v.alternative||"待描述"}\n关键顾虑：${v.barrier||"待描述"}\n购买触发：${v.trigger||"待描述"}\n不适用范围：${v.exclude||"待明确"}\n证据与样本边界：${v.source||"待记录"}\n\n创意简写：为【${v.person||"该类用户"}】在【${v.scene||"该场景"}】完成【${v.job||"该任务"}】，如商品事实支持，演示它如何提供帮助；明确不适用的【${v.exclude||"条件"}】。`;break;
       case"objection-map":text=`异议处理卡\n类别：${v.type||""}\n用户疑问：${v.objection||""}\n事实性回答：${v.answer||"待核实"}\n应该展示的证据：${v.proof||"待设计"}\n条件/限制/下一步：${v.condition||"待补"}\n\n内容建议：优先用演示、商品页规格和真实流程回答；证据不足时记录待核验，不要补写无法证明的承诺。`;break;
@@ -723,10 +740,19 @@ ${FIELD_GUIDE[index].handoff}
         const usable=total*(1-reserve),perDay=usable/days,perGroup=usable/groups;
         text=`预算节奏试算（仅为规划草稿，不会创建或修改广告）\n已审批总额：${money(total)}\n应急保留：${money(total*reserve)}（${(reserve*100).toFixed(1)}%）\n计划测试可分配：${money(usable)}\n若平均分 ${days} 天：约 ${money(perDay)}/天\n若平均分 ${groups} 组：约 ${money(perGroup)}/组\n账户每日上限（审批值）：${v.dailyMax?money(v.dailyMax):"未填写"}\n负责人：${v.approver||"待确认"}\n\n暂停/升级规则：${v.stopRule||"必须在启动前书面确认"}\n\n实际预算需满足账户设置、平台币种/时区、归因窗口、审批权限与业务止损要求。未获批准前不要投放或提高预算。`;break}
       case"metrics":{
-        const n=k=>Math.max(0,Number(v[k])||0),imp=n("impressions"),views=n("views"),click=n("clicks"),sessions=n("sessions"),orders=n("orders"),spend=n("spend"),revenue=n("revenue"),margin=n("contribution"),refund=n("refunds");
+        const keys=["impressions","views","clicks","sessions","orders","spend","revenue","contribution","refunds"];
+        const invalid=keys.filter(key=>String(v[key]??"").trim()!==""&&(!Number.isFinite(Number(v[key]))||Number(v[key])<0));
+        const n=k=>Math.max(0,Number(v[k])||0),imp=n("impressions"),views=n("views"),click=n("clicks"),sessions=n("sessions"),orders=n("orders"),spend=n("spend"),revenue=n("revenue"),margin=Number(v.contribution)||0,refund=n("refunds");
         const ctr=imp?click/imp*100:0,vtr=imp?views/imp*100:0,cpc=click?spend/click:0,cvr=sessions?orders/sessions*100:0,cpa=orders?spend/orders:0,roas=spend?revenue/spend:0,contributionAfter=orders*margin-spend,refundRate=orders?refund/orders*100:0;
-        const diag=[];if(imp&&click/imp<.01)diag.push("点击占展示的比例偏低：先检查受众相关性、首屏信息与CTA，按平台具体口径评估，不用通用阈值替代账户基准。");if(click&&sessions/click<.7)diag.push("点击到页面访问可能有损耗：检查链接、加载速度、跳转和事件去重。");if(sessions&&orders/sessions<.02)diag.push("页面到下单需要排查商品页、价格、库存、支付体验和流量意图；先验证事件数据与样本。");if(refundRate>10)diag.push("填写数据中的退款比例需要关注：确认退款事件完整性、订单成熟度、商品体验和视频预期管理。");if(!diag.length)diag.push("输入不显示明显的机械异常；仍须对比业务自身基准、样本量、归因窗口和商品实际贡献后判断。");
-        text=`指标计算｜统计口径：${v.window||"请补齐日期/时区/归因窗口"}\n展示：${imp.toLocaleString("zh-CN")}｜有效播放/展示：${vtr.toFixed(2)}%\n点击率（点击/展示）：${ctr.toFixed(2)}%\n平均点击成本：${money(cpc)}\n页面访问/点击：${click?(sessions/click*100).toFixed(2):"0.00"}%\n页面到支付率（支付/页面访问）：${cvr.toFixed(2)}%\n每支付订单广告成本：${money(cpa)}\n平台归因ROAS：${roas.toFixed(2)}x\n简化广告后贡献：${money(contributionAfter)}（每单广告前贡献 ${money(margin)} × ${orders} 单 - 广告花费）\n订单退款占比（按填入订单数粗算）：${refundRate.toFixed(2)}%\n\n诊断提醒：\n${diag.map(x=>"• "+x).join("\n")}\n\n数据边界：平台对播放、点击、访问、转化和归因收入定义可能不同；简化贡献未覆盖未输入成本、自然订单、跨渠道影响、退款成熟期和税务。没有样本和窗口时，不以结果做规模化决策。`;break;
+        const diag=[];
+        if(invalid.length)diag.push(`输入校验：${invalid.join("、")} 存在负数或非有效数字；先检查导出字段、单位和输入。`);
+        if(spend>0&&orders===0)diag.push("当前填入窗口有花费但无支付订单：先检查归因延迟、事件回传、样本成熟度和页面状态，不要据单一窗口自动扩量或归因于素材。");
+        if(spend===0&&revenue>0)diag.push("有归因成交额但广告花费为零：确认自然/付费来源、窗口口径和平台归因定义。");
+        if(orders>0&&contributionAfter<0)diag.push("按填入成本粗算，广告后贡献为负；复核退款成熟期、变动成本和归因口径，再由业务负责人判断是否继续。");
+        if(!v.window)diag.push("缺少统计日期、时区或归因窗口，当前结果不适合跨素材/账户比较。");
+        if(!diag.length)diag.push("未发现明确的输入完整性问题；这不代表表现达标。请对照自身历史基准、测试设计、保护指标和业务门槛判断。");
+        const ratio=(numerator,denominator)=>denominator?(numerator/denominator*100).toFixed(2)+"%":"无可计算分母";
+        text=`指标计算｜统计口径：${v.window||"未填写：日期/时区/归因窗口"}\n展示：${imp.toLocaleString("zh-CN")}｜有效播放/展示：${ratio(views,imp)}\n点击率（点击/展示）：${ratio(click,imp)}\n平均点击成本：${click?money(cpc):"无点击，无法计算"}\n页面访问/点击：${ratio(sessions,click)}\n页面到支付率（支付/页面访问）：${ratio(orders,sessions)}\n每支付订单广告成本：${orders?money(cpa):"无支付订单，无法计算"}\n平台归因ROAS：${spend?roas.toFixed(2)+"x":"无广告花费，无法计算"}\n简化广告后贡献：${money(contributionAfter)}（每单广告前贡献 ${money(margin)} × ${orders} 单 - 广告花费）\n订单退款占比（按填入订单数粗算）：${orders?refundRate.toFixed(2)+"%":"无支付订单，无法计算"}\n\n诊断提醒：\n${diag.map(x=>"• "+x).join("\n")}\n\n数据边界：不使用通用行业阈值判定好坏；平台对播放、点击、访问、转化和归因收入定义可能不同。简化贡献未覆盖未输入成本、自然订单、跨渠道影响、退款成熟期和税务。缺样本或时间口径时，不以结果做规模化决策。`;break;
       }
       case"creative-score":{
         const keys=["score1","score2","score3","score4","score5","score6"],labels=["开场相关性","单一卖点","真实演示","证据与条件","字幕与可读性","页面与CTA"];
@@ -780,7 +806,7 @@ ${tool.caution}
     const blob=new Blob(["\ufeff",text],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   function exportProject(){
-    const payload={schema:"growth-studio-v3",exportedAt:new Date().toISOString(),state};
+    const payload={schema:"growth-studio-v4",exportedAt:new Date().toISOString(),state};
     download(`growth-studio-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(payload,null,2),"application/json;charset=utf-8");
     toast("工作区备份已下载");
   }
@@ -793,13 +819,33 @@ ${tool.caution}
   }
   function importBackup(event){
     const file=event.target.files?.[0];if(!file)return;
-    const reader=new FileReader();reader.onload=()=>{try{const raw=JSON.parse(reader.result);const incoming=raw.state||raw;if(!incoming.project||!incoming.tasks)throw new Error("文件不是增长片场工作区备份");if(!confirm("导入会覆盖当前浏览器的本地工作区。建议先导出现有备份。确定继续？"))return;state={...defaultState(),...incoming,project:{...defaultState().project,...incoming.project}};saveState();toast("工作区已导入");go("overview")}catch(e){toast(`导入失败：${e.message}`,"error")}finally{event.target.value=""}};reader.onerror=()=>toast("无法读取备份文件","error");reader.readAsText(file);
+    if(file.size>10*1024*1024){toast("备份文件超过10MB上限；请确认选择了本工作台导出的JSON文件。","error");event.target.value="";return}
+    const isRecord=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
+    const reader=new FileReader();
+    reader.onload=()=>{
+      try{
+        const raw=JSON.parse(reader.result);
+        if(!isRecord(raw))throw new Error("备份顶层必须是JSON对象。");
+        const incoming=raw.state||raw;
+        if(!isRecord(incoming)||!isRecord(incoming.project)||!isRecord(incoming.tasks))throw new Error("文件缺少工作区必需字段，未修改当前数据。");
+        for(const key of ["assets","experiments","claims"])if(incoming[key]!==undefined&&!Array.isArray(incoming[key]))throw new Error(`字段 ${key} 格式不正确，未修改当前数据。`);
+        for(const key of ["forms","stageRecords","roleChecks"])if(incoming[key]!==undefined&&!isRecord(incoming[key]))throw new Error(`字段 ${key} 格式不正确，未修改当前数据。`);
+        if(!confirm("导入会替换当前浏览器的本地工作区（包括项目、岗位清单、工具表单和流程记录）。建议先导出现有数据备份。确定继续？"))return;
+        const base=defaultState();
+        const roleChecks=Object.fromEntries(Object.entries(incoming.roleChecks||{}).filter(([id,value])=>ROLE_CHECKLISTS[id]&&Array.isArray(value)).map(([id,value])=>[id,value.slice(0,ROLE_CHECKLISTS[id].length).map(Boolean)]));
+        state={...base,...incoming,project:{...base.project,...incoming.project,currency:SUPPORTED_CURRENCIES.includes(incoming.project.currency)?incoming.project.currency:"CNY"},tasks:incoming.tasks,roleChecks,forms:incoming.forms||{},stageRecords:incoming.stageRecords||{},assets:incoming.assets||[],experiments:incoming.experiments||[],claims:incoming.claims||[]};
+        saveState();toast("工作区已导入");go("overview");
+      }catch(error){toast(`导入失败：${error.message}`,"error")}
+      finally{event.target.value=""}
+    };
+    reader.onerror=()=>{toast("无法读取备份文件，请重新选择后再试。","error");event.target.value=""};
+    reader.readAsText(file);
   }
   function closeMobileNav(){$("#sidebar").classList.remove("open");$("#mobileOverlay")?.classList.remove("open")}
   function help(){
     $("#modalEyebrow").textContent="快速上手 · 数据与权限边界";
     $("#modalTitle").textContent="如何把工作台用在真实项目里";
-    $("#modalBody").innerHTML=`<h3>推荐的第一小时</h3><ol><li>打开“项目任务台”，补全SKU、目标、负责人和预算审批信息。</li><li>用“单品经济模型”填入实际价格、折扣、成本、履约和退款估计；让财务/经营负责人确认。</li><li>按照7阶段SOP推进，先完成商品事实与证据，再开始脚本与拍摄。</li><li>在岗位工作台点击 Skill 或工具卡，直接进入表单；生成草稿后复制、下载或打印。</li><li>每轮测试使用实验板，统一口径，在复盘里把事实、假设和决定分开写。</li><li>在设置页定期导出JSON备份；资产台账记录团队存储路径、授权和版本，不上传视频文件。</li></ol><h3>必须理解的边界</h3><ul><li>资料保存于当前浏览器，不提供账号、云同步、多人权限、自动广告投放或自动发布。</li><li>外部快捷入口只是打开官网，不代表已集成、已登录或获得账户授权。</li><li>风险预检只是简单关键词提示，不是法律意见或平台审核；敏感类目交给专业审核人。</li><li>计算器结果取决于你输入的成本、归因定义和数据成熟度，不是利润保证或投放建议。</li><li>公开 GitHub Pages 上页面和代码公开可见；不得将凭证、个人敏感信息和机密资料提交到仓库。</li></ul>`;
+    $("#modalBody").innerHTML=`<h3>推荐的第一小时</h3><ol><li>打开“项目任务台”，补全SKU、目标、负责人和预算审批信息；未知成本先标为待核，避免把空值当成零。</li><li>用“单品经济模型”填入实际价格、折扣、成本、履约和退款估计；核对币种并请财务/经营负责人复核。</li><li>按照7阶段SOP推进，先完成商品事实与证据，再开始脚本与拍摄；阶段勾选仅表示自检，不代表审批或系统解锁。</li><li>从侧边栏进入岗位工作台：顶部是该岗位 Skills 和匹配官网；中部岗位清单可勾选、自动保存或下载执行卡。</li><li>每轮测试使用实验板，统一窗口和口径，在复盘里把事实、假设和决定分开写。</li><li>在设置页导出完整JSON备份；岗位清单、项目任务、表单、素材索引、实验和阶段交接记录均包含在备份中。</li></ol><h3>必须理解的边界</h3><ul><li>资料保存于当前浏览器，不提供账号、云同步、多人权限、自动广告投放或自动发布；清理浏览器数据前先备份。</li><li>外部快捷入口只是打开官网，不代表已集成、已登录、获得账户授权或使用许可。</li><li>风险预检只是简单关键词提示，不是法律意见或平台审核；敏感类目交给专业审核人。</li><li>计算器结果取决于你输入的成本、归因定义和数据成熟度，不是利润保证或投放建议；站点不会把未知成本自动视为实际零成本。</li><li>公开 GitHub Pages 上页面和代码公开可见；不得将凭证、个人敏感信息和机密资料提交到仓库。</li></ul>`;
     $("#modal").showModal();
   }
 
@@ -816,6 +862,14 @@ ${tool.caution}
     if(cmd==="export-assets"){exportAssets();return}
     if(cmd==="print"){window.print();return}
     if(cmd==="reset-role-checklist"){const id=action.dataset.roleId;if(!ROLE_CHECKLISTS[id])return;state.roleChecks[id]=[];saveState();renderRole(id);toast("岗位执行清单已重置");return}
+    if(cmd==="download-role-checklist"){
+      const id=action.dataset.roleId,role=ROLE_DATA.find(item=>item.id===id),items=ROLE_CHECKLISTS[id],handoff=ROLE_HANDOFF[id];
+      if(!role||!items||!handoff)return;
+      const checked=state.roleChecks[id]||[];
+      const lines=[`${role.name}｜岗位执行卡`,`项目：${state.project.name||"未命名项目"}｜SKU：${state.project.sku||"待确认"}`,`导出时间：${new Date().toLocaleString("zh-CN")}`,`进度：${items.filter((_,i)=>checked[i]).length}/${items.length}`,``,...items.map(([phase,action,toolId],i)=>`${checked[i]?"[x]":"[ ]"} ${String(i+1).padStart(2,"0")} · ${phase}｜${action}\n验收：${toolById(toolId).output}记录可复核\n工具：${toolById(toolId).name}`),``,`【开始前必须收到】`,...handoff.inputs.map(item=>`- ${item}`),``,`【本岗位必须交付】`,...handoff.outputs.map(item=>`- ${item}`),``,`【接收岗位】`,handoff.receivers,``,`【风险升级条件】`,handoff.escalate,``,`【现场操作步骤】`,...ROLE_MANUAL[id].steps.map((step,i)=>`${i+1}. ${step}`),``,`【验收标准】`,...ROLE_MANUAL[id].acceptance.map(item=>`- ${item}`),``,`【标准交接】`,ROLE_MANUAL[id].handoff];
+      download(`${role.name}-岗位执行卡.txt`,lines.join("\n"));
+      return;
+    }
     if(cmd==="copy-template"){copyText(templateText(activeTemplate));return}
     if(cmd==="copy-naming"){copyText(TEMPLATE_DATA["素材命名规范"]);return}
     if(cmd==="download-template"){download(`${activeTemplate}.txt`,templateText(activeTemplate));return}
