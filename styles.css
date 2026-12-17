@@ -455,3 +455,75 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .card-pad { padding: 18px; }
   .advanced-fields summary { font-size: 11px; }
 }
+
+.role-resource-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 14px;
+  align-items: start;
+}
+.role-resource-panel { min-width: 0; }
+.role-resource-panel .card-heading { align-items: flex-start; }
+.role-resource-panel .card-heading h2 { margin-top: 3px; font-size: 15px; }
+.role-resource-panel .card-heading p { max-width: 520px; font-size: 10px; line-height: 1.6; }
+.resource-kpi { background: #edf5ef; border-color: #dceade; color: #38724e; }
+.role-skill-map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.role-skill-map .skill-chip {
+  min-height: 57px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 4px 8px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  text-align: left;
+}
+.role-skill-map .skill-name { grid-column: 1; color: #33493a; font-size: 10px; font-weight: 750; line-height: 1.45; }
+.role-skill-map .skill-link-name { grid-column: 1; color: #397650; font-size: 9px; }
+.role-skill-map .skill-chip::after { content: "↗"; grid-column: 2; grid-row: 1 / span 2; color: #39805b; font-size: 13px; }
+.role-external-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px solid #e1e7e1;
+  border-radius: 9px;
+  color: #758179;
+  background: #fbfcfb;
+}
+.role-external-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 10px; }
+.role-external-groups { display: grid; gap: 12px; }
+.role-external-category { min-width: 0; }
+.role-external-category[hidden], .role-external-link[hidden] { display: none !important; }
+.role-external-category-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+.role-external-category-heading h3 { margin: 0; color: #526257; font-size: 10px; }
+.role-external-category-heading span { color: #87938a; font-size: 9px; }
+.role-external-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.role-external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #e6ebe6;
+  border-radius: 8px;
+  background: #fbfcfb;
+  color: #405349;
+  font-size: 9px;
+  line-height: 1.4;
+  transition: .15s;
+}
+.role-external-link:hover { border-color: #a9c8b0; background: #f0f7f1; color: #1d7655; }
+.role-external-link span { color: #43835c; }
+.role-external-empty { margin: 8px 0 0; color: #78857c; font-size: 10px; }
+
+@media (max-width: 1000px) {
+  .role-resource-grid { grid-template-columns: 1fr; }
+  .role-skill-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .role-skill-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .role-resource-panel .card-heading h2 { font-size: 14px; }
+  .role-external-link { font-size: 10px; }
+}
