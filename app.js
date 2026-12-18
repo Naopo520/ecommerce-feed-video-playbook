@@ -337,6 +337,19 @@
     {name:"Microsoft Excel",category:"数据分析与追踪",url:"https://www.microsoft.com/microsoft-365/excel",roles:["analyst","lead","product","media","service"],note:"用于CSV整理、透视分析和核对；共享文件前移除凭证、客户信息和隐藏工作表敏感数据。"},
     {name:"Snowflake",category:"数据分析与追踪",url:"https://www.snowflake.com/",roles:["analyst","lead","media"],note:"云数据平台入口；账号、仓库成本、角色授权和数据导出需由组织管理员管控。"},
   ];
+  const ROLE_EXTERNAL_RECOMMENDATIONS = {
+    lead:["飞书","Notion","Asana","Google Sheets","Meta Ads Manager","Looker Studio"],
+    product:["Google Trends","Shopify","Google Merchant Center","Google Sheets","Canva","Microsoft Clarity"],
+    research:["Google Trends","百度指数","Miro","Airtable","Google Sheets","Perplexity"],
+    creative:["TikTok Creative Center","Canva","CapCut / 剪映","ChatGPT","Figma","Google Trends"],
+    director:["飞书","Asana","Frame.io","Google Drive","Dropbox","Blackmagic Cloud"],
+    shooter:["CapCut / 剪映","DaVinci Resolve","Audacity","Google Drive","Dropbox","OBS Studio"],
+    editor:["CapCut / 剪映","Adobe Premiere Pro","DaVinci Resolve","Frame.io","Audacity","Epidemic Sound"],
+    compliance:["Meta 广告资料库","Google Ads 透明度中心","Frame.io","Google Drive","Creative Commons 搜索","Google Fonts"],
+    media:["Meta Ads Manager","TikTok Ads Manager","Google Ads","Google Analytics","Google Tag Manager","Looker Studio"],
+    analyst:["Google Analytics","Looker Studio","Google BigQuery","Google Tag Manager","Microsoft Power BI","Google Sheets"],
+    service:["企业微信","Meta Business Suite","Shopify","抖店商家工作台","Google Sheets","TikTok Shop Academy"]
+  };
 
   let state = loadState();
   let activeView = "overview";
@@ -452,16 +465,36 @@
   }
   function renderRole(id){
     const role=ROLE_DATA.find(r=>r.id===id);if(!role){go("overview");return}
-    const intents=TASK_INTENTS.filter(intent=>intent.roles.includes(id));
     const skillEntries=ROLE_SKILLS[id]||[];
-    const external=[...new Set(intents.flatMap(intent=>intent.external))].map(name=>EXTERNAL_TOOLS.find(tool=>tool.name===name)).filter(tool=>tool&&tool.roles.includes(id));
+    const externalTools=EXTERNAL_TOOLS.filter(tool=>tool.roles.includes(id));
+    const featuredExternal=(ROLE_EXTERNAL_RECOMMENDATIONS[id]||[]).map(name=>EXTERNAL_TOOLS.find(tool=>tool.name===name)).filter(tool=>tool&&tool.roles.includes(id));
+    const externalCategories=[...new Set(externalTools.map(tool=>tool.category))];
+    const roleTasks=(role.tasks||[]).map((task,index)=>({task,tool:toolById(ROLE_TASK_TOOLS[id]?.[index])})).filter(item=>item.tool);
+    const skillCard=([skill,toolId])=>{const tool=toolById(toolId);return tool?`<button class="role-skill-card" data-tool="${toolId}"><span class="role-skill-label">SKILL</span><b>${esc(skill)}</b><span class="role-skill-desc">${esc(tool.desc)}</span><small>打开：${esc(tool.name)} ↗</small></button>`:`<div class="role-skill-card role-skill-invalid"><span class="role-skill-label">SKILL</span><b>${esc(skill)}</b><small>暂未配置对应工具</small></div>`};
     const checklist=ROLE_CHECKLISTS[id];
     const roleCheckState=state.roleChecks[id]||[];
     const roleCheckDone=checklist.filter((_,index)=>roleCheckState[index]).length;
-    main.innerHTML=`<div class="role-header-card"><div class="role-header"><span class="role-avatar" style="color:${role.color}">${role.icon}</span><div class="role-heading"><span class="eyebrow">${esc(role.title)}</span><h1>${esc(role.name)}</h1><p>${esc(role.goal)}</p></div></div><button class="button primary" data-go="overview">去选一件要做的事 →</button></div>
-      <section class="section-gap"><div class="intent-section-title"><div><h2>这个岗位可以直接做这些事</h2><p>选任务后只显示相关 Skills 和工具。</p></div></div><div class="role-intent-list">${intents.map(intent=>`<article class="role-intent-card"><div><span class="intent-icon">${intent.icon}</span><div><h3>${esc(intent.title)}</h3><p>${esc(intent.summary)}</p></div></div><button class="button small primary" data-intent="${intent.id}">看匹配的 Skill 和工具 →</button></article>`).join("")}</div></section>
-      <section class="section-gap card card-pad"><div class="card-heading"><div><h2>本岗位常用外部入口</h2><p>按本岗位常见任务精选；点开官网使用。</p></div><span class="badge gray">${external.length} 个</span></div><div class="intent-external">${external.map(tool=>`<a href="${tool.url}" target="_blank" rel="noopener noreferrer" title="${esc(tool.note)}"><b>${esc(tool.name)}</b><i>官网 ↗</i></a>`).join("")}</div></section>
-      <details class="section-gap role-reference"><summary>展开岗位职责、全部 Skills、执行清单和手册</summary><div class="role-reference-body"><section><h3>岗位职责</h3><p>${esc(role.profile)}</p><h3>质量关注点</h3><div class="tag-list">${role.metrics.map(metric=>`<span class="tag-pill">${esc(metric)}</span>`).join("")}</div></section><section><h3>全部 Skills（${skillEntries.length}）</h3><div class="intent-skill-list">${skillEntries.map(([skill,toolId])=>{const tool=toolById(toolId);return tool?`<button class="intent-skill" data-tool="${tool.id}"><b>${esc(skill)}</b><small>打开 ${esc(tool.name)} →</small></button>`:""}).join("")}</div></section><section class="role-checklist-panel"><div class="card-heading"><div><h3>岗位执行清单</h3><p>勾选保存在本机；不代表正式审批。</p></div><div class="role-checklist-status"><span class="badge role-checklist-count" id="roleChecklistCount">${roleCheckDone}/${checklist.length} 已完成</span><button class="button small" data-action="download-role-checklist" data-role-id="${id}">下载执行卡</button><button class="button small" data-action="reset-role-checklist" data-role-id="${id}">重置</button></div></div><div class="role-checklist-progress"><span style="width:${Math.round(roleCheckDone/checklist.length*100)}%"></span></div><div class="role-checklist">${checklist.map(([phase,action,toolId],index)=>{const linked=toolById(toolId);return `<div class="role-checklist-row${roleCheckState[index]?" done":""}"><label class="role-checklist-label"><input type="checkbox" data-role-check="${id}" data-check-index="${index}" ${roleCheckState[index]?"checked":""}><span><small>${esc(phase)}</small><b>${esc(action)}</b></span></label><button class="button small" data-tool="${toolId}">打开${esc(linked.name)} →</button></div>`}).join("")}</div></section><section><h3>执行步骤与验收</h3><ol>${ROLE_MANUAL[id].steps.map(step=>`<li>${esc(step)}</li>`).join("")}</ol><ul>${ROLE_MANUAL[id].acceptance.map(item=>`<li>${esc(item)}</li>`).join("")}</ul><p><b>交接：</b>${esc(ROLE_MANUAL[id].handoff)}</p></section></div></details>`;
+    main.innerHTML=`<div class="role-header-card"><div class="role-header"><span class="role-avatar" style="color:${role.color}">${role.icon}</span><div class="role-heading"><span class="eyebrow">${esc(role.title)}</span><h1>${esc(role.name)}</h1><p>${esc(role.goal)}</p></div></div><button class="button" data-go="toolbox">返回岗位目录</button></div>
+      <section class="section-gap role-task-section"><div class="intent-section-title"><div><h2>这个岗位现在可以直接做什么</h2><p>每项任务都已配好本岗位的站内工具，点击立即开始。</p></div><span>${roleTasks.length} 项常用工作</span></div><div class="role-task-grid">${roleTasks.map(({task,tool},index)=>`<article class="role-action-card"><span class="role-action-index">${String(index+1).padStart(2,"0")}</span><div class="role-action-copy"><b>${esc(task)}</b><small>${esc(role.skills[index]||"岗位执行")} · 直接进入 ${esc(tool.name)}</small></div><button class="button small primary" data-tool="${tool.id}">开始 →</button></article>`).join("")}</div></section>
+      <div class="role-resource-columns section-gap"><section class="card card-pad role-skills-section"><div class="card-heading"><div><span class="eyebrow">ROLE SKILLS · 与本站工具一一对应</span><h2>${esc(role.name)} · 岗位 Skills</h2><p>共 ${skillEntries.length} 项，每项都能直接打开对应工具。</p></div><span class="badge">${skillEntries.length} 项</span></div><div class="role-skill-grid">${skillEntries.slice(0,6).map(skillCard).join("")}</div>${skillEntries.length>6?`<details class="role-more-skills"><summary>展开其余 ${skillEntries.length-6} 项 Skill</summary><div class="role-skill-grid">${skillEntries.slice(6).map(skillCard).join("")}</div></details>`:""}</section>
+      <section class="card card-pad role-external-section"><div class="card-heading"><div><span class="eyebrow">ROLE-MATCHED · 可直接打开官网</span><h2>${esc(role.name)} · 推荐外部工具</h2><p>按岗位职责精选 ${featuredExternal.length} 个；全部 ${externalTools.length} 个匹配入口可按类别展开。</p></div><span class="badge gray">${featuredExternal.length} 个精选</span></div><div class="role-external-picks">${featuredExternal.map(tool=>`<a class="role-external-pick" href="${tool.url}" target="_blank" rel="noopener noreferrer" title="${esc(tool.note)}"><span>${esc(tool.category)}</span><b>${esc(tool.name)}</b><p>${esc(tool.note)}</p><i>官网 ↗</i></a>`).join("")}</div><details class="role-all-external"><summary>查看全部 ${externalTools.length} 个本岗位匹配外部工具</summary><label class="role-external-search">⌕ <input id="roleExternalSearch" type="search" placeholder="只搜索本岗位工具名称或用途"></label><div class="role-external-groups" id="roleExternalGroups">${externalCategories.map(category=>{const group=externalTools.filter(tool=>tool.category===category);return `<details class="role-external-category" data-role-external-category><summary><span>${esc(category)}</span><small>${group.length}</small></summary><div class="role-external-links">${group.map(tool=>`<a class="role-external-link" href="${tool.url}" target="_blank" rel="noopener noreferrer" title="${esc(tool.note)}" data-role-external-item="${esc(`${tool.name} ${tool.category} ${tool.note}`.toLocaleLowerCase())}"><span aria-hidden="true">↗</span><b>${esc(tool.name)}</b><small>${esc(tool.note)}</small></a>`).join("")}</div></details>`}).join("")}</div><p class="role-external-empty" id="roleExternalEmpty" hidden>没有找到本岗位匹配项，换个关键词试试。</p></details></section></div>
+      <details class="section-gap role-reference"><summary>岗位详细职责、更多关联任务、执行清单和手册</summary><div class="role-reference-body"><section><h3>岗位职责</h3><p>${esc(role.profile)}</p><h3>质量关注点</h3><div class="tag-list">${role.metrics.map(metric=>`<span class="tag-pill">${esc(metric)}</span>`).join("")}</div></section><section><h3>参与的跨岗位任务</h3><div class="role-intent-list">${TASK_INTENTS.filter(intent=>intent.roles.includes(id)).map(intent=>`<article class="role-intent-card"><div><span class="intent-icon">${intent.icon}</span><div><h3>${esc(intent.title)}</h3><p>${esc(intent.summary)}</p></div></div><button class="button small" data-intent="${intent.id}">查看匹配资源 →</button></article>`).join("")}</div></section><section class="role-checklist-panel"><div class="card-heading"><div><h3>岗位执行清单</h3><p>勾选保存在本机；不代表正式审批。</p></div><div class="role-checklist-status"><span class="badge role-checklist-count" id="roleChecklistCount">${roleCheckDone}/${checklist.length} 已完成</span><button class="button small" data-action="download-role-checklist" data-role-id="${id}">下载执行卡</button><button class="button small" data-action="reset-role-checklist" data-role-id="${id}">重置</button></div></div><div class="role-checklist-progress"><span style="width:${Math.round(roleCheckDone/checklist.length*100)}%"></span></div><div class="role-checklist">${checklist.map(([phase,action,toolId],index)=>{const linked=toolById(toolId);return `<div class="role-checklist-row${roleCheckState[index]?" done":""}"><label class="role-checklist-label"><input type="checkbox" data-role-check="${id}" data-check-index="${index}" ${roleCheckState[index]?"checked":""}><span><small>${esc(phase)}</small><b>${esc(action)}</b></span></label><button class="button small" data-tool="${toolId}">打开${esc(linked.name)} →</button></div>`}).join("")}</div></section><section><h3>执行步骤与验收</h3><ol>${ROLE_MANUAL[id].steps.map(step=>`<li>${esc(step)}</li>`).join("")}</ol><ul>${ROLE_MANUAL[id].acceptance.map(item=>`<li>${esc(item)}</li>`).join("")}</ul><p><b>交接：</b>${esc(ROLE_MANUAL[id].handoff)}</p></section></div></details>`;
+    const externalSearch=$("#roleExternalSearch");
+    externalSearch.addEventListener("input",()=>{
+      const query=externalSearch.value.trim().toLocaleLowerCase();
+      let visible=0;
+      $$("[data-role-external-item]").forEach(link=>{
+        const matches=link.dataset.roleExternalItem.includes(query);
+        link.hidden=!matches;
+        if(matches)visible++;
+      });
+      $$("[data-role-external-category]").forEach(group=>{
+        const hasMatch=!!group.querySelector("[data-role-external-item]:not([hidden])");
+        group.hidden=!hasMatch;
+        if(query)group.open=hasMatch;
+      });
+      $("#roleExternalEmpty").hidden=visible>0;
+    });
   }
   function renderWorkflow(){
     const active=Math.min(WORKFLOW.length-1,Math.max(0,Number(state.activeWorkflow)||0));
