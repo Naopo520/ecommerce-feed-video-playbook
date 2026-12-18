@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a17">
+  <meta name="description" content="先选择要完成的电商视频任务，即可看到适配岗位、相关Skill和一键打开的工作工具。">
+  <title>增长片场 · 电商视频增长工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a7658'/%3E%3Cpath d='M25 17v30l24-15z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=studio-task-first-20261218a">
+  <script src="app.js?v=studio-task-first-20261218a" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="增长片场首页">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13L19 12 8 5.5Z" fill="currentColor"/><path d="M4.5 4v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="brand-copy"><b>增长片场</b><small>COMMERCE VIDEO OS</small></span>
+        <span class="brand-collapse">⌄</span>
+      </a>
+      <div class="workspace-switch"><span class="workspace-icon">青</span><span class="workspace-copy"><b>青禾增长小组</b><small>工作空间 · 本地演示</small></span><span class="chevron">⌄</span></div>
+      <div class="side-section-label">工作台</div>
+      <nav class="primary-nav" aria-label="主导航">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span><span>开始做事</span></button>
+        <button class="nav-link" data-view="toolbox"><span class="nav-icon">⊞</span><span>岗位与全部工具</span></button>
+        <button class="nav-link" data-view="workflow"><span class="nav-icon">☷</span><span>完整流程参考</span></button>
+      </nav>
+      <details class="sidebar-roles">
+        <summary class="side-section-label role-label">按岗位找工作入口</summary>
+        <nav class="role-nav" id="roleNav" aria-label="岗位工作台"></nav>
+      </details>
+      <div class="sidebar-bottom">
+        <div class="local-status"><span class="status-dot"></span><span><b>本机工作区</b><small>资料仅保存在此浏览器</small></span><span class="lock">⌑</span></div>
+        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span><span>工作区设置</span></button>
+        <div class="profile"><span class="profile-avatar">我</span><span class="profile-name"><b>项目成员</b><small>编辑权限 · 本地模式</small></span><button class="more-btn" title="个人菜单">···</button></div>
+      </div>
+    </aside>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <main class="main-shell">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="打开导航">☰</button>
+        <div class="breadcrumbs"><span>青禾增长小组</span><i>/</i><b id="crumbCurrent">全局总览</b></div>
+        <div class="topbar-actions">
+          <div class="save-indicator"><span class="status-dot"></span><span id="saveStatus">已保存在本机</span></div>
+          <button class="icon-button" id="helpButton" aria-label="快速帮助" title="快速帮助">?</button>
+          <button class="top-avatar" title="当前工作区">青</button>
+        </div>
+      </header>
+      <div class="main-content" id="mainContent" tabindex="-1"></div>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <dialog class="modal" id="modal"><div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">快速开始</span><h2 id="modalTitle">工作台说明</h2></div><button class="icon-button" data-close-modal aria-label="关闭">×</button></div><div class="modal-body" id="modalBody"></div></dialog>
+</body>
+</html>

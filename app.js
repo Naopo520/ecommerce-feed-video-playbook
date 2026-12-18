@@ -955,7 +955,13 @@ ${tool.caution}
   $("#helpButton").addEventListener("click",help);
   $("#modal").addEventListener("click",e=>{if(e.target.matches("[data-close-modal]"))$("#modal").close();if(e.target===e.currentTarget)$("#modal").close()});
   document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();go("toolbox");setTimeout(()=>$("#toolSearch")?.focus(),50)}if(e.key==="Escape")closeMobileNav()});
-  renderSidebar();updateNavProgress();renderOverview();
+  renderSidebar();updateNavProgress();
+  const requestedParams=new URLSearchParams(window.location.search);
+  const requestedRole=requestedParams.get("role");
+  const requestedTool=requestedParams.get("tool");
+  if(requestedTool&&toolById(requestedTool))go(`tool:${requestedTool}`);
+  else if(requestedRole&&ROLE_DATA.some(role=>role.id===requestedRole))go(requestedRole);
+  else renderOverview();
   if(loadWarning)toast("本机旧数据无法读取，已打开空白工作区；如有备份可从设置页导入。","warning");
 
   function toolSearchSupport(){

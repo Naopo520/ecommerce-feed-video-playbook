@@ -3,53 +3,351 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111a17">
-  <meta name="description" content="先选择要完成的电商视频任务，即可看到适配岗位、相关Skill和一键打开的工作工具。">
-  <title>增长片场 · 电商视频增长工作台</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a7658'/%3E%3Cpath d='M25 17v30l24-15z' fill='white'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=studio-task-first-20261218a">
-  <script src="app.js?v=studio-task-first-20261218a" defer></script>
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="一套从选品、策划、拍摄、剪辑到投放、复盘的电商信息流视频实战课程与工作台。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23146b50'/%3E%3Cpath d='M25 18v28l23-14z' fill='white'/%3E%3C/svg%3E">
+  <title>增长片场 · 电商信息流视频从0到1</title>
+  <style>
+    :root{--ink:#17231f;--muted:#69756f;--line:#e4e9e4;--paper:#fff;--wash:#f6f7f4;--green:#146b50;--green2:#e8f4ec;--lime:#d8f36a;--orange:#f3a267;--blue:#466d9b;--shadow:0 12px 40px rgba(27,48,38,.07);--radius:18px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--wash);color:var(--ink);font:15px/1.65 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{max-width:1440px;margin:auto;padding:0 30px}.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(246,247,244,.9);position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:12px;font-weight:780;letter-spacing:-.4px}.brandmark{width:37px;height:37px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:white;font-size:19px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:550;letter-spacing:.3px;margin-top:-3px}.top-actions{display:flex;gap:10px;align-items:center}.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;color:var(--muted);font-size:12px}.avatar{width:32px;height:32px;border-radius:50%;background:#dce9de;display:grid;place-items:center;color:var(--green);font-weight:750}
+    .layout{display:grid;grid-template-columns:244px minmax(0,1fr);gap:38px;padding-top:28px}.sidebar{position:sticky;top:98px;height:calc(100vh - 120px);overflow:auto;padding:10px 0 30px}.side-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#9aa59f;font-weight:750;padding:15px 13px 8px}.side-link{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:11px;color:#58655e;font-size:13px;font-weight:580;margin:2px 0}.side-link:hover,.side-link.active{background:#eaf1eb;color:var(--green)}.side-link .ico{width:21px;text-align:center;font-size:15px}.side-foot{margin:24px 10px 0;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}.main{min-width:0;padding:16px 0 100px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.25px;text-transform:uppercase;color:var(--green)}.hero{background:#173d32;border-radius:26px;padding:38px 42px;color:white;display:grid;grid-template-columns:1.35fr .65fr;gap:30px;overflow:hidden;position:relative;min-height:290px}.hero:after{content:"";position:absolute;width:310px;height:310px;right:80px;top:-210px;border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.025)}.hero .eyebrow{color:var(--lime)}.hero h1{font-size:clamp(34px,4vw,55px);line-height:1.11;letter-spacing:-2px;margin:17px 0 13px;max-width:680px}.hero p{color:#c4d6ce;max-width:610px;margin:0;font-size:14px}.hero-cta{margin-top:24px;display:flex;gap:11px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:13px;transition:.18s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--lime);color:#18362c}.btn-light{background:rgba(255,255,255,.12);color:white;border:1px solid rgba(255,255,255,.2)}.hero-side{align-self:center;justify-self:end;width:min(100%,250px);position:relative;z-index:1}.ring{width:152px;height:152px;border-radius:50%;border:10px solid rgba(255,255,255,.13);border-top-color:var(--lime);display:grid;place-items:center;margin:auto auto 17px;transform:rotate(35deg)}.ring-inner{text-align:center;transform:rotate(-35deg)}.ring strong{display:block;font-size:31px;line-height:1.1}.ring span{font-size:11px;color:#c4d6ce}.hero-side p{text-align:center;font-size:12px;color:#c4d6ce}
+    .section{margin-top:42px;scroll-margin-top:94px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.section-head h2{margin:5px 0 0;font-size:25px;line-height:1.25;letter-spacing:-.8px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}.text-link{color:var(--green);font-weight:700;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px}.stat,.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 6px rgba(26,41,33,.02)}.stat{padding:18px 20px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat strong{font-size:25px;letter-spacing:-.8px;display:block;margin:10px 0 1px}.stat small{font-size:11px;color:#8b9690}.progress-track{height:7px;background:#e8ece8;border-radius:20px;overflow:hidden;margin-top:10px}.progress-track span{height:100%;display:block;background:var(--green);border-radius:20px;transition:width .25s}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(255px,.8fr);gap:16px}.card{padding:21px}.card-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.card-title h3{margin:0;font-size:16px;letter-spacing:-.3px}.card-title small{color:var(--muted);font-size:11px}.roadmap{display:grid;gap:0;margin-top:15px}.roadmap-row{display:grid;grid-template-columns:27px 1fr auto;gap:11px;align-items:center;min-height:48px;position:relative}.roadmap-row:not(:last-child):before{content:"";position:absolute;width:1px;background:#dfe6e0;left:13px;top:30px;bottom:-17px}.roadmap-dot{width:26px;height:26px;border-radius:50%;background:#edf1ed;border:1px solid #dfe6df;color:#728078;font-size:11px;display:grid;place-items:center;z-index:1}.roadmap-row.done .roadmap-dot{background:var(--green);border-color:var(--green);color:white}.roadmap-row.current .roadmap-dot{border:2px solid var(--green);background:white;color:var(--green)}.roadmap-row b{font-size:12px}.roadmap-row span{color:var(--muted);font-size:11px}.roadmap-row .time{font-size:10px;color:#87918b}.next-card{background:#f0f5e5;border:1px solid #e3ebd3;border-radius:15px;padding:18px;margin-top:16px}.next-card .tag{font-size:10px;text-transform:uppercase;color:#617342;font-weight:800;letter-spacing:1px}.next-card h4{font-size:16px;margin:8px 0 5px}.next-card p{font-size:12px;color:#59664f;margin:0 0 12px}
+    .course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.phase-card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}.phase-card:hover{border-color:#bfd3c3;box-shadow:var(--shadow)}.phase-top{padding:17px 18px 15px;display:flex;gap:13px;align-items:flex-start}.phase-no{width:35px;height:35px;border-radius:11px;background:#eef3ed;display:grid;place-items:center;color:var(--green);font-size:12px;font-weight:800;flex:0 0 auto}.phase-top h3{font-size:15px;margin:1px 0 4px;letter-spacing:-.3px}.phase-top p{font-size:11px;color:var(--muted);margin:0;line-height:1.55}.phase-time{margin-left:auto;white-space:nowrap;color:#89948d;font-size:10px;padding-top:4px}.phase-meta{border-top:1px solid #edf0ed;padding:10px 17px;display:flex;align-items:center;justify-content:space-between;color:#79857d;font-size:10px}.phase-meta .phase-progress{display:flex;align-items:center;gap:7px}.phase-progress i{width:7px;height:7px;border-radius:50%;background:#d2dbd3}.phase-progress.complete i{background:var(--green)}.phase-open{padding:7px 17px 13px;color:var(--green);font-size:11px;font-weight:700;display:block}.phase-content{display:none;border-top:1px solid var(--line);padding:17px 18px 20px;background:#fcfdfb}.phase-card.open .phase-content{display:block}.phase-content h4{font-size:12px;margin:17px 0 6px}.phase-content h4:first-child{margin-top:0}.phase-content p,.phase-content li{font-size:12px;color:#58655e;line-height:1.75}.phase-content ol,.phase-content ul{padding-left:19px;margin:6px 0}.deliverable{padding:11px 12px;background:#eef5ef;border-radius:10px;font-size:11px;color:#355544;margin-top:14px}.checklist{margin-top:12px;display:grid;gap:7px}.checkline{display:flex;gap:9px;align-items:flex-start;font-size:11px;color:#59665f;cursor:pointer}.checkline input{accent-color:var(--green);margin:3px 0 0}.checkline:has(input:checked) span{text-decoration:line-through;color:#9ba49e}.phase-footer{display:flex;justify-content:space-between;align-items:center;margin-top:17px;padding-top:13px;border-top:1px solid var(--line)}.phase-footer button{font-size:11px;color:var(--green);border:0;background:transparent;font-weight:750}
+    .workbench-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tool-card{padding:19px}.tool-icon{width:38px;height:38px;border-radius:12px;background:#eef4ee;display:grid;place-items:center;color:var(--green);font-size:18px}.tool-card h3{font-size:14px;margin:13px 0 5px}.tool-card p{font-size:11px;color:var(--muted);margin:0 0 13px;line-height:1.6}.tool-card button{border:0;background:transparent;color:var(--green);font-size:11px;font-weight:750;padding:0}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field{display:grid;gap:5px}.field label{font-size:11px;font-weight:700;color:#56635c}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe5df;background:white;border-radius:9px;padding:10px 11px;color:var(--ink);outline:none;font-size:12px}.field input:focus,.field textarea:focus,.field select:focus{border-color:#79a78c;box-shadow:0 0 0 3px #e9f4ec}.field textarea{min-height:84px;resize:vertical}.result-box{margin-top:13px;padding:13px 14px;border-radius:11px;background:#f0f5e5;color:#43563c;font-size:12px;line-height:1.7}.result-box strong{font-size:15px}.template-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.template-toolbar button{border:1px solid var(--line);border-radius:999px;background:white;padding:7px 12px;font-size:11px;color:var(--muted)}.template-toolbar button.active{background:var(--green);border-color:var(--green);color:white}.template-output{background:#f8faf7;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:190px;white-space:pre-wrap;font:12px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#435047}.template-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.btn-outline{background:#fff;border:1px solid var(--line);color:#4d5b53;padding:8px 12px;font-size:11px}.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.score-item{background:#f7f9f6;border:1px solid #e9ede9;border-radius:11px;padding:12px}.score-item label{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}.score-item input{width:100%;border:0;background:transparent;font-weight:750;font-size:17px;outline:none;color:var(--ink)}.data-table-wrap{overflow:auto}.data-table{width:100%;border-collapse:collapse;font-size:11px;min-width:560px}.data-table th{text-align:left;color:#76827a;font-weight:700;padding:10px;border-bottom:1px solid var(--line)}.data-table td{padding:10px;border-bottom:1px solid #edf0ed;color:#46534b}.data-table input{width:100%;min-width:70px;padding:7px;border:1px solid #e3e8e3;border-radius:7px;font-size:11px}.accordion{border-top:1px solid var(--line)}.accordion-item{border-bottom:1px solid var(--line)}.accordion-trigger{width:100%;border:0;background:transparent;text-align:left;display:flex;justify-content:space-between;align-items:center;padding:15px 2px;font-weight:700;font-size:13px;color:var(--ink)}.accordion-body{display:none;padding:0 8px 15px 2px;font-size:12px;color:var(--muted);line-height:1.8}.accordion-item.open .accordion-body{display:block}.badge{display:inline-block;background:#edf3ed;color:var(--green);padding:3px 8px;border-radius:999px;font-size:10px;font-weight:700}.callout{border-left:3px solid var(--orange);background:#fff6ee;padding:13px 15px;border-radius:0 10px 10px 0;color:#6d513b;font-size:12px;margin-top:14px}.footer{border-top:1px solid var(--line);margin-top:55px;padding:20px 0;color:#849089;font-size:11px;display:flex;justify-content:space-between;gap:12px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);padding:11px 16px;background:#193e33;color:white;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:100}.toast.show{opacity:1;transform:translate(-50%,0)}.search{display:flex;align-items:center;gap:8px;background:white;border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:215px}.search input{border:0;outline:0;width:100%;font-size:12px;background:transparent}.mobile-menu{display:none}
+    @media(max-width:1050px){.shell{padding:0 20px}.layout{grid-template-columns:205px minmax(0,1fr);gap:25px}.hero{padding:32px}.hero h1{font-size:42px}.stats{grid-template-columns:repeat(2,1fr)}.workbench-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.shell{padding:0 15px}.topbar{height:62px}.brand small,.top-actions .pill{display:none}.mobile-menu{display:inline-flex;border:1px solid var(--line);background:white;border-radius:9px;padding:8px 10px}.layout{display:block;padding-top:14px}.sidebar{display:none;position:fixed;z-index:30;background:var(--wash);inset:62px 0 auto;height:auto;padding:10px 15px 16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.sidebar.show{display:block}.side-foot{display:none}.hero{grid-template-columns:1fr;padding:27px 23px;min-height:unset}.hero h1{font-size:37px}.hero-side{display:none}.section{margin-top:32px}.section-head{align-items:flex-start;flex-direction:column}.dashboard-grid{grid-template-columns:1fr}.course-grid{grid-template-columns:1fr}.workbench-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.score-grid{grid-template-columns:repeat(2,1fr)}.search{width:100%}.footer{flex-direction:column}.hero:after{right:-80px}.roadmap-row{grid-template-columns:27px 1fr auto}}
+    .skill-directory{padding:22px}.skill-role-tabs{display:flex;flex-wrap:wrap;gap:7px;padding-bottom:17px;border-bottom:1px solid var(--line)}.skill-role-tab{border:1px solid var(--line);border-radius:999px;background:#fff;color:#5e6a63;padding:7px 11px;font-size:11px;font-weight:650}.skill-role-tab:hover,.skill-role-tab.active{border-color:#b9d1c0;background:#eaf3eb;color:var(--green)}.skill-role-tab small{margin-left:5px;color:#87938b;font-size:9px}.skill-directory-head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 0}.skill-directory-head h3{margin:4px 0;font-size:20px}.skill-directory-head p{margin:0;color:var(--muted);font-size:12px}.skill-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.skill-card{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}.skill-card-index{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eef4ee;color:var(--green);font-size:9px;font-weight:800}.skill-card-body{display:grid;gap:5px;min-width:0}.skill-card-body h4{margin:0;font-size:12px;line-height:1.5}.skill-card-body p{margin:0;color:var(--muted);font-size:10px;line-height:1.6}.skill-tool-line{color:#607468;font-size:9px}.skill-tool-line b{color:#3f664d}.skill-card-action{justify-self:start;margin-top:3px;color:var(--green);font-size:10px;font-weight:750}.skill-empty{padding:22px;color:var(--muted);font-size:12px;text-align:center}.hero-cta .btn-light{border-color:rgba(255,255,255,.28)}
+    @media(max-width:760px){.skill-directory{padding:15px}.skill-directory-head{align-items:flex-start;flex-direction:column}.skill-cards{grid-template-columns:1fr}.skill-role-tabs{gap:6px}.skill-role-tab{padding:6px 9px;font-size:10px}}
+  </style>
 </head>
 <body>
-  <div class="app-shell">
+  <header class="topbar">
+    <div class="shell" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+      <a class="brand" href="#home"><span class="brandmark">▶</span><span>增长片场<small>COMMERCE VIDEO LAB</small></span></a>
+      <div class="top-actions"><a class="pill" href="workspace.html">岗位工具工作台 ↗</a><button class="mobile-menu" id="menuToggle" aria-label="打开目录">☰ 目录</button><span class="avatar">片</span></div>
+    </div>
+  </header>
+  <div class="shell layout">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#overview" aria-label="增长片场首页">
-        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13L19 12 8 5.5Z" fill="currentColor"/><path d="M4.5 4v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <span class="brand-copy"><b>增长片场</b><small>COMMERCE VIDEO OS</small></span>
-        <span class="brand-collapse">⌄</span>
-      </a>
-      <div class="workspace-switch"><span class="workspace-icon">青</span><span class="workspace-copy"><b>青禾增长小组</b><small>工作空间 · 本地演示</small></span><span class="chevron">⌄</span></div>
-      <div class="side-section-label">工作台</div>
-      <nav class="primary-nav" aria-label="主导航">
-        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span><span>开始做事</span></button>
-        <button class="nav-link" data-view="toolbox"><span class="nav-icon">⊞</span><span>岗位与全部工具</span></button>
-        <button class="nav-link" data-view="workflow"><span class="nav-icon">☷</span><span>完整流程参考</span></button>
-      </nav>
-      <details class="sidebar-roles">
-        <summary class="side-section-label role-label">按岗位找工作入口</summary>
-        <nav class="role-nav" id="roleNav" aria-label="岗位工作台"></nav>
-      </details>
-      <div class="sidebar-bottom">
-        <div class="local-status"><span class="status-dot"></span><span><b>本机工作区</b><small>资料仅保存在此浏览器</small></span><span class="lock">⌑</span></div>
-        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span><span>工作区设置</span></button>
-        <div class="profile"><span class="profile-avatar">我</span><span class="profile-name"><b>项目成员</b><small>编辑权限 · 本地模式</small></span><button class="more-btn" title="个人菜单">···</button></div>
-      </div>
+      <div class="side-label">你的工作台</div>
+      <a class="side-link active" href="#home"><span class="ico">⌂</span>学习总览</a>
+      <a class="side-link" href="#course"><span class="ico">▤</span>从0到1课程</a>
+      <a class="side-link" href="#skills"><span class="ico">✳</span>岗位 Skills 库</a>
+      <a class="side-link" href="#studio"><span class="ico">✳</span>实战工具箱</a>
+      <a class="side-link" href="workspace.html"><span class="ico">⊞</span>岗位工具工作台 ↗</a>
+      <a class="side-link" href="#templates"><span class="ico">▧</span>可复制模板</a>
+      <a class="side-link" href="#metrics"><span class="ico">↗</span>数据复盘台</a>
+      <div class="side-label">关键知识</div>
+      <a class="side-link" href="#playbook"><span class="ico">◎</span>创意与脚本方法</a>
+      <a class="side-link" href="#compliance"><span class="ico">◇</span>发布与合规检查</a>
+      <a class="side-link" href="#glossary"><span class="ico">≡</span>指标词典</a>
+      <div class="side-foot">进度自动保存在当前浏览器<br>无需注册 · 本地存储</div>
     </aside>
-    <div class="mobile-overlay" id="mobileOverlay"></div>
-    <main class="main-shell">
-      <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="打开导航">☰</button>
-        <div class="breadcrumbs"><span>青禾增长小组</span><i>/</i><b id="crumbCurrent">全局总览</b></div>
-        <div class="topbar-actions">
-          <div class="save-indicator"><span class="status-dot"></span><span id="saveStatus">已保存在本机</span></div>
-          <button class="icon-button" id="helpButton" aria-label="快速帮助" title="快速帮助">?</button>
-          <button class="top-avatar" title="当前工作区">青</button>
+    <main class="main">
+      <section id="home">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">从一条视频到稳定增长系统</div>
+            <h1>把产品，拍成<br>用户愿意停下来的理由。</h1>
+            <p>从选品和定位开始，手把手完成脚本、拍摄、剪辑、发布、投放与复盘。用一套可重复的工作流，做出合规、可信、能持续迭代的电商信息流视频。</p>
+            <div class="hero-cta"><a class="btn btn-primary" href="#course">开始第一课 <span>→</span></a><a class="btn btn-light" href="#skills">按岗位找 Skills</a><a class="btn btn-light" href="workspace.html">打开岗位工具工作台 ↗</a></div>
+          </div>
+          <div class="hero-side"><div class="ring"><div class="ring-inner"><strong id="heroPercent">0%</strong><span>课程完成</span></div></div><p>每完成一个步骤，自动更新你的学习进度</p></div>
         </div>
-      </header>
-      <div class="main-content" id="mainContent" tabindex="-1"></div>
+        <div class="stats">
+          <div class="stat"><div class="stat-top"><span>课程阶段</span><span>◷</span></div><strong>10 <small style="font-size:13px">阶段</small></strong><small>从策略到规模化迭代</small></div>
+          <div class="stat"><div class="stat-top"><span>预计首轮周期</span><span>◷</span></div><strong>14 <small style="font-size:13px">天</small></strong><small>按小团队节奏，可自行调整</small></div>
+          <div class="stat"><div class="stat-top"><span>工作模板</span><span>▤</span></div><strong>6 <small style="font-size:13px">套</small></strong><small>定位、脚本、拍摄、复盘等</small></div>
+          <div class="stat"><div class="stat-top"><span>你的完成度</span><span>↗</span></div><strong id="statPercent">0%</strong><div class="progress-track"><span id="progressBar" style="width:0%"></span></div></div>
+        </div>
+        <div class="section dashboard-grid">
+          <div class="card">
+            <div class="card-title"><h3>一条信息流视频的完整旅程</h3><small>10 个关键环节</small></div>
+            <div class="roadmap" id="roadmap"></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><h3>今天就能开始</h3><small>建议用时 30 分钟</small></div>
+            <div class="next-card"><span class="tag">第一步 · 先定清楚</span><h4>写下你的单品一句话定位</h4><p>谁在什么场景下，因为哪个具体问题，需要这个产品？先不要急着写“全网最低”“品质最好”。</p><a class="text-link" href="#studio">打开定位练习 →</a></div>
+            <div style="font-size:11px;color:var(--muted);margin-top:14px">建议顺序：完成课程 → 填写模板 → 发布小样 → 按数据复盘。不要把“拍完”当作终点。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="course">
+        <div class="section-head"><div><div class="eyebrow">STEP BY STEP</div><h2>从0到1实战课程</h2><p>每一节都包含目标、操作顺序、交付物与自检清单。点击卡片展开。</p></div><div class="search"><span>⌕</span><input id="courseSearch" type="search" placeholder="搜索课程，例如：脚本、投放"></div></div>
+        <div class="course-grid" id="courseGrid"></div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="section-head"><div><div class="eyebrow">ROLE-BASED SKILLS</div><h2>岗位 Skills 库</h2><p>先选岗位，直接看到这个岗位能做的 Skill、适用场景和对应工具；点一下进入工具，不再猜该用哪个。</p></div><div class="search"><span>⌕</span><input id="skillSearch" type="search" placeholder="搜索当前岗位 Skill 或用途"></div></div>
+        <div class="skill-directory card">
+          <div class="skill-role-tabs" id="skillRoleTabs" role="tablist" aria-label="选择岗位"></div>
+          <div class="skill-directory-head"><div><span class="eyebrow" id="skillRoleTitle"></span><h3 id="skillRoleHeading"></h3><p id="skillRoleSummary"></p></div><a class="btn btn-primary" id="skillRoleWorkspace" href="workspace.html">打开岗位完整工作台 ↗</a></div>
+          <div class="skill-cards" id="skillCards" aria-live="polite"></div>
+          <p class="skill-empty" id="skillEmpty" hidden>没有找到匹配的 Skill，试试更短的关键词。</p>
+        </div>
+      </section>
+
+      <section class="section" id="studio">
+        <div class="section-head"><div><div class="eyebrow">PRACTICE STUDIO</div><h2>实战工具箱</h2><p>边学边填，把课程变成你自己的项目资料。</p></div></div>
+        <div class="workbench-grid">
+          <article class="card tool-card">
+            <div class="tool-icon">⌖</div><h3>单品定位画布</h3><p>把受众、场景、痛点、证据与行动号召串成一句清楚的话。</p>
+            <div class="form-grid">
+              <div class="field"><label for="audience">目标人群</label><input id="audience" placeholder="例如：通勤骑行的新手"></div>
+              <div class="field"><label for="scene">具体场景</label><input id="scene" placeholder="例如：每天骑车 40 分钟"></div>
+              <div class="field"><label for="pain">真实困扰</label><input id="pain" placeholder="例如：下雨时裤脚容易湿"></div>
+              <div class="field"><label for="proof">产品证据</label><input id="proof" placeholder="例如：防泼水面料、实测演示"></div>
+            </div>
+            <div class="result-box" id="positionResult">填入上方四项，生成你的定位句。<br><span style="font-size:10px">先具体、可证明，再考虑夸张表达。</span></div>
+          </article>
+          <article class="card tool-card">
+            <div class="tool-icon">✎</div><h3>短视频脚本骨架</h3><p>用“钩子—问题—演示—证据—行动”结构写出第一版。避免保证结果或虚构体验。</p>
+            <div class="form-grid">
+              <div class="field"><label for="hook">开头钩子 / 具体场景</label><input id="hook" placeholder="例：骑车上班，下雨裤脚总湿？"></div>
+              <div class="field"><label for="demo">产品演示 / 解决方式</label><input id="demo" placeholder="例：现场展示面料泼水效果"></div>
+              <div class="field"><label for="proof">可信证据</label><input id="scriptProof" placeholder="例：镜头展示测试条件与过程"></div>
+              <div class="field"><label for="cta">行动号召</label><input id="cta" placeholder="例：点开商品页看尺码说明"></div>
+            </div>
+            <div class="result-box" id="scriptResult">① 开头抓住具体人群与场景<br>② 把问题说清楚，不制造恐惧<br>③ 让产品在镜头里完成一次演示<br>④ 展示可核实的证据与限制<br>⑤ 清晰告知下一步</div>
+          </article>
+          <article class="card tool-card">
+            <div class="tool-icon">◷</div><h3>拍摄镜头清单</h3><p>小团队也可以用手机完成。先锁定信息顺序，再按镜头清单拍摄，减少返工。</p>
+            <div class="accordion" id="shotAccordion">
+              <div class="accordion-item open"><button class="accordion-trigger">拍前 10 分钟准备 <span>＋</span></button><div class="accordion-body">擦镜头；清理画面杂物；锁定手机竖屏 9:16；检查储存和电量；确定主光源；拍一段环境收音；把产品关键特写与实测证据准备好。涉及真人出镜、场地、音乐和素材，先确认授权。</div></div>
+              <div class="accordion-item"><button class="accordion-trigger">基础镜头顺序 <span>＋</span></button><div class="accordion-body">1. 场景建立镜头（用户在哪里、正在做什么）→ 2. 困扰细节（不夸大、不演成事故）→ 3. 产品整体与关键部位 → 4. 操作过程（手部、步骤、使用方式）→ 5. 结果展示（条件可复现）→ 6. 尺寸、规格、适用范围 → 7. 商品页或下一步提示。每个关键信息至少拍一个近景和一个完整画面。</div></div>
+              <div class="accordion-item"><button class="accordion-trigger">拍摄时自检 <span>＋</span></button><div class="accordion-body">焦点落在产品；重要细节不被手遮挡；曝光不忽明忽暗；背景音不盖过人声；演示过程连续可信；产品外观与实际售卖版本一致；口播中的参数与商品详情页一致。每个镜头多留 2 秒头尾，方便剪辑。</div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="templates">
+        <div class="section-head"><div><div class="eyebrow">READY TO USE</div><h2>可复制工作模板</h2><p>复制后替换括号内容。模板是起点，所有事实与承诺都要按实际商品核验。</p></div></div>
+        <div class="card">
+          <div class="template-toolbar" id="templateTabs"></div>
+          <div class="template-output" id="templateOutput"></div>
+          <div class="template-actions"><button class="btn btn-outline" id="copyTemplate">复制模板</button><button class="btn btn-primary" id="downloadTemplate">下载 .txt</button></div>
+        </div>
+      </section>
+
+      <section class="section" id="metrics">
+        <div class="section-head"><div><div class="eyebrow">MEASURE & LEARN</div><h2>数据复盘台</h2><p>分阶段诊断，不要只盯播放量；先统一归因口径，再比较素材表现。</p></div></div>
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-title"><h3>快速计算器</h3><span class="badge">填数字 · 即时估算</span></div>
+            <div class="score-grid" style="margin-top:15px">
+              <div class="score-item"><label>广告花费（元）</label><input id="spend" type="number" min="0" placeholder="例如 1000"></div>
+              <div class="score-item"><label>归因成交额（元）</label><input id="revenue" type="number" min="0" placeholder="例如 3000"></div>
+              <div class="score-item"><label>有效订单数</label><input id="orders" type="number" min="0" placeholder="例如 20"></div>
+              <div class="score-item"><label>每单毛利（元）</label><input id="margin" type="number" min="0" placeholder="例如 80"></div>
+            </div>
+            <div class="result-box" id="calcResult">输入数字后计算。此处是简化估算，不含平台佣金、履约、退款、税费及其他成本。<br>保本 ROAS ≈ 1 ÷ 广告前贡献毛利率；精确决策请用完整成本和平台归因数据。</div>
+          </div>
+          <div class="card">
+            <div class="card-title"><h3>诊断顺序：先看漏斗，再改素材</h3><small>一次只改一个主要变量</small></div>
+            <div class="accordion" style="margin-top:12px">
+              <div class="accordion-item open"><button class="accordion-trigger">曝光有了，前几秒留存弱？ <span>＋</span></button><div class="accordion-body">重看开场是否具体、是否第一帧就看得懂、产品/场景是否出现太晚。做不同开场版本，主体演示保持一致；检查字幕能否静音看懂。不要用无关惊吓、误导性标题骗停留。</div></div>
+              <div class="accordion-item"><button class="accordion-trigger">留存尚可，点击商品的人少？ <span>＋</span></button><div class="accordion-body">核对利益点是否清晰、产品价值与目标人群是否匹配、行动提示是否自然；检查商品卡片/链接呈现是否正常，规格和价格信息是否一致。分别测试卖点表达与 CTA，不要同时大改所有内容。</div></div>
+              <div class="accordion-item"><button class="accordion-trigger">点击多，成交或利润不理想？ <span>＋</span></button><div class="accordion-body">从流量质量、商品页信息、价格与优惠、库存、配送承诺、评价可信度和客服响应逐项排查。把退款、取消、佣金、物流和折扣纳入利润；短期成交不能替代长期贡献利润与客户体验。</div></div>
+              <div class="accordion-item"><button class="accordion-trigger">花费在涨，结果波动大？ <span>＋</span></button><div class="accordion-body">先确认数据窗口、归因模型、投放目标与预算变更时间；检查样本量和自然波动。避免只凭单日结果下结论，按预先设定的观察窗口分批测试。涉及预算上限和停投规则，应在投放前写清并按账户实际设置。</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <div class="card-title"><h3>素材测试记录表</h3><small>建议每个版本只改一个主要变量</small></div>
+          <div class="data-table-wrap" style="margin-top:12px"><table class="data-table"><thead><tr><th>素材 ID</th><th>假设 / 测试变量</th><th>花费</th><th>点击</th><th>CTR</th><th>成交数</th><th>归因 ROAS</th><th>结论 / 下一步</th></tr></thead><tbody id="testRows"></tbody></table></div>
+          <div class="template-actions"><button class="btn btn-outline" id="addRow">＋ 添加测试行</button><button class="btn btn-outline" id="exportCsv">导出 CSV</button></div>
+        </div>
+      </section>
+
+      <section class="section" id="playbook">
+        <div class="section-head"><div><div class="eyebrow">CREATIVE PLAYBOOK</div><h2>创意与脚本方法</h2><p>创意不是凭空“想爆款”，而是把用户问题转化为可验证、可拍摄、可比较的假设。</p></div></div>
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-title"><h3>5 类可持续创意角度</h3><span class="badge">围绕真实需求</span></div>
+            <div class="accordion" style="margin-top:12px">
+              <div class="accordion-item open"><button class="accordion-trigger">真实使用演示 <span>＋</span></button><div class="accordion-body">拍清楚“怎么用、用在哪里、需要注意什么”。适合需要可视化体验的商品。让镜头呈现真实操作和条件，不要剪掉关键步骤使结果失真。</div></div>
+              <div class="accordion-item"><button class="accordion-trigger">场景问题解决 <span>＋</span></button><div class="accordion-body">从一个明确的日常时刻切入，如收纳、通勤、做饭、清洁。问题要具体且常见，不贬低用户、不夸大风险，再自然展示产品如何帮助。</div></div>
+              <div class="accordion-item"><button class="accordion-trigger">细节对比 / 选购指南 <span>＋</span></button><div class="accordion-body">讲清材质、尺寸、做工、规格差异和适用人群。对比需同条件、同口径、有证据；不捏造竞品缺点，不暗示未经证实的权威背书。</div></div>
+              <div class="accordion-item"><button class="accordion-trigger">用户疑问解答 <span>＋</span></button><div class="accordion-body">从客服、评价和搜索里归纳高频问题，例如尺寸、搭配、清洗、安装、适用范围。回答包含限制条件，减少售后误解。引用真实用户反馈要有授权且不伪造。</div></div>
+              <div class="accordion-item"><button class="accordion-trigger">幕后与信任证据 <span>＋</span></button><div class="accordion-body">展示生产、质检、包装、发货或团队经验中可核验的部分。只呈现真实发生且得到许可的画面；认证、检测结论和“第一”等表述必须有适用范围内的证据。</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><h3>15–30 秒脚本节奏参考</h3><small>按信息复杂度调整</small></div>
+            <div class="roadmap" style="margin-top:14px">
+              <div class="roadmap-row"><div class="roadmap-dot">0–3</div><div><b>场景钩子</b><br><span>谁遇到什么具体情境？</span></div><span class="time">让人看懂</span></div>
+              <div class="roadmap-row"><div class="roadmap-dot">3–7</div><div><b>问题与代价</b><br><span>一句话说清不便，不渲染恐惧</span></div><span class="time">建立相关性</span></div>
+              <div class="roadmap-row"><div class="roadmap-dot">7–18</div><div><b>产品演示</b><br><span>动作、细节、前后条件清楚</span></div><span class="time">给出证明</span></div>
+              <div class="roadmap-row"><div class="roadmap-dot">18–24</div><div><b>关键信息</b><br><span>规格、适用范围、限制条件</span></div><span class="time">降低疑虑</span></div>
+              <div class="roadmap-row"><div class="roadmap-dot">24–30</div><div><b>清晰下一步</b><br><span>查看详情、选规格或咨询</span></div><span class="time">自然转化</span></div>
+            </div>
+            <div class="callout">不要为凑时长塞满口播。一个视频优先讲透一个核心购买理由，其余信息放在商品页或后续素材。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="compliance">
+        <div class="section-head"><div><div class="eyebrow">TRUST FIRST</div><h2>发布与合规检查</h2><p>不同地区、行业与平台规则不同；上线前以适用法律法规和平台最新政策为准。</p></div></div>
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-title"><h3>发布前逐项检查</h3><span class="badge">可勾选记录</span></div>
+            <div class="checklist" id="complianceChecklist"></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><h3>上线前的运营保障</h3><small>视频之外也要准备好</small></div>
+            <ul style="padding-left:18px;margin:12px 0;color:#58655e;font-size:12px;line-height:2">
+              <li>确认商品库存、价格、优惠门槛、发货时效与售后政策。</li>
+              <li>核对视频承诺和商品详情页、客服话术完全一致。</li>
+              <li>指定素材负责人、审核人、投放负责人和异常处理人。</li>
+              <li>先定预算上限、监控频率、止损规则与可接受获客成本。</li>
+              <li>保存素材版本、授权文件、测试记录和修改时间。</li>
+              <li>发现违规或误导信息时，及时暂停、修正并留存记录。</li>
+            </ul>
+            <div class="callout">金融、医疗健康、食品、化妆品、功效宣称等受监管行业，需要结合当地要求进行专业审核；这份清单不是法律意见。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="glossary">
+        <div class="section-head"><div><div class="eyebrow">SHARED LANGUAGE</div><h2>指标词典与常见误区</h2><p>先统一计算口径和观察窗口，再作比较。不同平台的定义可能不同。</p></div></div>
+        <div class="card">
+          <div class="accordion">
+            <div class="accordion-item open"><button class="accordion-trigger">CTR · 点击率 <span>＋</span></button><div class="accordion-body">点击量 ÷ 展示量（具体展示/点击定义按平台报表）。可辅助判断素材和流量匹配，但受人群、版位、频次、归因口径影响；不能单独代表利润或素材质量。</div></div>
+            <div class="accordion-item"><button class="accordion-trigger">CVR · 转化率 <span>＋</span></button><div class="accordion-body">所选转化数 ÷ 对应流量基数。明确分母是点击、访问还是其他事件，明确下单、支付或有效订单口径。商品页、价格、库存、信任、配送等都会影响转化。</div></div>
+            <div class="accordion-item"><button class="accordion-trigger">ROAS · 广告支出回报 <span>＋</span></button><div class="accordion-body">归因收入 ÷ 广告花费。不是净利润率；需关注退款、折扣、佣金、货品成本、履约、税费及平台归因规则。跨平台比较前核实归因窗口和统计口径。</div></div>
+            <div class="accordion-item"><button class="accordion-trigger">CPA / CAC · 单次转化成本 <span>＋</span></button><div class="accordion-body">广告花费 ÷ 约定转化数（CPA）；获客成本 CAC 在业务中可能还含销售、优惠等成本。写清转化事件及费用范围，否则数字不可比较。</div></div>
+            <div class="accordion-item"><button class="accordion-trigger">留存与完播 <span>＋</span></button><div class="accordion-body">观察观众在哪一段离开、哪些表达带来停留。各平台对播放、有效播放、完播定义不同。高完播不一定带来有效点击；要与点击质量、成交和利润联合判断。</div></div>
+            <div class="accordion-item"><button class="accordion-trigger">最常见的 4 个误区 <span>＋</span></button><div class="accordion-body">①把播放量当成交；②单日小样本就宣判素材输赢；③多个变量一起改导致无法归因；④只看平台归因收入、不看实际净贡献。先定义目标、样本、观察期和成本口径。</div></div>
+          </div>
+        </div>
+      </section>
+      <footer class="footer"><span>增长片场 · 电商信息流视频从0到1</span><span>学习资料不构成平台官方建议；以平台最新政策及适用法规为准。</span></footer>
     </main>
   </div>
-  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
-  <dialog class="modal" id="modal"><div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">快速开始</span><h2 id="modalTitle">工作台说明</h2></div><button class="icon-button" data-close-modal aria-label="关闭">×</button></div><div class="modal-body" id="modalBody"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="skills-data.js"></script>
+  <script>
+    const phases = [
+      {title:"定目标与搭建基础",time:"第 0–1 天",desc:"先明确做这条视频希望用户完成什么，再搭好基础数据与责任分工。",goal:"形成一页项目简报：目标、受众、商品、预算边界、负责人、成功指标。",steps:["选定一个主目标：有效成交、加购、线索或商品认知；避免一条素材同时追多个冲突目标。","写下当前基准：近 7–30 天同商品的访问、成交、客单、退款与广告支出（按可比口径）。","列清毛利结构：售价减去货品、折扣、平台佣金、履约、售后等变动成本，估算可承受获客成本。","确定首轮测试预算、最晚复盘日期、暂停条件与审批人；账户操作遵守平台授权与权限控制。","建立素材命名规则，例如 日期_商品_创意角度_开场版本_剪辑版本。"],deliverable:"项目简报 + 成本底线表 + 素材命名规则",checks:["目标指标和统计窗口已写清","预算上限与止损规则已经过负责人确认","团队知道谁负责拍、审、发、看数"]},
+      {title:"选品与商品事实核验",time:"第 1 天",desc:"不是每个商品都适合信息流。先判断是否有明确需求、可视化演示与可兑现的供给。",goal:"建立商品信息底稿和可证明卖点清单。",steps:["整理商品规格、材质、尺寸、价格、赠品、适用/不适用人群、使用方式与售后政策。","检查库存、供货稳定性、发货时效、质量反馈和可能的退换货原因。","从客服咨询、真实评价、售后记录和用户访谈提炼高频问题，去除个人隐私。","将候选卖点逐条配上证据：产品实拍、参数文件、检测/认证范围或可复现演示。","淘汰依赖夸张承诺、库存不稳、无法展示差异或单位经济不成立的角度。"],deliverable:"商品事实卡 + 3 个可证明卖点 + 主要限制条件",checks:["视频涉及的参数都有来源","体验效果没有被写成人人必然获得的保证","规格、库存、优惠与承诺可兑现"]},
+      {title:"人群洞察与一句话定位",time:"第 1–2 天",desc:"先把“卖给所有人”缩成一个具体用户和时刻，素材才会有相关性。",goal:"用一句话说清用户、场景、问题、解决方式和可信证据。",steps:["从现有客户中找出优先人群：使用动机、购买频次、预算、顾虑。","选择一个能拍出来的真实使用场景，而非空泛人群标签。","把痛点写成用户会说的话，再验证它在评价、咨询或访谈中是否真实。","将产品卖点转成可见动作：拿起来、安装、使用、对比、测量或清洁。","套用句式：为【人群】在【场景】遇到的【问题】，展示【商品如何帮助】，证据是【可核验事实】。"],deliverable:"一句话定位 + 3 条用户问题 + 每条对应证据",checks:["开头 3 秒能否看懂视频说给谁","卖点与问题一一对应","没有把合理帮助承诺成确定结果"]},
+      {title:"创意策略与脚本",time:"第 2–3 天",desc:"一条视频只讲一个主要购买理由。围绕可测试假设，写出多种开场而不是重复改形容词。",goal:"拿到可拍摄的分镜脚本和至少 3 个不同开场。",steps:["写一个可证伪的假设，例如“展示安装过程，比直接讲参数更能吸引新手”。","为同一卖点写 3 种开场：问题提问、动作演示、结果先行（结果须真实且有上下文）。","按钩子—场景问题—产品演示—证据/限制—行动提示写口播与字幕。","标注每句台词的镜头、屏幕字幕、音效、素材来源和审核风险。","朗读计时；删掉空话、重复卖点和无法核实的形容词。确保静音观看也能理解。"],deliverable:"3 个开场 + 1 条 15–30 秒脚本 + 分镜表",checks:["前几秒出现产品、场景或明确问题","口播、画面、字幕表达一致","脚本只包含一个主卖点和一个行动方向"]},
+      {title:"拍摄准备与现场执行",time:"第 3–4 天",desc:"用手机也能做出清晰可信的素材。把可控项标准化，把证明过程拍完整。",goal:"一次拍齐脚本所需主镜头、备用镜头和干净收音。",steps:["列镜头清单：场景建立、问题细节、产品整体、关键特写、使用步骤、结果、规格。","检查手机竖屏、镜头干净、对焦与曝光稳定、收音清楚、背景简洁、光线方向合理。","先拍一遍真实完整操作，再拍近景与补充角度；不为剪辑方便改变测试条件。","涉及真人、音乐、场地、商标、顾客评价或第三方素材，提前确认授权范围和留存凭证。","拍摄后立即回看：重点信息有没有遮挡，参数标签是否清晰，画面与实际售卖版本是否一致。"],deliverable:"原始镜头素材 + 拍摄授权清单 + 已核对商品信息",checks:["关键演示可以连续、清晰地复现","环境音、口播与画面无明显问题","文件已备份并按版本命名"]},
+      {title:"剪辑、字幕与版本管理",time:"第 4–5 天",desc:"剪辑首先解决理解顺序和证明力，再考虑转场、音乐和视觉包装。",goal:"输出可审核的主版本和有明确测试变量的变体。",steps:["按脚本排序：开场→问题→演示→证据→限制/规格→行动提示。","前几秒先让画面表达主题；删去无信息停顿，但不要剪到让演示产生误导。","字幕短、对比度足够、避开平台遮挡区域；重要参数不要只靠口播。","音乐和音效仅使用已授权或平台许可资源，确认商业用途范围与地区限制。","导出前核对分辨率、画幅、码率、封面、字幕、链接和商品版本；保留工程文件与版本记录。"],deliverable:"主剪辑版本 + 版本差异说明 + 可追溯工程文件",checks:["字幕没有绝对化或未证实表述","每个测试版本只改变一项主要变量","封面、商品卡和视频承诺相互一致"]},
+      {title:"审核、发布与商品页衔接",time:"第 5–6 天",desc:"视频的承诺必须由落地页接住。发布不是上传完毕，还要确认链路和服务能力正常。",goal:"完成发布前检查、审核留档与商品链路核验。",steps:["按适用法规、平台政策、行业要求与品牌规范逐条检查文案、画面、音乐、肖像、商标及功效表述。","检查商品页价格、库存、优惠门槛、规格、配送、退换货和客服话术。","使用平台当下支持的正确商品链接与追踪参数；确认跳转、归因事件和落地体验正常。","填写标题、封面、字幕、标签与行动提示；内容准确，不做诱导互动或误导性紧迫营销。","发布后用真实用户视角检查展示、字幕、声音、商品卡和移动端页面。"],deliverable:"已发布素材 + 审核记录 + 商品链路检查结果",checks:["所有授权与审核记录可追溯","用户点击后能找到视频所说的商品/信息","团队已安排评论、客服及异常监控"]},
+      {title:"小预算测试与投放监控",time:"第 6–10 天",desc:"用受控小样本检验假设，不把短期波动误认为确定结论。按平台后台实际能力操作。",goal:"得到有记录、可解释的素材对比结果。",steps:["选择匹配目标的广告目标、人群、版位和归因设置，记录设置时间及版本。","设定预算边界和观察规则；若账户目标、行业限制或平台机制不同，以实际可用设置为准。","保持受众、出价、落地页等主要条件尽量一致，每组只测试一个素材变量。","定时观察审核状态、消耗、展示、点击、转化、花费和异常反馈；不要频繁无记录地改设置。","到预先约定的观察窗口，结合样本量、成本、转化质量和利润作决定；不足样本先继续谨慎收集。"],deliverable:"测试矩阵 + 每日监控记录 + 阶段判断",checks:["测试变量和判断标准是投放前定的","未超过审批预算或风险阈值","归因窗口、事件定义与统计日期已记录"]},
+      {title:"数据分析与瓶颈诊断",time:"第 10–12 天",desc:"把曝光、观看、点击、商品页、成交与利润拆开看，找到最值得解决的漏斗问题。",goal:"形成有数据口径、有证据、区分事实与推测的复盘结论。",steps:["按曝光→停留/观看→点击→商品页→下单/支付→退款/毛利逐层拆解表现。","核对数据来源、日期、时区、归因窗口、事件定义与样本量；不要混用不同口径。","将表现与创意假设、人群、商品页、价格、库存、客服和履约逐项对照。","区分已验证、被否定、证据不足三类结论；记录可能的其他解释。","先找漏斗中损失最大且有证据支持的一处，不凭单日波动同时改多个环节。"],deliverable:"复盘单 + 漏斗诊断 + 一个有证据支撑的优先问题",checks:["结论注明口径、日期和样本量","明确区分观察事实与原因假设","已检查退款、客诉、毛利与履约影响"]},
+      {title:"迭代、扩展与素材资产化",time:"第 12–14 天",desc:"把阶段结论转成下一轮可测试的假设，逐步扩展有效表达，并沉淀可复用资产。",goal:"排定下一轮测试优先级，建立可追溯的素材知识库。",steps:["针对已定位的问题写下下一轮假设、唯一主要变量、对照组与判断标准。","对表现较好的素材，逐次测试人群、场景、开场或证据表达；保留原始版本作对照。","对表现弱的素材，先判断是素材、商品页、流量还是供给问题，不盲目复刻表面风格。","按主题、脚本、镜头、版本、授权、审核、投放数据、退款反馈及复用限制整理素材库。","每周复盘素材有效期和授权范围；遇到规则变化、商品换代或承诺变化及时重新审核。"],deliverable:"下一轮 3 个可检验假设 + 素材资产库 + 负责人和复盘日程",checks:["每个迭代动作只改一个主要变量","素材复用范围和授权状态已记录","已确定下一轮负责人、预算边界与复盘日期"]}
+    ];
+    const roadmap = ["目标与基础","选品与核验","人群与定位","创意与脚本","拍摄准备","剪辑与版本","审核与发布","小预算测试","数据诊断","迭代与扩展"];
+    const $ = (s, root=document) => root.querySelector(s);
+    const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+    const storeKey = "growth-video-lab-v1";
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(storeKey) || "{}"); } catch (e) { saved = {}; }
+    const checked = saved.checked || {};
+    function persist(){ saved.checked=checked; localStorage.setItem(storeKey,JSON.stringify(saved)); updateProgress(); }
+    function updateProgress(){
+      const inputs = $$('input[type="checkbox"][data-check]');
+      const done = inputs.filter(x=>x.checked).length;
+      const pct = inputs.length ? Math.round(done/inputs.length*100) : 0;
+      $("#statPercent").textContent=pct+"%"; $("#heroPercent").textContent=pct+"%"; $("#progressBar").style.width=pct+"%";
+      const rows = $$(".roadmap-row[data-phase]");
+      rows.forEach(r=>{const n=Number(r.dataset.phase);const tasks=inputs.filter(x=>x.dataset.phase===String(n));const complete=tasks.length&&tasks.every(x=>x.checked);r.classList.toggle("done",!!complete);r.classList.toggle("current",!complete&&n===rows.findIndex(y=>!y.classList.contains("done")));});
+      $$(".phase-card").forEach(card=>{const n=Number(card.dataset.phase);const tasks=inputs.filter(x=>x.dataset.phase===String(n));const all=tasks.length&&tasks.every(x=>x.checked);$(".phase-progress",card).classList.toggle("complete",!!all);$(".phase-progress span",card).textContent=all?"已完成":`${tasks.filter(x=>x.checked).length}/${tasks.length} 项`;});
+    }
+    function renderRoadmap(){ $("#roadmap").innerHTML=roadmap.map((x,i)=>`<a href="#course" class="roadmap-row" data-phase="${i}"><div class="roadmap-dot">${String(i+1).padStart(2,"0")}</div><div><b>${x}</b><br><span>${phases[i].title}</span></div><span class="time">${phases[i].time}</span></a>`).join(""); }
+    function renderPhases(filter=""){
+      const grid=$("#courseGrid");
+      grid.innerHTML=phases.map((p,i)=>({p,i})).filter(({p})=>(p.title+p.desc+p.goal+p.steps.join(" ")).toLowerCase().includes(filter.toLowerCase())).map(({p,i})=>`
+        <article class="phase-card" data-phase="${i}">
+          <div class="phase-top"><div class="phase-no">${String(i+1).padStart(2,"0")}</div><div><h3>${p.title}</h3><p>${p.desc}</p></div><span class="phase-time">${p.time}</span></div>
+          <div class="phase-meta"><span>🎯 ${p.goal}</span><span class="phase-progress"><i></i><span>0/${p.checks.length} 项</span></span></div>
+          <button class="phase-open" type="button" aria-expanded="false">展开这一步 ↓</button>
+          <div class="phase-content"><h4>手把手操作顺序</h4><ol>${p.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+          <div class="deliverable"><strong>本阶段交付物：</strong>${p.deliverable}</div><h4>完成后自检</h4>
+          <div class="checklist">${p.checks.map((c,j)=>{const key=`p${i}-${j}`;return `<label class="checkline"><input type="checkbox" data-check="${key}" data-phase="${i}" ${checked[key]?"checked":""}><span>${c}</span></label>`}).join("")}</div>
+          <div class="phase-footer"><span style="font-size:10px;color:#87918b">勾选后自动保存到本浏览器</span><button type="button" class="next-phase" data-next="${i+1}">${i<phases.length-1?"下一阶段 →":"回到顶部 ↑"}</button></div></div>
+        </article>`).join("");
+      $$(".phase-open",grid).forEach(btn=>btn.addEventListener("click",()=>{const card=btn.closest(".phase-card");card.classList.toggle("open");btn.setAttribute("aria-expanded",card.classList.contains("open"));btn.textContent=card.classList.contains("open")?"收起这一步 ↑":"展开这一步 ↓"}));
+      $$(".next-phase",grid).forEach(btn=>btn.addEventListener("click",()=>{const next=Number(btn.dataset.next);if(next<phases.length){const card=$(`.phase-card[data-phase="${next}"]`,grid);card.classList.add("open");$(".phase-open",card).textContent="收起这一步 ↑";$(".phase-open",card).setAttribute("aria-expanded","true");card.scrollIntoView({behavior:"smooth",block:"center"})}else window.scrollTo({top:0,behavior:"smooth"})}));
+      updateProgress();
+    }
+    renderRoadmap(); renderPhases();
+    $("#courseSearch").addEventListener("input",e=>renderPhases(e.target.value.trim()));
+    $("#courseGrid").addEventListener("change",e=>{if(e.target.matches('input[type="checkbox"][data-check]')){checked[e.target.dataset.check]=e.target.checked;persist()}});
+    const positioning=["audience","scene","pain","proof"];
+    positioning.forEach(id=>$("#"+id).addEventListener("input",()=>{
+      const v=positioning.map(x=>$("#"+x).value.trim());
+      $("#positionResult").innerHTML=v.every(Boolean)?`为 <strong>${escapeHtml(v[0])}</strong> 在 <strong>${escapeHtml(v[1])}</strong> 遇到的 <strong>${escapeHtml(v[2])}</strong>，展示产品如何提供帮助，证据是 <strong>${escapeHtml(v[3])}</strong>。<br><span style="font-size:10px">下一步：核实证据是否真实、适用范围是否写清。</span>`:"填入上方四项，生成你的定位句。<br><span style='font-size:10px'>先具体、可证明，再考虑夸张表达。</span>";
+    }));
+    ["hook","demo","scriptProof","cta"].forEach(id=>$("#"+id).addEventListener("input",()=>{
+      const v=["hook","demo","scriptProof","cta"].map(x=>$("#"+x).value.trim());
+      $("#scriptResult").innerHTML=v.some(Boolean)?`① <strong>${escapeHtml(v[0]||"用一个具体场景开场")}</strong><br>② 说明问题与适用人群，不渲染恐惧<br>③ 演示：<strong>${escapeHtml(v[1]||"展示产品如何使用")}</strong><br>④ 证据：<strong>${escapeHtml(v[2]||"给出可核实的事实与条件")}</strong><br>⑤ 下一步：<strong>${escapeHtml(v[3]||"提示查看详情或选择规格")}</strong>`:"① 开头抓住具体人群与场景<br>② 把问题说清楚，不制造恐惧<br>③ 让产品在镜头里完成一次演示<br>④ 展示可核实的证据与限制<br>⑤ 清晰告知下一步";
+    }));
+    function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+    const skillDirectory=window.GROWTH_SKILLS||[];
+    let activeSkillRole=skillDirectory[0]?.id||"";
+    function renderSkillDirectory(){
+      const current=skillDirectory.find(role=>role.id===activeSkillRole)||skillDirectory[0];
+      if(!current)return;
+      const query=$("#skillSearch").value.trim().toLocaleLowerCase();
+      const skills=current.skills.filter(skill=>`${skill.skill} ${skill.description} ${skill.toolName}`.toLocaleLowerCase().includes(query));
+      $("#skillRoleTabs").innerHTML=skillDirectory.map(role=>`<button class="skill-role-tab${role.id===current.id?" active":""}" type="button" role="tab" aria-selected="${role.id===current.id}" data-skill-role="${role.id}">${escapeHtml(role.name)}<small>${role.skills.length}</small></button>`).join("");
+      $("#skillRoleTitle").textContent=`ROLE SKILLS · ${current.skills.length} 项岗位技能`;
+      $("#skillRoleHeading").textContent=`${current.name} 的 Skills`;
+      $("#skillRoleSummary").textContent=`${query?`找到 ${skills.length} 项匹配 Skill。`:"每项都标出适用工具和具体用途。"}点击「直接使用」进入对应工具，按本岗位实际工作完成并交付。`;
+      $("#skillRoleWorkspace").href=`workspace.html?role=${encodeURIComponent(current.id)}`;
+      $("#skillCards").innerHTML=skills.map((skill,index)=>`<article class="skill-card"><span class="skill-card-index">${String(index+1).padStart(2,"0")}</span><div class="skill-card-body"><h4>${escapeHtml(skill.skill)}</h4><p>${escapeHtml(skill.description)}</p><span class="skill-tool-line">对应工具：<b>${escapeHtml(skill.toolName)}</b></span><a class="skill-card-action" href="workspace.html?tool=${encodeURIComponent(skill.toolId)}">直接使用这个 Skill →</a></div></article>`).join("");
+      $("#skillEmpty").hidden=skills.length>0;
+    }
+    $("#skillRoleTabs").addEventListener("click",event=>{
+      const button=event.target.closest("[data-skill-role]");
+      if(!button)return;
+      activeSkillRole=button.dataset.skillRole;
+      $("#skillSearch").value="";
+      renderSkillDirectory();
+    });
+    $("#skillSearch").addEventListener("input",renderSkillDirectory);
+    renderSkillDirectory();
+    const templateData={
+      "项目简报":`【项目 / 商品】：\n【负责人 / 审核人】：\n【核心目标】：（有效成交 / 加购 / 线索 / 认知）\n【目标人群】：\n【优先场景】：\n【单一主卖点】：\n【可核验的证明】：\n【不适用人群 / 限制条件】：\n【售价 / 优惠 / 库存 / 履约信息】：\n【贡献毛利与可承受获客成本】：\n【首轮预算上限 / 观察窗口】：\n【停止或升级条件】：\n【主要风险与审核要求】：\n【复盘日期】：`,
+      "短视频脚本":`【素材 ID / 版本】：\n【核心假设】：（这版要验证什么？）\n【目标人群 + 场景】：\n\n00–03 秒｜画面：\n口播 / 字幕：\n\n03–07 秒｜画面：\n口播 / 字幕：\n\n07–18 秒｜产品演示：\n证明 / 条件 / 注意事项：\n\n18–24 秒｜规格 / 适用范围 / 限制：\n\n24–30 秒｜行动提示：\n\n【素材来源与授权】：\n【待核验事实】：\n【审核人 / 日期】：`,
+      "分镜拍摄单":`镜头序号 | 景别 / 画面 | 动作 / 台词 | 时长 | 道具 / 场地 | 授权 / 风险\n01 | 场景建立 | 谁在什么场景？ |  |  | \n02 | 问题细节 | 真实呈现具体困扰 |  |  | \n03 | 商品整体 | 型号、外观需与在售版本一致 |  |  | \n04 | 关键细节 | 对焦清楚、参数有依据 |  |  | \n05 | 连续演示 | 不剪掉影响结果的重要步骤 |  |  | \n06 | 结果 / 对比 | 同条件，可复核，不夸大 |  |  | \n07 | 规格 / 限制 | 让用户判断是否适用 |  |  | \n08 | 行动提示 | 清楚说明下一步 |  |  | \n\n拍前：手机竖屏 / 镜头清洁 / 收音 / 光线 / 电量 / 存储 / 授权\n拍后：回看 / 备份 / 命名 / 核实口播参数与商品页`,
+      "投放测试计划":`【测试日期与观察窗口】：\n【平台 / 账户 / 审批人】：\n【目标与转化事件】：\n【归因窗口与数据口径】：\n【商品 / 落地页 / 优惠条件】：\n【受众 / 版位 / 出价等固定条件】：\n【预算上限 / 每日监控频率】：\n【停止条件 / 异常联系人】：\n\n测试 | 单一变量 | 对照组 | 测试组 | 判断指标 | 最小观察条件 | 结论\nA | 开场画面 | 版本 1 | 版本 2 | 留存 / 点击 / 成交 |  | \nB | 演示顺序 | 版本 1 | 版本 2 | 点击 / 商品页转化 |  | \nC | 证据表达 | 版本 1 | 版本 2 | 转化质量 / 退款 |  | \n\n注意：样本不足标记为“证据不足”，不要硬选赢家；同时记录账户设置变更。`,
+      "每日复盘":`日期 / 数据时区：\n素材 ID / 版本：\n投放时间与预算：\n曝光 / 有效播放 / 点击 / 成交 / 退款：\n花费 / 归因收入 / 实际贡献毛利：\n数据来源 / 归因窗口：\n\n漏斗哪里出现最大损失？\n观察到的事实（不加推测）：\n可能原因（列出证据）：\n结论：已验证 / 被否定 / 证据不足\n下一步（只改一个主要变量）：\n负责人 / 检查时间：`,
+      "素材命名规范":`建议命名：YYYYMMDD_商品简称_创意角度_开场A或B_主体版本_平台_比例\n例：20261217_便携灯_露营演示_HookB_Demo01_平台名_9x16\n\n素材记录字段：\n素材 ID / 版本 / 脚本假设 / 拍摄日期 / 编辑人\n肖像、音乐、场地、商标、第三方素材授权凭证位置\n审核结论 / 修改记录 / 发布链接\n目标人群 / 投放设置 / 数据窗口 / 核心指标\n客诉或退款反馈 / 复用范围 / 到期或授权限制`
+    };
+    const templateTabs=$("#templateTabs"), templateOutput=$("#templateOutput");
+    let activeTemplate=Object.keys(templateData)[0];
+    function selectTemplate(name){activeTemplate=name;templateOutput.textContent=templateData[name];$$("button",templateTabs).forEach(b=>b.classList.toggle("active",b.textContent===name))}
+    templateTabs.innerHTML=Object.keys(templateData).map((name,i)=>`<button type="button" class="${i===0?"active":""}">${name}</button>`).join("");
+    $$("button",templateTabs).forEach(b=>b.addEventListener("click",()=>selectTemplate(b.textContent)));
+    selectTemplate(activeTemplate);
+    function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+    $("#copyTemplate").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(templateData[activeTemplate]);toast("模板已复制")}catch(e){const area=document.createElement("textarea");area.value=templateData[activeTemplate];document.body.append(area);area.select();document.execCommand("copy");area.remove();toast("模板已复制")}});
+    $("#downloadTemplate").addEventListener("click",()=>{const blob=new Blob(["\ufeff"+templateData[activeTemplate]],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`${activeTemplate}.txt`;a.click();URL.revokeObjectURL(a.href);toast("模板已下载")});
+    const complianceItems=["口播、字幕、封面与商品页中的价格、参数、功效、优惠一致且可证明","演示条件完整，没有通过剪辑、布景或对比方式制造虚假效果","未使用无法证实的绝对化、保证性、医疗/功效或排名表述","音乐、肖像、场地、商标、评价与第三方素材具备相应授权","优惠规则、库存、发货时效、退换货与售后承诺真实可兑现","商品链接、转化事件、追踪参数与落地页在移动端测试通过","已检查所在地区法律法规、行业要求和发布平台当前规则","敏感行业或高风险宣称已完成必要的专业审核与留档"];
+    $("#complianceChecklist").innerHTML=complianceItems.map((x,i)=>{const key=`compliance-${i}`;return `<label class="checkline"><input type="checkbox" data-check="${key}" data-phase="-1" ${checked[key]?"checked":""}><span>${x}</span></label>`}).join("");
+    $("#complianceChecklist").addEventListener("change",e=>{if(e.target.matches('input[type="checkbox"]')){checked[e.target.dataset.check]=e.target.checked;persist()}});
+    const accordionRoot=document.body;
+    accordionRoot.addEventListener("click",e=>{const btn=e.target.closest(".accordion-trigger");if(btn)btn.closest(".accordion-item").classList.toggle("open")});
+    function compute(){const spend=Number($("#spend").value)||0,rev=Number($("#revenue").value)||0,orders=Number($("#orders").value)||0,margin=Number($("#margin").value)||0;const roas=spend?rev/spend:0,cpa=orders?spend/orders:0,contribution=orders*margin-spend;$("#calcResult").innerHTML=spend||rev||orders||margin?`估算 ROAS：<strong>${roas.toFixed(2)}×</strong>　｜　估算每单广告成本：<strong>¥${cpa.toFixed(2)}</strong><br>按你填写的“每单毛利”计算，广告后贡献：<strong style="color:${contribution>=0?"#146b50":"#ad5139"}">¥${contribution.toFixed(2)}</strong><br><span style="font-size:10px">简化估算，未自动扣除退款、平台佣金、物流、税费等未填成本；不得代替财务核算。</span>`:"输入数字后计算。此处是简化估算，不含平台佣金、履约、退款、税费及其他成本。<br>保本 ROAS ≈ 1 ÷ 广告前贡献毛利率；精确决策请用完整成本和平台归因数据。"}
+    ["spend","revenue","orders","margin"].forEach(id=>$("#"+id).addEventListener("input",compute));
+    const rowsKey="growth-video-test-rows";let testRows=[];
+    try{testRows=JSON.parse(localStorage.getItem(rowsKey)||"[]")}catch(e){testRows=[]}
+    function renderRows(){if(!testRows.length)testRows=[{id:"V01",hyp:"开场问题提问 vs 直接演示",spend:"",click:"",ctr:"",orders:"",roas:"",next:""}];$("#testRows").innerHTML=testRows.map((r,i)=>`<tr>${["id","hyp","spend","click","ctr","orders","roas","next"].map((k,j)=>`<td><input data-row="${i}" data-key="${k}" aria-label="${["素材 ID","假设 / 测试变量","展示 / 花费","点击","CTR","成交","归因 ROAS","结论 / 下一步"][j]}" value="${escapeHtml(String(r[k]||""))}" placeholder="${j===0?"V01":""}"></td>`).join("")}</tr>`).join("")}
+    renderRows();
+    $("#testRows").addEventListener("input",e=>{const el=e.target;if(el.matches("input")){testRows[Number(el.dataset.row)][el.dataset.key]=el.value;localStorage.setItem(rowsKey,JSON.stringify(testRows))}});
+    $("#addRow").addEventListener("click",()=>{testRows.push({id:`V${String(testRows.length+1).padStart(2,"0")}`,hyp:"",spend:"",click:"",ctr:"",orders:"",roas:"",next:""});localStorage.setItem(rowsKey,JSON.stringify(testRows));renderRows()});
+    $("#exportCsv").addEventListener("click",()=>{const headers=["素材 ID","假设 / 测试变量","花费","点击","CTR","成交数","归因 ROAS","结论 / 下一步"];const csv=[headers,...testRows.map(r=>[r.id,r.hyp,r.spend,r.click,r.ctr,r.orders,r.roas,r.next])].map(row=>row.map(v=>`"${String(v||"").replaceAll('"','""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="素材测试记录.csv";a.click();URL.revokeObjectURL(a.href);toast("记录表已导出")});
+    $("#menuToggle").addEventListener("click",()=>$("#sidebar").classList.toggle("show"));
+    $$(".side-link").forEach(link=>link.addEventListener("click",()=>{$$(".side-link").forEach(x=>x.classList.remove("active"));link.classList.add("active");$("#sidebar").classList.remove("show")}));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const id=entry.target.id;$$(".side-link").forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+id))}}),{rootMargin:"-25% 0px -65% 0px"});
+    $$("main section[id]").forEach(s=>observer.observe(s));
+    updateProgress();
+  </script>
 </body>
 </html>
