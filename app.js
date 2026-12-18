@@ -149,6 +149,16 @@
     analyst:["metric-dictionary","metrics","retro"],
     service:["comment-triage","response-library","retro"],
   };
+  const TASK_INTENTS = [
+    {id:"find-angle",icon:"⌕",title:"找用户问题和卖点",summary:"从真实问题里挑出值得讲、也有证据支撑的购买理由。",outcome:"得到一个明确场景、一个主张和证据方向。",roles:["research","product","service"],tools:["review-coder","product-card","audience-map"],external:["Google Trends","百度指数","抖音电商学习中心"]},
+    {id:"write-video",icon:"✳",title:"写短视频创意和脚本",summary:"从一个购买理由开始，做开场、脚本和可拍的镜头。",outcome:"得到可继续审稿、分镜和拍摄的脚本草稿。",roles:["creative","product"],tools:["script-builder","creative-brief","hook-lab"],external:["TikTok Creative Center","Canva","ChatGPT"]},
+    {id:"prepare-shoot",icon:"◉",title:"准备并完成拍摄",summary:"把脚本变成拍摄清单、通告、器材准备和现场补拍安排。",outcome:"知道拍什么、谁来拍、缺什么，以及素材交给谁。",roles:["director","shooter"],tools:["shot-list","shoot-plan","production-call"],external:["飞书","Frame.io","Dropbox"]},
+    {id:"edit-video",icon:"▤",title:"剪辑、字幕和导出",summary:"从素材挑选到字幕校对、成片检查和平台规格导出。",outcome:"得到待复核的成片检查结果与导出清单。",roles:["editor","shooter"],tools:["edit-review","caption-studio","export-spec"],external:["CapCut / 剪映","Adobe Premiere Pro","DaVinci Resolve"]},
+    {id:"review-publish",icon:"◇",title:"审核并准备发布",summary:"核主张、证据、授权、商品页和最终发布版本。",outcome:"明确已核、待改和需要升级审核的事项。",roles:["compliance","product","editor"],tools:["safety-review","rights-check","publish-gate"],external:["抖音电商学习中心","TikTok Shop Academy","Meta 广告资料库"]},
+    {id:"launch-ads",icon:"↗",title:"设置投放和追踪",summary:"先确认权限、预算边界、链接追踪和上线前核对。",outcome:"得到人工上线检查表；工作台不会代替你操作账户。",roles:["media","lead"],tools:["launch-check","utm-builder","budget-pacing"],external:["Meta Ads Manager","TikTok Ads Manager","Google Ads"]},
+    {id:"read-results",icon:"⌁",title:"看数据并决定下一步",summary:"先找数据口径和漏斗断点，再判断继续、暂停或补证据。",outcome:"得到有来源、有窗口、有结论边界的复盘草稿。",roles:["analyst","media","creative"],tools:["metrics","attribution-check","experiment-readout"],external:["Google Analytics","Looker Studio","Google Tag Assistant"]},
+    {id:"improve-service",icon:"♡",title:"处理评论和用户反馈",summary:"把高频问题、客诉和售后反馈转成准确答复与改进动作。",outcome:"得到可复核的答复、升级事项和下一步责任岗位。",roles:["service","product","research"],tools:["comment-triage","product-faq","response-library"],external:["企业微信","飞书","Google Sheets"]}
+  ];
 
   const WORKFLOW = [
     {phase:"阶段一 · 对齐目标",title:"建立项目边界与成本底线",duration:"0.5–1 天",owner:"项目负责人 · 商品策略",tools:["brief","unit-economics"],goal:"确定这轮项目服务哪个业务目标，允许投入多少，满足什么条件才继续。",inputs:["确认商品SKU、当前售价、库存和发货能力","查看近28天同商品/同渠道的基准数据（注明时区、归因和事件口径）","找到账户负责人、内容审核人、预算审批人和客服接口"],steps:["创建项目卡片，写清项目代号、负责人、协作人、商品SKU、销售地区与投放平台。","只选一个主目标（例如支付订单或有效线索），同时选择1–2个保护指标（退款率、客诉、毛利等）。","记录基准：素材版本、投放窗口、流量来源、展示/点击/转化事件及归因窗口；缺失就标记“无基准”，不猜数。","把售价、优惠、货品成本、佣金、物流、包装、预计退款损耗逐项填入单位经济表，检查公式和币种。","由预算审批人设定单次测试总额、每日上限、异常升级阈值与停止权限。","将关键限制（库存、禁用表述、产品版本、授权、不得触碰的账户设置）写在项目卡片顶部。"],deliverable:"项目启动简报、预算与单位经济底稿、负责人矩阵。",pitfall:"用播放量代替商业目标；把销售额当利润；启动后才发现库存或审批人不明确。",gate:"项目目标、主指标、保护指标、预算、负责人和风险升级人全部明确，才能进入商品研究。",checks:["唯一主目标与事件口径已写明","财务/经营负责人已复核单位经济假设","预算审批人、停止权限和升级联系人已指定","商品SKU、当前供给能力与风险边界已记录"]},
@@ -332,6 +342,7 @@
   let activeView = "overview";
   let currentRole = "lead";
   let currentTool = null;
+  let activeIntent = null;
   let activeTemplate = Object.keys(TEMPLATE_DATA)[0];
   let selectedWorkflow = 0;
   let toastTimer;
@@ -369,7 +380,7 @@
     const pct=total?Math.round(done/total*100):0;const badge=$("#navProgress");if(badge)badge.textContent=`${pct}%`;
   }
   function viewTitle(view){
-    const names={overview:"全局总览",project:"项目任务台",workflow:"全流程 SOP",toolbox:"岗位工具箱",library:"模板与素材库",analytics:"投放复盘中心",settings:"工作区设置"};
+    const names={overview:"开始做事",project:"项目资料",workflow:"完整流程参考",toolbox:"岗位与全部工具",library:"模板与素材库",analytics:"数据复盘",settings:"工作区设置"};
     return names[view]||ROLE_DATA.find(x=>x.id===view)?.name||TOOLS.find(x=>x.id===view)?.name||"增长片场";
   }
   function go(view,opts={}){
@@ -384,7 +395,6 @@
   }
   function renderSidebar(){
     $("#roleNav").innerHTML=ROLE_DATA.map(r=>`<button class="nav-link role-link" data-role="${r.id}" type="button"><i class="role-dot" style="background:${r.color}"></i><span>${esc(r.name)}</span><span class="tiny-arrow">›</span></button>`).join("");
-    $("#navToolCount").textContent=TOOLS.length;
   }
   function updateProgress(){
     const total=WORKFLOW.reduce((n,s)=>n+(s.checks||[]).length,0);
@@ -400,25 +410,25 @@
     return `<section class="overview-hero"><div class="hero-copy"><span class="eyebrow">YOUR COMMERCE VIDEO OPERATING SYSTEM</span><h1>让每一条素材，<br>都有明确的下一步。</h1><p>从商品事实到脚本、拍摄、审核、投放与复盘。按岗位分工执行，把每个环节做成有交付物、有检查点、能持续复用的工作流程。</p><div class="hero-actions"><button class="button lime" data-go="workflow">继续全流程 SOP <span>→</span></button><button class="button translucent" data-go="project">打开当前项目</button></div></div><div class="hero-progress"><div class="progress-ring" style="--progress:${pct}%"><span>${pct}%</span></div><div class="progress-caption"><b>项目流程进度</b><span>${done} 项阶段检查点已完成</span><span>共 ${WORKFLOW.reduce((n,s)=>n+s.checks.length,0)} 个检查点</span></div></div></section>`;
   }
   function renderOverview(){
-    const completed=WORKFLOW.filter((_,i)=>stepDone(i)).length;
-    const next=WORKFLOW.findIndex((_,i)=>!stepDone(i));const nextStep=WORKFLOW[Math.max(0,next)];
-    const project=state.project;
-    const economics=calculateEconomics();
-    main.innerHTML=`${progressCard()}
-      <div class="stats-grid">
-        <div class="card stat-card"><div class="stat-label"><span>流程完成</span><span class="stat-icon">◫</span></div><div class="stat-value">${completed}<span style="font-size:11px;color:#919c94"> / ${WORKFLOW.length}</span></div><div class="stat-foot">按阶段验收，不跳过风险检查</div></div>
-        <div class="card stat-card"><div class="stat-label"><span>岗位工作台</span><span class="stat-icon">♙</span></div><div class="stat-value">${ROLE_DATA.length}</div><div class="stat-foot">每个岗位含职责、能力与工具入口</div></div>
-        <div class="card stat-card"><div class="stat-label"><span>内置生产工具</span><span class="stat-icon">⊞</span></div><div class="stat-value">${TOOLS.length}</div><div class="stat-foot">在浏览器本地输入，生成即用交付物</div></div>
-        <div class="card stat-card"><div class="stat-label"><span>预算试算</span><span class="stat-icon">¥</span></div><div class="stat-value" style="font-size:17px">${economics.breakEvenCpa>0?money(economics.breakEvenCpa):"待填写"}</div><div class="stat-foot">单笔广告前贡献毛利 · 非利润保证</div></div>
-      </div>
-      <div class="overview-grid">
-        <section class="card card-pad"><div class="card-heading"><div><h2>项目流程地图</h2><p>七大交付阶段 · 点击任一阶段查看标准、检查点与交接单</p></div><button class="button small" data-go="workflow">打开流程 →</button></div><div class="timeline">${WORKFLOW.map((step,i)=>`<button class="timeline-row ${stepDone(i)?"done":i===next?"current":""}" data-workflow="${i}" style="width:100%;border:0;background:transparent;text-align:left;cursor:pointer"><span class="timeline-marker">${stepDone(i)?"✓":String(i+1).padStart(2,"0")}</span><span class="timeline-copy"><b>${esc(step.title)}</b><small>${esc(step.owner)} · ${esc(step.deliverable.split("、")[0])}</small></span><span class="timeline-meta">${esc(step.duration)}</span></button>`).join("")}</div></section>
-        <section class="card card-pad"><div class="card-heading"><div><h2>当前建议推进</h2><p>按当前完成状态推荐下一个可执行动作</p></div><span class="badge">${next<0?"已完成":"NEXT STEP"}</span></div><div class="focus-card"><span class="focus-label">${next<0?"流程已全部勾选":"阶段 "+String(next+1).padStart(2,"0")+" · "+esc(nextStep.phase)}</span><h3>${next<0?"开始下一轮迭代":esc(nextStep.title)}</h3><p>${next<0?"回看项目复盘和行动项，设定新的假设与观察窗口。":esc(nextStep.goal)}</p><button class="button primary small" data-workflow="${Math.max(0,next)}">${next<0?"打开复盘工作台":"进入阶段SOP"} →</button></div><div class="checklist-mini"><label class="checkline"><input type="checkbox" data-quick="weekly-review" ${state.tasks["weekly-review"]?"checked":""}><span>已确定本轮的复盘时间与参与岗位</span></label><label class="checkline"><input type="checkbox" data-quick="budget-owner" ${state.tasks["budget-owner"]?"checked":""}><span>预算审批人与异常暂停联系人已确认</span></label><label class="checkline"><input type="checkbox" data-quick="data-source" ${state.tasks["data-source"]?"checked":""}><span>已知数据来源、时区与归因窗口</span></label></div></section>
-      </div>
-      <div class="section-gap"><div class="card-heading"><div><h2>一键进入岗位工作台</h2><p>完整覆盖 11 个岗位；每张卡片显示该岗位的 Skill 和适配外部工具数量，进入后有独立执行清单与交接要求。</p></div><button class="button small" data-go="toolbox">浏览所有工具 →</button></div><div class="role-grid">${ROLE_DATA.map(roleCard).join("")}</div></div>
-      <section class="section-gap card card-pad overview-role-progress"><div class="card-heading"><div><span class="eyebrow">TEAM EXECUTION · 本机保存</span><h2>岗位执行进度</h2><p>各岗位勾选清单单独保存，不混入项目流程检查点；点击可继续执行。</p></div><span class="badge gray">${ROLE_DATA.length} 个岗位</span></div><div class="overview-role-list">${ROLE_DATA.map(role=>{const checks=ROLE_CHECKLISTS[role.id],done=(state.roleChecks[role.id]||[]).filter(Boolean).length;return `<button class="overview-role-row" data-role="${role.id}"><span class="overview-role-dot" style="--role-color:${role.color}">${role.icon}</span><span class="overview-role-name"><b>${esc(role.name)}</b><small>${done===checks.length?"岗位清单已完成":"还有执行项待完成"}</small></span><span class="overview-role-meter"><i><b style="width:${Math.round(done/checks.length*100)}%;background:${role.color}"></b></i><small>${done}/${checks.length}</small></span><span class="overview-role-arrow">›</span></button>`}).join("")}</div></section>
-      <div class="section-gap"><div class="card-heading"><div><h2>常用工作台工具</h2><p>点击直接进入工具界面，输入项目资料后即可生成、复制或导出。</p></div><button class="button small" data-go="toolbox">全部 ${TOOLS.length} 个工具 →</button></div><div class="quick-grid">${["brief","script-builder","safety-review","metrics"].map(id=>{const t=toolById(id);return `<button class="quick-card" data-tool="${id}"><span class="quick-icon">${t.icon}</span><span><b>${esc(t.name)}</b><small>${esc(t.output)}</small></span></button>`}).join("")}</div></div>
-      <p class="source-note">项目：${esc(project.name)} · 数据保存于本机浏览器。尚未连接广告平台、云端团队空间或第三方剪辑软件；此工作台不代替平台账户操作。</p>`;
+    const selected=TASK_INTENTS.find(item=>item.id===activeIntent);
+    const done=WORKFLOW.reduce((count,step,i)=>count+step.checks.filter((_,j)=>state.tasks[`wf-${i}-${j}`]).length,0);
+    const total=WORKFLOW.reduce((count,step)=>count+step.checks.length,0);
+    main.innerHTML=`<section class="task-hub-hero"><div><span class="eyebrow">COMMERCE VIDEO · TASK DESK</span><h1>现在要完成什么？</h1><p>选一件要做的事。只给你看匹配的岗位、Skill 和工具，不用先翻目录。</p></div><div class="task-hub-meta"><span>${done}/${total} 个流程检查点</span><button class="button small" data-go="workflow">查看完整流程 →</button></div></section>
+      <div class="intent-grid">${TASK_INTENTS.map(item=>`<button class="intent-card${activeIntent===item.id?" selected":""}" data-intent="${item.id}" aria-pressed="${activeIntent===item.id}"><span class="intent-icon">${item.icon}</span><span class="intent-copy"><b>${esc(item.title)}</b><small>${esc(item.summary)}</small></span><span class="intent-arrow">›</span></button>`).join("")}</div>
+      ${selected?renderIntentWorkspace(selected):`<section class="task-prompt"><span class="task-prompt-mark">↗</span><div><b>从上面选一件事开始</b><p>选好后，这里会出现当前任务适用的 Skills 和工具，点击工具即可打开。</p></div><button class="button small" data-go="toolbox">按岗位浏览全部资源</button></section>`}
+      <details class="task-hub-more"><summary>还想查看完整 SOP 或模板？</summary><div class="task-hub-links"><button class="button" data-go="workflow">全流程 SOP</button><button class="button" data-go="library">模板与素材库</button><span>工作区资料自动保存在此浏览器</span></div></details>`;
+  }
+  function renderIntentWorkspace(intent){
+    const roles=intent.roles.map(id=>ROLE_DATA.find(role=>role.id===id)).filter(Boolean);
+    const tools=intent.tools.map(toolById).filter(Boolean);
+    const skills=roles.flatMap(role=>(ROLE_SKILLS[role.id]||[]).filter(([,toolId])=>intent.tools.includes(toolId)).slice(0,2).map(([skill,toolId])=>({role,skill,tool:toolById(toolId)}))).filter(item=>item.tool).slice(0,4);
+    const external=intent.external.map(name=>EXTERNAL_TOOLS.find(tool=>tool.name===name)).filter(tool=>tool&&tool.roles.some(id=>intent.roles.includes(id)));
+    return `<section class="intent-workspace" id="intentWorkspace"><div class="intent-workspace-head"><div><span class="eyebrow">你选了这件事</span><h2>${esc(intent.title)}</h2><p>${esc(intent.outcome)}</p></div><button class="button small" data-intent-reset>重新选择</button></div>
+      <div class="intent-roles"><span>适配岗位</span>${roles.map(role=>`<button class="role-pill" data-role="${role.id}" style="--role-color:${role.color}">${esc(role.name)} ↗</button>`).join("")}</div>
+      <div class="intent-columns"><section class="intent-skills"><div class="intent-section-title"><div><h3>这件事会用到的 Skill</h3><p>只精选最相关的几个；点 Skill 直接打开对应工具。</p></div><span>${skills.length} 项精选</span></div><div class="intent-skill-list">${skills.map(item=>`<button class="intent-skill" data-tool="${item.tool.id}"><span class="intent-skill-role">${esc(item.role.name)}</span><b>${esc(item.skill)}</b><small>打开 ${esc(item.tool.name)} →</small></button>`).join("")}</div></section>
+      <section class="intent-tools"><div class="intent-section-title"><div><h3>可直接打开的工具</h3><p>只显示这件事最相关的 ${tools.length} 个。</p></div></div><div class="intent-tool-list">${tools.map((tool,index)=>`<button class="intent-tool${index===0?" primary-tool":""}" data-tool="${tool.id}"><span class="tool-icon">${tool.icon}</span><span><b>${esc(tool.name)}</b><small>${esc(tool.desc)}</small></span><i>打开 →</i></button>`).join("")}</div></section></div>
+      ${external.length?`<div class="intent-external"><span>相关外部工具</span>${external.map(tool=>`<a href="${tool.url}" target="_blank" rel="noopener noreferrer" title="${esc(tool.note)}"><b>${esc(tool.name)}</b><i>官网 ↗</i></a>`).join("")}</div>`:""}
+      <p class="intent-safety-note">外部工具会在新标签页打开；是否需要登录、付费或额外权限以官网为准。</p></section>`;
   }
   function roleCard(role){
     const related=TOOLS.filter(tool=>role.tools.includes(tool.id)||tool.roles.includes(role.id)).length;
@@ -442,38 +452,16 @@
   }
   function renderRole(id){
     const role=ROLE_DATA.find(r=>r.id===id);if(!role){go("overview");return}
-    const toolIds=[...new Set([...role.tools,...TOOLS.filter(tool=>tool.roles.includes(id)).map(tool=>tool.id)])];
-    const tools=toolIds.map(toolById).filter(Boolean);
-    const primaryTools=tools.slice(0,8),additionalTools=tools.slice(8);
-    const skillEntries=ROLE_SKILLS[id]||role.skills.map((skill,i)=>[skill,role.tools[i%role.tools.length]]);
-    const externalTools=EXTERNAL_TOOLS.filter(tool=>tool.roles.includes(id));
-    const externalCategories=[...new Set(externalTools.map(tool=>tool.category))];
+    const intents=TASK_INTENTS.filter(intent=>intent.roles.includes(id));
+    const skillEntries=ROLE_SKILLS[id]||[];
+    const external=[...new Set(intents.flatMap(intent=>intent.external))].map(name=>EXTERNAL_TOOLS.find(tool=>tool.name===name)).filter(tool=>tool&&tool.roles.includes(id));
     const checklist=ROLE_CHECKLISTS[id];
     const roleCheckState=state.roleChecks[id]||[];
-    const roleCheckDone=checklist.filter((_,i)=>roleCheckState[i]).length;
-    const handoff=ROLE_HANDOFF[id];
-    main.innerHTML=`<div class="view-header"><div class="role-header"><span class="role-avatar" style="color:${role.color}">${role.icon}</span><div class="role-heading"><span class="eyebrow">ROLE WORKSPACE · ${role.title}</span><h1>${esc(role.name)}</h1><p>${esc(role.goal)}</p></div></div><div class="header-actions"><button class="button" data-go="toolbox">所有岗位工具</button></div></div>
-      <div class="role-kpis"><span class="role-kpi resource-kpi"><b>岗位 Skills</b>${skillEntries.length} 项 · 点击即可开练</span><span class="role-kpi resource-kpi"><b>岗位外部工具</b>${externalTools.length} 个 · 按用途分类直达</span>${role.metrics.map(m=>`<span class="role-kpi"><b>关注</b>${esc(m)}</span>`).join("")}</div>
-      <div class="role-resource-grid section-gap"><section class="card card-pad role-resource-panel role-skills-panel"><div class="card-heading"><div><span class="eyebrow">SKILL LIBRARY · 一键开练</span><h2>本岗位 Skill 技能库</h2><p>共 ${skillEntries.length} 项，点击任意技能卡片，直接进入对应的实操工具。</p></div><span class="badge">${skillEntries.length} 项</span></div><div class="skill-chips role-skill-map">${skillEntries.map(([skill,toolId])=>{const linked=toolById(toolId);return `<button class="skill-chip" data-tool="${linked.id}" title="打开：${esc(linked.name)}"><span class="skill-name">${esc(skill)}</span><span class="skill-link-name">打开 ${esc(linked.name)} ↗</span></button>`}).join("")}</div></section>
-      <section class="card card-pad role-resource-panel role-external-panel"><div class="card-heading"><div><span class="eyebrow">ROLE-MATCHED EXTERNAL TOOLS · 官网直达</span><h2>本岗位外部工具</h2><p>${externalTools.length} 个按本岗位筛选的官网入口；按工作用途分组，点击新标签页打开。</p></div><span class="badge gray">${externalCategories.length} 类</span></div><label class="role-external-search">⌕ <input id="roleExternalSearch" type="search" placeholder="搜索本岗位工具名称或用途…"></label><div class="role-external-groups" id="roleExternalGroups">${externalCategories.map(category=>{const group=externalTools.filter(tool=>tool.category===category);return `<section class="role-external-category"><div class="role-external-category-heading"><h3>${esc(category)}</h3><span>${group.length}</span></div><div class="role-external-links">${group.map(tool=>`<a class="role-external-link" href="${tool.url}" target="_blank" rel="noopener noreferrer" title="${esc(tool.note)}" data-role-external-item="${esc(`${tool.name} ${tool.category} ${tool.note}`.toLowerCase())}"><span aria-hidden="true">↗</span>${esc(tool.name)}</a>`).join("")}</div></section>`}).join("")}</div><p class="role-external-empty" id="roleExternalEmpty" hidden>没有匹配项，换个关键词试试。</p></section></div>
-      <section class="section-gap card card-pad role-checklist-panel"><div class="card-heading"><div><span class="eyebrow">ROLE RUN · 本机保存</span><h2>${esc(role.name)} · 岗位执行清单</h2><p>按开始前、执行中到交接的顺序推进；每项都附验收结果和对应工具。勾选进度保存在当前浏览器，可导出成岗位执行卡。</p></div><div class="role-checklist-status"><span class="badge role-checklist-count" id="roleChecklistCount">${roleCheckDone}/${checklist.length} 已完成</span><button class="button small" data-action="download-role-checklist" data-role-id="${id}">下载执行卡</button><button class="button small" data-action="reset-role-checklist" data-role-id="${id}">重置清单</button></div></div><div class="role-checklist-progress"><span style="width:${Math.round(roleCheckDone/checklist.length*100)}%"></span></div><div class="role-checklist">${checklist.map(([phase,action,toolId],i)=>{const linked=toolById(toolId);return `<div class="role-checklist-row${roleCheckState[i]?" done":""}"><label class="role-checklist-label"><input type="checkbox" data-role-check="${id}" data-check-index="${i}" ${roleCheckState[i]?"checked":""}><span><small>${esc(phase)} · ${String(i+1).padStart(2,"0")}</small><b>${esc(action)}</b><em>验收结果：完成后留下可复核的${esc(linked.output||linked.name)}记录。</em></span></label><button class="button small" data-tool="${linked.id}">打开${esc(linked.name)} →</button></div>`}).join("")}</div></section>
-      <div class="two-col section-gap"><section class="card card-pad"><div class="card-heading"><div><h2>本岗位工作SOP</h2><p>每项任务一键打开与任务匹配的工作工具；产出可复制、下载并留在本地。</p></div><span class="badge">${role.tasks.length} 项关键任务</span></div>${role.tasks.map((task,i)=>{const tool=toolById(ROLE_TASK_TOOLS[id]?.[i]||role.tools[Math.min(i,role.tools.length-1)]);return `<div class="role-task"><span class="task-step">${String(i+1).padStart(2,"0")}</span><span><b>${esc(task)}</b><p>${esc(role.skills[i]||"岗位协作")} · 完成后记录负责人、日期与可核验证据。</p></span><button class="button small" data-tool="${tool.id}">打开${esc(tool.name)} →</button></div>`}).join("")}</section>
-      <section class="card card-pad"><div class="role-profile"><h3>岗位说明与协作边界</h3><p>${esc(role.profile)}</p></div><div class="card-heading" style="margin:15px 0 8px"><div><h2>工作质量的衡量方式</h2><p>结合业务目标设定周期、口径和负责数据源。</p></div></div><div class="tag-list">${role.metrics.map(m=>`<span class="tag-pill">${esc(m)}</span>`).join("")}</div></section></div>
-      <div class="section-gap"><div class="card-heading"><div><h2>${esc(role.name)} · 可直接使用的工具</h2><p>先展示最常用的 ${primaryTools.length} 个入口；共 ${tools.length} 个相关工具，其他工具按需展开。每个工具先填少量核心项即可生成交付草稿。</p></div></div><div class="tool-grid">${primaryTools.map(toolCard).join("")}</div>${additionalTools.length?`<details class="role-more-tools"><summary>查看其他 ${additionalTools.length} 个相关工具</summary><div class="tool-grid">${additionalTools.map(toolCard).join("")}</div></details>`:""}</div>
-      <section class="section-gap card card-pad role-guide-section"><div class="card-heading"><div><span class="eyebrow">ROLE FIELD MANUAL · 可展开按步骤执行</span><h2>${esc(role.name)} · 现场操作手册</h2><p>共 ${ROLE_MANUAL[id].steps.length} 个岗位步骤、${ROLE_MANUAL[id].acceptance.length} 条验收标准；先看摘要，需要落地时再展开。</p></div><span class="badge">${ROLE_MANUAL[id].steps.length} 步</span></div><details class="role-guide"><summary><span>展开岗位日常执行、交付验收与交接要求</span><span>＋</span></summary><div class="role-guide-content"><h3>按顺序执行</h3><ol>${ROLE_MANUAL[id].steps.map(step=>`<li>${esc(step)}</li>`).join("")}</ol><h3>完成前逐项验收</h3><ul>${ROLE_MANUAL[id].acceptance.map(item=>`<li>${esc(item)}</li>`).join("")}</ul><div class="deliverable"><strong>标准交接：</strong>${esc(ROLE_MANUAL[id].handoff)}</div></div></details></section>
-      <div class="section-gap card card-pad"><div class="card-heading"><div><span class="eyebrow">ROLE HANDOFF · 本岗位专属</span><h2>${esc(role.name)} · 上下游交接规范</h2><p>按真实岗位交付关系确认输入、输出、接收人及阻塞升级条件。</p></div></div><div class="role-handoff-grid"><div class="asset-card"><h4>交付前必须收到</h4><ul>${handoff.inputs.map(item=>`<li>${esc(item)}</li>`).join("")}</ul></div><div class="asset-card"><h4>本岗位必须交出</h4><ul>${handoff.outputs.map(item=>`<li>${esc(item)}</li>`).join("")}</ul></div><div class="asset-card"><h4>交给谁 · 接下来做什么</h4><p>${esc(handoff.receivers)}</p></div><div class="asset-card role-handoff-escalation"><h4>阻塞和风险升级</h4><p>${esc(handoff.escalate)}</p></div></div></div>`;
-    const externalSearch=$("#roleExternalSearch");
-    externalSearch.addEventListener("input",()=>{
-      const query=externalSearch.value.trim().toLocaleLowerCase();
-      let visible=0;
-      $$("[data-role-external-item]").forEach(link=>{
-        const matches=link.dataset.roleExternalItem.includes(query);
-        link.hidden=!matches;
-        if(matches)visible++;
-      });
-      $$(".role-external-category").forEach(group=>{group.hidden=!group.querySelector("[data-role-external-item]:not([hidden])")});
-      $("#roleExternalEmpty").hidden=visible>0;
-    });
+    const roleCheckDone=checklist.filter((_,index)=>roleCheckState[index]).length;
+    main.innerHTML=`<div class="role-header-card"><div class="role-header"><span class="role-avatar" style="color:${role.color}">${role.icon}</span><div class="role-heading"><span class="eyebrow">${esc(role.title)}</span><h1>${esc(role.name)}</h1><p>${esc(role.goal)}</p></div></div><button class="button primary" data-go="overview">去选一件要做的事 →</button></div>
+      <section class="section-gap"><div class="intent-section-title"><div><h2>这个岗位可以直接做这些事</h2><p>选任务后只显示相关 Skills 和工具。</p></div></div><div class="role-intent-list">${intents.map(intent=>`<article class="role-intent-card"><div><span class="intent-icon">${intent.icon}</span><div><h3>${esc(intent.title)}</h3><p>${esc(intent.summary)}</p></div></div><button class="button small primary" data-intent="${intent.id}">看匹配的 Skill 和工具 →</button></article>`).join("")}</div></section>
+      <section class="section-gap card card-pad"><div class="card-heading"><div><h2>本岗位常用外部入口</h2><p>按本岗位常见任务精选；点开官网使用。</p></div><span class="badge gray">${external.length} 个</span></div><div class="intent-external">${external.map(tool=>`<a href="${tool.url}" target="_blank" rel="noopener noreferrer" title="${esc(tool.note)}"><b>${esc(tool.name)}</b><i>官网 ↗</i></a>`).join("")}</div></section>
+      <details class="section-gap role-reference"><summary>展开岗位职责、全部 Skills、执行清单和手册</summary><div class="role-reference-body"><section><h3>岗位职责</h3><p>${esc(role.profile)}</p><h3>质量关注点</h3><div class="tag-list">${role.metrics.map(metric=>`<span class="tag-pill">${esc(metric)}</span>`).join("")}</div></section><section><h3>全部 Skills（${skillEntries.length}）</h3><div class="intent-skill-list">${skillEntries.map(([skill,toolId])=>{const tool=toolById(toolId);return tool?`<button class="intent-skill" data-tool="${tool.id}"><b>${esc(skill)}</b><small>打开 ${esc(tool.name)} →</small></button>`:""}).join("")}</div></section><section class="role-checklist-panel"><div class="card-heading"><div><h3>岗位执行清单</h3><p>勾选保存在本机；不代表正式审批。</p></div><div class="role-checklist-status"><span class="badge role-checklist-count" id="roleChecklistCount">${roleCheckDone}/${checklist.length} 已完成</span><button class="button small" data-action="download-role-checklist" data-role-id="${id}">下载执行卡</button><button class="button small" data-action="reset-role-checklist" data-role-id="${id}">重置</button></div></div><div class="role-checklist-progress"><span style="width:${Math.round(roleCheckDone/checklist.length*100)}%"></span></div><div class="role-checklist">${checklist.map(([phase,action,toolId],index)=>{const linked=toolById(toolId);return `<div class="role-checklist-row${roleCheckState[index]?" done":""}"><label class="role-checklist-label"><input type="checkbox" data-role-check="${id}" data-check-index="${index}" ${roleCheckState[index]?"checked":""}><span><small>${esc(phase)}</small><b>${esc(action)}</b></span></label><button class="button small" data-tool="${toolId}">打开${esc(linked.name)} →</button></div>`}).join("")}</div></section><section><h3>执行步骤与验收</h3><ol>${ROLE_MANUAL[id].steps.map(step=>`<li>${esc(step)}</li>`).join("")}</ol><ul>${ROLE_MANUAL[id].acceptance.map(item=>`<li>${esc(item)}</li>`).join("")}</ul><p><b>交接：</b>${esc(ROLE_MANUAL[id].handoff)}</p></section></div></details>`;
   }
   function renderWorkflow(){
     const active=Math.min(WORKFLOW.length-1,Math.max(0,Number(state.activeWorkflow)||0));
@@ -548,11 +536,15 @@ ${FIELD_GUIDE[index].handoff}
   function renderToolbox(){
     const groups=[...new Set(TOOLS.map(t=>t.group))];
     const externalGroups=[...new Set(EXTERNAL_TOOLS.map(t=>t.category))];
-    const actions=`<label class="search-control">⌕ <input id="toolSearch" type="search" placeholder="搜索工具 / Skill / 用途…"></label><label class="external-role-select"><span>岗位筛选</span><select id="externalRoleFilter"><option value="">全部岗位工具</option>${ROLE_DATA.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join("")}</select></label><button class="button" data-action="export-project">导出本地备份</button>`;
-    main.innerHTML=`${header("PRODUCTION TOOLKIT · CLICK TO OPEN","岗位工具箱",`共 ${TOOLS.length} 个可直接使用的内置工具，另有 ${EXTERNAL_TOOLS.length} 个外部工作入口。点击卡片直接打开工具或官网；外部服务需要你自行登录并核对权限。`,actions)}
-      <div class="inline-notice">安全边界：这个静态网站不会连接广告账户、自动发布内容、访问剪贴板外的数据或把项目资料发给服务端。要使用 Canva、剪辑软件、广告平台等，请自行打开外部服务并确认账号权限和条款。</div>
-      ${groups.map(group=>`<section class="section-gap"><div class="card-heading"><div><h2>${esc(group)}</h2><p>${TOOLS.filter(t=>t.group===group).length} 个工作工具</p></div></div><div class="tool-grid">${TOOLS.filter(t=>t.group===group).map(toolCard).join("")}</div></section>`).join("")}
-      <section class="section-gap external-tools-section"><div class="card-heading"><div><h2>外部工具与岗位 Skills</h2><p>${EXTERNAL_TOOLS.length} 个可点击官网入口 · 按岗位筛选后只看当前岗位常用资源；这是外链，不代表已集成、已登录或获得组织授权。</p></div><span class="badge gray">新标签页打开</span></div>${externalGroups.map(category=>`<section class="external-tool-group"><div class="external-group-heading"><h3>${esc(category)}</h3><span>${EXTERNAL_TOOLS.filter(t=>t.category===category).length} 个入口</span></div><div class="tool-grid">${EXTERNAL_TOOLS.filter(t=>t.category===category).map(externalToolCard).join("")}</div></section>`).join("")}</section>`;
+    const actions=`<label class="search-control">⌕ <input id="toolSearch" type="search" placeholder="按名称或用途找工具"></label><label class="external-role-select"><span>只看岗位</span><select id="externalRoleFilter"><option value="">全部岗位</option>${ROLE_DATA.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join("")}</select></label>`;
+    main.innerHTML=`${header("ROLE & TOOL DIRECTORY","岗位与全部工具",`不知道用哪个时，先回“开始做事”选任务。这里保留岗位目录和全量资源，可按岗位快速筛选。`,actions)}
+      <div class="tool-directory-shortcut"><div><b>不确定该打开什么？</b><span>先按你的目标筛出适配岗位、Skill 与工具，不必自己猜。</span></div><button class="button primary" data-go="overview">按任务开始 →</button></div>
+      <section class="section-gap"><div class="intent-section-title"><div><h2>按岗位找</h2><p>先选岗位，打开后查看该岗位能做的具体任务。</p></div></div><div class="role-grid">${ROLE_DATA.map(role=>`<button class="card role-card compact-role-card" data-role="${role.id}"><span class="role-symbol" style="color:${role.color}">${role.icon}</span><h3>${esc(role.name)}</h3><p>${esc(role.goal)}</p><span class="role-card-footer">进入岗位任务 →</span></button>`).join("")}</div></section>
+      <details class="section-gap full-tool-library"><summary>展开全部 ${TOOLS.length} 个内置工具和 ${EXTERNAL_TOOLS.length} 个外部官网入口</summary>
+        <div class="inline-notice">站内工具只在本机生成草稿；外部链接会打开官网，不代表已登录、已集成或获得账户授权。</div>
+        ${groups.map(group=>`<section class="section-gap tool-library-group"><div class="card-heading"><div><h2>${esc(group)}</h2><p>${TOOLS.filter(t=>t.group===group).length} 个</p></div></div><div class="tool-grid">${TOOLS.filter(t=>t.group===group).map(toolCard).join("")}</div></section>`).join("")}
+        <section class="section-gap external-tools-section"><div class="card-heading"><div><h2>全部外部工具</h2><p>总计 ${EXTERNAL_TOOLS.length} 个官网入口；下方可用岗位筛选。</p></div></div>${externalGroups.map(category=>`<section class="external-tool-group"><div class="external-group-heading"><h3>${esc(category)}</h3><span>${EXTERNAL_TOOLS.filter(t=>t.category===category).length} 个入口</span></div><div class="tool-grid">${EXTERNAL_TOOLS.filter(t=>t.category===category).map(externalToolCard).join("")}</div></section>`).join("")}</section>
+      </details>`;
     toolSearchSupport();
   }
   function toolForm(tool){
@@ -844,14 +836,17 @@ ${tool.caution}
   function closeMobileNav(){$("#sidebar").classList.remove("open");$("#mobileOverlay")?.classList.remove("open")}
   function help(){
     $("#modalEyebrow").textContent="快速上手 · 数据与权限边界";
-    $("#modalTitle").textContent="如何把工作台用在真实项目里";
-    $("#modalBody").innerHTML=`<h3>推荐的第一小时</h3><ol><li>打开“项目任务台”，补全SKU、目标、负责人和预算审批信息；未知成本先标为待核，避免把空值当成零。</li><li>用“单品经济模型”填入实际价格、折扣、成本、履约和退款估计；核对币种并请财务/经营负责人复核。</li><li>按照7阶段SOP推进，先完成商品事实与证据，再开始脚本与拍摄；阶段勾选仅表示自检，不代表审批或系统解锁。</li><li>从侧边栏进入岗位工作台：顶部是该岗位 Skills 和匹配官网；中部岗位清单可勾选、自动保存或下载执行卡。</li><li>每轮测试使用实验板，统一窗口和口径，在复盘里把事实、假设和决定分开写。</li><li>在设置页导出完整JSON备份；岗位清单、项目任务、表单、素材索引、实验和阶段交接记录均包含在备份中。</li></ol><h3>必须理解的边界</h3><ul><li>资料保存于当前浏览器，不提供账号、云同步、多人权限、自动广告投放或自动发布；清理浏览器数据前先备份。</li><li>外部快捷入口只是打开官网，不代表已集成、已登录、获得账户授权或使用许可。</li><li>风险预检只是简单关键词提示，不是法律意见或平台审核；敏感类目交给专业审核人。</li><li>计算器结果取决于你输入的成本、归因定义和数据成熟度，不是利润保证或投放建议；站点不会把未知成本自动视为实际零成本。</li><li>公开 GitHub Pages 上页面和代码公开可见；不得将凭证、个人敏感信息和机密资料提交到仓库。</li></ul>`;
+    $("#modalTitle").textContent="先选任务，再用匹配工具";
+    $("#modalBody").innerHTML=`<h3>最简单的使用方法</h3><ol><li>点击“开始做事”，从“找卖点、写脚本、准备拍摄、剪辑、审核、投放、看数据、处理反馈”中选择当前要完成的事。</li><li>页面会只显示这个任务适用的岗位、Skills 和少量工具；点 Skill 或工具卡片即可打开，不需要先判断工具分类。</li><li>工具只要求生成当前草稿所需的少量核心信息；补充项默认收起，暂时不知道的内容可以留空或写待核实。</li><li>外部官网会在新标签页打开。岗位目录、完整流程和全部资源仍可从侧边栏或页面下方进入。</li></ol><h3>数据与权限边界</h3><ul><li>资料保存在当前浏览器，不提供账号、云同步、多人权限、自动广告投放或自动发布；清理浏览器数据前先备份。</li><li>外部入口只是官网链接，不代表已集成、已登录或获得账户授权。</li><li>风险预检不是法律意见或平台审核；敏感类目交给专业审核人。</li><li>公开 Pages 上的页面和代码对所有访客可见；不要提交凭证、个人敏感信息和商业机密。</li></ul>`;
     $("#modal").showModal();
   }
 
   document.addEventListener("click",e=>{
     const navButton=e.target.closest("[data-view]");if(navButton){go(navButton.dataset.view);return}
     const goButton=e.target.closest("[data-go]");if(goButton){go(goButton.dataset.go);return}
+    const intentButton=e.target.closest("[data-intent]");
+    if(intentButton){activeIntent=intentButton.dataset.intent;if(!TASK_INTENTS.some(intent=>intent.id===activeIntent))return;go("overview",{keepScroll:true});requestAnimationFrame(()=>$("#intentWorkspace")?.scrollIntoView({behavior:"smooth",block:"start"}));return}
+    if(e.target.closest("[data-intent-reset]")){activeIntent=null;go("overview",{keepScroll:true});return}
     const toolButton=e.target.closest("[data-tool]");if(toolButton){go(`tool:${toolButton.dataset.tool}`);return}
     const roleButton=e.target.closest("[data-role]");if(roleButton){go(roleButton.dataset.role);return}
     const wfButton=e.target.closest("[data-workflow]");if(wfButton){const i=Number(wfButton.dataset.workflow);state.activeWorkflow=i;saveState();go("workflow");requestAnimationFrame(()=>$("#workflow-step-"+i)?.scrollIntoView({behavior:"smooth",block:"start"}));return}
@@ -918,7 +913,6 @@ ${tool.caution}
   $("#mobileMenu").addEventListener("click",()=>{$("#sidebar").classList.toggle("open");$("#mobileOverlay").classList.toggle("open")});
   $("#mobileOverlay").addEventListener("click",closeMobileNav);
   $("#helpButton").addEventListener("click",help);
-  $("#manageRoles").addEventListener("click",()=>go("toolbox"));
   $("#modal").addEventListener("click",e=>{if(e.target.matches("[data-close-modal]"))$("#modal").close();if(e.target===e.currentTarget)$("#modal").close()});
   document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();go("toolbox");setTimeout(()=>$("#toolSearch")?.focus(),50)}if(e.key==="Escape")closeMobileNav()});
   renderSidebar();updateNavProgress();renderOverview();

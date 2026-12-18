@@ -581,3 +581,103 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .role-checklist-status { flex-direction: row; align-items: center; flex-wrap: wrap; }
   .overview-role-row { grid-template-columns: 30px minmax(0,1fr) minmax(78px,.6fr) 12px; }
 }
+.sidebar-roles { margin-top: 12px; }
+.sidebar-roles > summary { cursor: pointer; list-style: none; }
+.sidebar-roles > summary::-webkit-details-marker { display: none; }
+.sidebar-roles > summary::after { content: "+"; color: #78857d; }
+.sidebar-roles[open] > summary::after { content: "−"; }
+.sidebar-roles .role-nav { padding: 2px 0 0; }
+.task-hub-hero { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; padding:24px 26px; border-radius:17px; color:#f6fff8; background:linear-gradient(115deg,#153b30,#245342); }
+.task-hub-hero .eyebrow { color:#c8e99c; }
+.task-hub-hero h1 { margin:7px 0 5px; font-size:26px; letter-spacing:-.7px; }
+.task-hub-hero p { margin:0; color:#ccdad2; font-size:11px; }
+.task-hub-meta { display:flex; align-items:center; gap:12px; flex:none; color:#d5e4db; font-size:9px; }
+.task-hub-meta .button { background:#ffffff12; color:#fff; border-color:#ffffff30; }
+.intent-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:14px; }
+.intent-card { display:grid; grid-template-columns:34px minmax(0,1fr) 12px; align-items:start; gap:10px; min-height:100px; padding:13px; border:1px solid var(--line); border-radius:13px; background:#fff; text-align:left; color:var(--ink); transition:.16s; }
+.intent-card:hover,.intent-card.selected { border-color:#96b99e; background:#fbfdf9; box-shadow:0 6px 20px #193c2910; transform:translateY(-1px); }
+.intent-card.selected { box-shadow:0 0 0 2px #e4f0e2; }
+.intent-icon { display:grid; place-items:center; width:33px; height:33px; border-radius:10px; background:#edf5ee; color:#31734e; font-size:15px; flex:none; }
+.intent-copy { display:grid; gap:5px; min-width:0; }
+.intent-copy b { font-size:10px; line-height:1.5; }
+.intent-copy small { color:#78857c; font-size:8px; line-height:1.65; }
+.intent-arrow { color:#89958d; }
+.task-prompt,.tool-directory-shortcut { display:flex; align-items:center; gap:12px; margin-top:13px; padding:13px 15px; border:1px dashed #cbd9cc; border-radius:12px; background:#f9fbf8; }
+.task-prompt-mark { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#e9f2e8; color:#31734e; }
+.task-prompt div,.tool-directory-shortcut div { flex:1; }
+.task-prompt b,.tool-directory-shortcut b { display:block; font-size:10px; color:#405448; }
+.task-prompt p,.tool-directory-shortcut span { display:block; margin:3px 0 0; color:#7a867d; font-size:9px; }
+.intent-workspace { margin-top:14px; padding:17px; border:1px solid #dfe8df; border-radius:15px; background:#fff; scroll-margin-top:72px; }
+.intent-workspace-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding-bottom:12px; border-bottom:1px solid #edf0ed; }
+.intent-workspace-head h2 { margin:3px 0; font-size:16px; }
+.intent-workspace-head p { margin:0; color:#748078; font-size:9px; }
+.intent-roles { display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding:11px 0; }
+.intent-roles > span,.intent-external > span { margin-right:3px; color:#76827a; font-size:8px; font-weight:750; }
+.role-pill { border:1px solid color-mix(in srgb,var(--role-color) 20%,white); background:color-mix(in srgb,var(--role-color) 8%,white); color:var(--role-color); border-radius:99px; padding:5px 8px; font-size:8px; }
+.intent-columns { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:15px; }
+.intent-section-title { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+.intent-section-title h2,.intent-section-title h3 { margin:0; color:#34443a; font-size:11px; }
+.intent-section-title p { margin:3px 0 0; color:#829087; font-size:8px; }
+.intent-section-title > span { color:#8a958e; font-size:8px; }
+.intent-skill-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.intent-skill { display:grid; gap:3px; padding:8px 9px; min-width:0; border:1px solid #e8ede8; border-radius:9px; background:#fbfcfb; color:#3e5144; text-align:left; }
+.intent-skill:hover { border-color:#a9c5ae; background:#f5faf4; }
+.intent-skill-role { color:#8a968e; font-size:7px; }
+.intent-skill b { font-size:8px; line-height:1.4; }
+.intent-skill small { color:#357550; font-size:7px; }
+.intent-tool-list { display:grid; gap:6px; }
+.intent-tool { display:grid; grid-template-columns:28px minmax(0,1fr) auto; align-items:center; gap:8px; width:100%; padding:8px; border:1px solid #e8ede8; border-radius:9px; background:#fff; text-align:left; }
+.intent-tool:hover { border-color:#aac8b0; background:#f9fcf8; }
+.intent-tool .tool-icon { width:27px; height:27px; }
+.intent-tool > span:nth-child(2) { display:grid; gap:2px; min-width:0; }
+.intent-tool b { font-size:8px; }
+.intent-tool small { display:-webkit-box; overflow:hidden; color:#849087; font-size:7px; line-height:1.45; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.intent-tool i { color:#337650; font-size:8px; font-style:normal; font-weight:750; white-space:nowrap; }
+.intent-tool.primary-tool { border-color:#d5e7d5; background:#f8fbf6; }
+.intent-external { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:12px; padding-top:11px; border-top:1px solid #edf0ed; }
+.intent-external a { display:flex; align-items:center; gap:8px; padding:6px 8px; border:1px solid #e8ede8; border-radius:8px; background:#fbfcfb; font-size:8px; }
+.intent-external a:hover { border-color:#a8c6ae; color:#26714e; }
+.intent-external i { color:#347750; font-size:7px; font-style:normal; }
+.intent-safety-note { margin:9px 0 0; color:#8b958e; font-size:7px; }
+.task-hub-more { margin-top:13px; padding:10px 12px; border:1px solid #e7ece7; border-radius:10px; background:#fff; }
+.task-hub-more > summary,.full-tool-library > summary,.role-reference > summary { color:#66736a; cursor:pointer; font-size:9px; font-weight:700; }
+.task-hub-links { display:flex; align-items:center; flex-wrap:wrap; gap:7px; padding-top:10px; }
+.task-hub-links > span { margin-left:auto; color:#8b958e; font-size:8px; }
+.role-intent-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+.role-intent-card { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px; border:1px solid var(--line); border-radius:11px; background:#fff; }
+.role-intent-card > div { display:flex; align-items:center; gap:9px; min-width:0; }
+.role-intent-card .intent-icon { width:29px; height:29px; font-size:13px; }
+.role-intent-card h3 { margin:0; font-size:9px; }
+.role-intent-card p { margin:3px 0 0; color:#7d8981; font-size:8px; line-height:1.5; }
+.role-header-card { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:17px; border:1px solid #e5ebe5; border-radius:14px; background:#fff; }
+.role-reference { padding:12px; border:1px solid #e7ece7; border-radius:11px; background:#fff; }
+.role-reference-body { display:grid; gap:15px; padding:13px 3px 2px; color:#66736a; font-size:9px; line-height:1.7; }
+.role-reference-body h3 { margin:0 0 6px; color:#34443a; font-size:10px; }
+.role-reference-body p { margin:0 0 9px; }
+.role-reference-body ol,.role-reference-body ul { display:grid; gap:5px; padding-left:18px; }
+.tool-directory-shortcut { margin-top:0; border-style:solid; }
+.compact-role-card { min-height:125px; }
+.compact-role-card .role-card-footer { display:block; color:#347750; font-weight:700; }
+.full-tool-library { padding:13px; border:1px solid #e7ece7; border-radius:12px; background:#fff; }
+.full-tool-library[open] > summary { margin-bottom:12px; }
+.full-tool-library .tool-library-group { padding-top:10px; border-top:1px solid #edf0ed; }
+.full-tool-library .tool-card { min-height:112px; }
+@media (max-width: 1000px) {
+  .intent-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .task-hub-hero { align-items:flex-start; flex-direction:column; padding:18px; }
+  .task-hub-meta { width:100%; justify-content:space-between; }
+  .intent-columns { grid-template-columns:1fr; }
+  .role-intent-list { grid-template-columns:1fr; }
+  .role-header-card { align-items:flex-start; flex-direction:column; }
+}
+@media (max-width: 520px) {
+  .main-content { padding:18px 14px 50px; }
+  .intent-grid { grid-template-columns:1fr; gap:7px; }
+  .intent-card { min-height:76px; }
+  .intent-skill-list { grid-template-columns:1fr; }
+  .task-prompt,.tool-directory-shortcut { align-items:flex-start; flex-wrap:wrap; }
+  .task-prompt .button,.tool-directory-shortcut .button { margin-left:41px; }
+  .task-hub-links > span { width:100%; margin-left:0; }
+}
