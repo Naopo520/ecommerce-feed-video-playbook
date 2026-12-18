@@ -18,6 +18,8 @@
     @media(max-width:760px){.shell{padding:0 15px}.topbar{height:62px}.brand small,.top-actions .pill{display:none}.mobile-menu{display:inline-flex;border:1px solid var(--line);background:white;border-radius:9px;padding:8px 10px}.layout{display:block;padding-top:14px}.sidebar{display:none;position:fixed;z-index:30;background:var(--wash);inset:62px 0 auto;height:auto;padding:10px 15px 16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.sidebar.show{display:block}.side-foot{display:none}.hero{grid-template-columns:1fr;padding:27px 23px;min-height:unset}.hero h1{font-size:37px}.hero-side{display:none}.section{margin-top:32px}.section-head{align-items:flex-start;flex-direction:column}.dashboard-grid{grid-template-columns:1fr}.course-grid{grid-template-columns:1fr}.workbench-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.score-grid{grid-template-columns:repeat(2,1fr)}.search{width:100%}.footer{flex-direction:column}.hero:after{right:-80px}.roadmap-row{grid-template-columns:27px 1fr auto}}
     .skill-directory{padding:22px}.skill-role-tabs{display:flex;flex-wrap:wrap;gap:7px;padding-bottom:17px;border-bottom:1px solid var(--line)}.skill-role-tab{border:1px solid var(--line);border-radius:999px;background:#fff;color:#5e6a63;padding:7px 11px;font-size:11px;font-weight:650}.skill-role-tab:hover,.skill-role-tab.active{border-color:#b9d1c0;background:#eaf3eb;color:var(--green)}.skill-role-tab small{margin-left:5px;color:#87938b;font-size:9px}.skill-directory-head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 0}.skill-directory-head h3{margin:4px 0;font-size:20px}.skill-directory-head p{margin:0;color:var(--muted);font-size:12px}.skill-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.skill-card{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}.skill-card-index{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eef4ee;color:var(--green);font-size:9px;font-weight:800}.skill-card-body{display:grid;gap:5px;min-width:0}.skill-card-body h4{margin:0;font-size:12px;line-height:1.5}.skill-card-body p{margin:0;color:var(--muted);font-size:10px;line-height:1.6}.skill-tool-line{color:#607468;font-size:9px}.skill-tool-line b{color:#3f664d}.skill-card-action{justify-self:start;margin-top:3px;color:var(--green);font-size:10px;font-weight:750}.skill-empty{padding:22px;color:var(--muted);font-size:12px;text-align:center}.hero-cta .btn-light{border-color:rgba(255,255,255,.28)}
     @media(max-width:760px){.skill-directory{padding:15px}.skill-directory-head{align-items:flex-start;flex-direction:column}.skill-cards{grid-template-columns:1fr}.skill-role-tabs{gap:6px}.skill-role-tab{padding:6px 9px;font-size:10px}}
+    .skill-runtime-note{display:grid;gap:3px;padding:13px 15px;margin-bottom:16px;border:1px solid #dfe9df;border-radius:12px;background:#f4f8f2;color:#53645a;font-size:11px;line-height:1.65}.skill-runtime-note strong{color:#245b43;font-size:12px}.skill-card-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}.skill-card-action{border:0;background:transparent;padding:0;cursor:pointer}.skill-card-actions a{color:var(--green);font-size:10px;font-weight:750}.skill-card-path{color:#8a958e;font:9px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.skill-modal{width:min(920px,calc(100vw - 28px));max-height:min(88vh,900px);padding:0;border:1px solid #dce5dc;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 24px 80px rgba(20,40,30,.25)}.skill-modal::backdrop{background:rgba(20,32,26,.58);backdrop-filter:blur(3px)}.skill-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:19px 22px;border-bottom:1px solid var(--line)}.skill-modal-head h2{margin:4px 0;font-size:19px}.skill-modal-head p{margin:0;color:var(--muted);font-size:11px}.skill-modal-content{max-height:58vh;overflow:auto;margin:0;padding:20px 22px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfcfa;color:#35443b;font:11px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace}.skill-modal-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--line)}.skill-modal-actions a{color:var(--green);font-size:11px;font-weight:750;margin-left:auto}.skill-modal .btn-outline{cursor:pointer}
+    @media(max-width:760px){.skill-modal-head,.skill-modal-content,.skill-modal-actions{padding-left:15px;padding-right:15px}.skill-modal-actions a{margin-left:0}}
   </style>
 </head>
 <body>
@@ -32,7 +34,7 @@
       <div class="side-label">你的工作台</div>
       <a class="side-link active" href="#home"><span class="ico">⌂</span>学习总览</a>
       <a class="side-link" href="#course"><span class="ico">▤</span>从0到1课程</a>
-      <a class="side-link" href="#skills"><span class="ico">✳</span>岗位 Skills 库</a>
+      <a class="side-link" href="#skills"><span class="ico">✳</span>岗位 Agent Skills</a>
       <a class="side-link" href="#studio"><span class="ico">✳</span>实战工具箱</a>
       <a class="side-link" href="workspace.html"><span class="ico">⊞</span>岗位工具工作台 ↗</a>
       <a class="side-link" href="#templates"><span class="ico">▧</span>可复制模板</a>
@@ -79,8 +81,9 @@
       </section>
 
       <section class="section" id="skills">
-        <div class="section-head"><div><div class="eyebrow">ROLE-BASED SKILLS</div><h2>岗位 Skills 库</h2><p>先选岗位，直接看到这个岗位能做的 Skill、适用场景和对应工具；点一下进入工具，不再猜该用哪个。</p></div><div class="search"><span>⌕</span><input id="skillSearch" type="search" placeholder="搜索当前岗位 Skill 或用途"></div></div>
+        <div class="section-head"><div><div class="eyebrow">ROLE-BASED AGENT SKILLS</div><h2>岗位 Agent Skills</h2><p>按岗位找可由 Copilot / Agent 加载的真实 `SKILL.md` 工作流，不把工具名称或能力标签冒充 Skill。</p></div><div class="search"><span>⌕</span><input id="skillSearch" type="search" placeholder="搜索当前岗位 Skill 或用途"></div></div>
         <div class="skill-directory card">
+          <div class="skill-runtime-note"><strong>这是 Agent Skill 指令包，不是网页里的自动执行按钮。</strong><span>每张卡对应仓库内的 `.github/skills/技能名/SKILL.md`，包含触发描述、输入要求、逐步流程、交付物、自检和风险边界。</span><span>在兼容的 Copilot / Agent 中打开本仓库并提出对应任务，Agent 会按描述匹配 Skill；也可先查看文件，再复制调用提示。配套工具是独立入口。</span></div>
           <div class="skill-role-tabs" id="skillRoleTabs" role="tablist" aria-label="选择岗位"></div>
           <div class="skill-directory-head"><div><span class="eyebrow" id="skillRoleTitle"></span><h3 id="skillRoleHeading"></h3><p id="skillRoleSummary"></p></div><a class="btn btn-primary" id="skillRoleWorkspace" href="workspace.html">打开岗位完整工作台 ↗</a></div>
           <div class="skill-cards" id="skillCards" aria-live="polite"></div>
@@ -227,6 +230,11 @@
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="skill-modal" id="skillModal" aria-labelledby="skillModalTitle">
+    <div class="skill-modal-head"><div><span class="eyebrow">AGENT SKILL · 完整文件</span><h2 id="skillModalTitle"></h2><p id="skillModalPath"></p></div><button class="btn btn-outline" type="button" id="closeSkillModal">关闭</button></div>
+    <pre class="skill-modal-content" id="skillModalContent"></pre>
+    <div class="skill-modal-actions"><button class="btn btn-outline" type="button" id="copySkillPrompt">复制调用提示</button><button class="btn btn-outline" type="button" id="copySkillFile">复制 SKILL.md</button><a id="skillSourceLink" href="#" target="_blank" rel="noopener noreferrer">GitHub 源文件 ↗</a></div>
+  </dialog>
   <script src="skills-data.js"></script>
   <script>
     const phases = [
@@ -290,19 +298,44 @@
     function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
     const skillDirectory=window.GROWTH_SKILLS||[];
     let activeSkillRole=skillDirectory[0]?.id||"";
+    let activeSkillDocument=null;
     function renderSkillDirectory(){
       const current=skillDirectory.find(role=>role.id===activeSkillRole)||skillDirectory[0];
       if(!current)return;
       const query=$("#skillSearch").value.trim().toLocaleLowerCase();
-      const skills=current.skills.filter(skill=>`${skill.skill} ${skill.description} ${skill.toolName}`.toLocaleLowerCase().includes(query));
+      const skills=current.skills.filter(skill=>`${skill.name} ${skill.summary} ${skill.description} ${skill.toolName}`.toLocaleLowerCase().includes(query));
       $("#skillRoleTabs").innerHTML=skillDirectory.map(role=>`<button class="skill-role-tab${role.id===current.id?" active":""}" type="button" role="tab" aria-selected="${role.id===current.id}" data-skill-role="${role.id}">${escapeHtml(role.name)}<small>${role.skills.length}</small></button>`).join("");
-      $("#skillRoleTitle").textContent=`ROLE SKILLS · ${current.skills.length} 项岗位技能`;
-      $("#skillRoleHeading").textContent=`${current.name} 的 Skills`;
-      $("#skillRoleSummary").textContent=`${query?`找到 ${skills.length} 项匹配 Skill。`:"每项都标出适用工具和具体用途。"}点击「直接使用」进入对应工具，按本岗位实际工作完成并交付。`;
+      $("#skillRoleTitle").textContent=`AGENT SKILLS · ${current.skills.length} 个可加载工作流`;
+      $("#skillRoleHeading").textContent=`${current.name} 的 Agent Skills`;
+      $("#skillRoleSummary").textContent=`${query?`找到 ${skills.length} 个匹配 Skill。`:"阅读每个 Skill 的完整执行指令，再按需打开配套工具。"}这 ${current.skills.length} 个文件会随仓库提供给兼容的 Agent。`;
       $("#skillRoleWorkspace").href=`workspace.html?role=${encodeURIComponent(current.id)}`;
-      $("#skillCards").innerHTML=skills.map((skill,index)=>`<article class="skill-card"><span class="skill-card-index">${String(index+1).padStart(2,"0")}</span><div class="skill-card-body"><h4>${escapeHtml(skill.skill)}</h4><p>${escapeHtml(skill.description)}</p><span class="skill-tool-line">对应工具：<b>${escapeHtml(skill.toolName)}</b></span><a class="skill-card-action" href="workspace.html?tool=${encodeURIComponent(skill.toolId)}">直接使用这个 Skill →</a></div></article>`).join("");
+      $("#skillCards").innerHTML=skills.map((skill,index)=>`<article class="skill-card"><span class="skill-card-index">${String(index+1).padStart(2,"0")}</span><div class="skill-card-body"><h4>${escapeHtml(skill.name)}</h4><p>${escapeHtml(skill.summary)}</p><span class="skill-tool-line">配套站内工具：<b>${escapeHtml(skill.toolName)}</b></span><span class="skill-card-path">${escapeHtml(skill.path)}</span><div class="skill-card-actions"><button class="skill-card-action" type="button" data-skill-view="${escapeHtml(skill.slug)}">阅读 Skill 指令 ↗</button><a href="workspace.html?tool=${encodeURIComponent(skill.toolId)}">打开配套工具 →</a></div></div></article>`).join("");
       $("#skillEmpty").hidden=skills.length>0;
     }
+    function openSkillDocument(slug){
+      activeSkillDocument=skillDirectory.flatMap(role=>role.skills).find(skill=>skill.slug===slug)||null;
+      if(!activeSkillDocument){toast("没有找到这个 Skill 文件");return}
+      const role=skillDirectory.find(item=>item.skills.some(skill=>skill.slug===slug));
+      $("#skillModalTitle").textContent=activeSkillDocument.name;
+      $("#skillModalPath").textContent=`${role?.name||"岗位"} · ${activeSkillDocument.path}`;
+      $("#skillModalContent").textContent=activeSkillDocument.content;
+      $("#skillSourceLink").href=activeSkillDocument.sourceUrl;
+      $("#skillModal").showModal();
+    }
+    async function copySkillText(text,successMessage){
+      try{await navigator.clipboard.writeText(text);toast(successMessage)}
+      catch(error){toast("剪贴板不可用；可在上方 Skill 文件中手动选择复制。")}
+    }
+    $("#skillCards").addEventListener("click",event=>{
+      const button=event.target.closest("[data-skill-view]");
+      if(button)openSkillDocument(button.dataset.skillView);
+    });
+    $("#closeSkillModal").addEventListener("click",()=>$("#skillModal").close());
+    $("#copySkillFile").addEventListener("click",()=>{if(activeSkillDocument)copySkillText(activeSkillDocument.content,"SKILL.md 已复制")});
+    $("#copySkillPrompt").addEventListener("click",()=>{
+      if(!activeSkillDocument)return;
+      copySkillText(`请使用仓库 Agent Skill "${activeSkillDocument.slug}"（${activeSkillDocument.path}）完成以下任务：\n[在此描述具体任务，并提供已获准使用的商品/项目资料]\n\n请遵循 Skill 的输入要求、执行步骤和完成前检查；对缺失事实标注待确认，不要编造结果或审批状态。`,"调用提示已复制");
+    });
     $("#skillRoleTabs").addEventListener("click",event=>{
       const button=event.target.closest("[data-skill-role]");
       if(!button)return;
